@@ -33,3 +33,13 @@ def test_available_sites_reflects_present_keys(monkeypatch: pytest.MonkeyPatch) 
     config = Config.from_env()
 
     assert config.available_sites() == {"hrfco", "kwater"}
+
+
+def test_from_env_empty_string_treated_as_missing(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("HRFCO_API_KEY", "")
+    monkeypatch.delenv("GIMS_API_KEY", raising=False)
+    monkeypatch.delenv("KWATER_API_KEY", raising=False)
+
+    config = Config.from_env()
+
+    assert config.hrfco_api_key is None

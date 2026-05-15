@@ -1,6 +1,7 @@
 """환경변수 기반 설정. 키가 없는 사이트는 도구 등록 시점에 비활성화된다."""
 from __future__ import annotations
 
+import dataclasses
 import os
 from dataclasses import dataclass
 
@@ -20,11 +21,10 @@ class Config:
         )
 
     def available_sites(self) -> set[str]:
-        sites: set[str] = set()
-        if self.hrfco_api_key:
-            sites.add("hrfco")
-        if self.gims_api_key:
-            sites.add("gims")
-        if self.kwater_api_key:
-            sites.add("kwater")
-        return sites
+        """필드 이름 규칙(`<site>_api_key`)에서 사이트 이름을 도출한다.
+        Phase 2에서 새 사이트 필드를 추가할 때 이 메서드를 함께 수정할 필요가 없다."""
+        return {
+            field.name.removesuffix("_api_key")
+            for field in dataclasses.fields(self)
+            if getattr(self, field.name) is not None
+        }
