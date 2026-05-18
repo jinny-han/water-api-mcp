@@ -35,6 +35,8 @@ def build_mcp(config: Config, site: str = "all") -> FastMCP:
     Raises:
         ValueError: site가 _VALID_SITES에 없을 때.
     """
+    # argparse `choices=` covers the CLI path, but this guard protects
+    # programmatic callers (e.g., embedders, tests) that call build_mcp directly.
     if site not in _VALID_SITES:
         raise ValueError(
             f"unknown site: {site!r} (expected one of {sorted(_VALID_SITES)})"
@@ -94,6 +96,9 @@ def main() -> None:
 
     config = Config.from_env()
     mcp = build_mcp(config, site=args.site)
+    # TODO: register a teardown hook to call client.close() on each client
+    # (currently OK because anyio.run / OS cleanup handles socket release at
+    # process exit for stdio transport).
     mcp.run()
 
 
