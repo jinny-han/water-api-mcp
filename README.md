@@ -41,6 +41,17 @@ uvx --from git+https://github.com/<USERNAME>/water-api-mcp water-api-mcp --help
 uv tool install git+https://github.com/<USERNAME>/water-api-mcp
 ```
 
+### 2.5단계: 키 보관 — `.env` 파일 (선택)
+
+로컬에서 직접 호출(개발·시험)하실 거라면 `.env` 파일이 가장 편합니다. 저장소를 클론한 위치에서:
+
+```bash
+cp .env.example .env
+# .env 파일을 열어 발급받은 키를 채워 넣음
+```
+
+`.env`는 `.gitignore`에 포함돼 있어 커밋되지 않습니다. `Config.from_env()`가 자동으로 `.env`를 읽지만, **이미 설정된 OS 환경변수가 있으면 그것이 우선**합니다 (Claude Desktop 설정의 `env` 필드가 .env에 의해 덮어써지지 않도록).
+
 ### 3단계: Claude Desktop 설정
 
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows: `%APPDATA%\Claude\`)에 추가:
