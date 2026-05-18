@@ -8,7 +8,7 @@ URL 패턴: https://api.hrfco.go.kr/{ServiceKey}/{type}/{kind}/...
 """
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 import httpx
 
@@ -20,11 +20,11 @@ class HRFCOClient:
     BASE_URL = "https://api.hrfco.go.kr"
 
     def __init__(self, service_key: str, timeout: float = 10.0) -> None:
-        self.service_key = service_key
+        self._service_key = service_key
         self._client = httpx.Client(timeout=timeout)
 
-    def list_stations(self, type_: StationType) -> dict:
-        url = f"{self.BASE_URL}/{self.service_key}/{type_}/info.json"
+    def list_stations(self, type_: StationType) -> dict[str, Any]:
+        url = f"{self.BASE_URL}/{self._service_key}/{type_}/info.json"
         response = self._client.get(url)
         response.raise_for_status()
         return response.json()
@@ -36,9 +36,9 @@ class HRFCOClient:
         start: str,
         end: str,
         interval: Interval = "1H",
-    ) -> dict:
+    ) -> dict[str, Any]:
         url = (
-            f"{self.BASE_URL}/{self.service_key}/{type_}/list/"
+            f"{self.BASE_URL}/{self._service_key}/{type_}/list/"
             f"{interval}/{station_code}/{start}/{end}.json"
         )
         response = self._client.get(url)
@@ -47,3 +47,9 @@ class HRFCOClient:
 
     def close(self) -> None:
         self._client.close()
+
+    def __enter__(self) -> "HRFCOClient":
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self.close()

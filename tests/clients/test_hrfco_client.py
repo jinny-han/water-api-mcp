@@ -53,3 +53,27 @@ def test_upstream_error_raises_httpx_error() -> None:
     client = HRFCOClient(service_key="test-key")
     with pytest.raises(httpx.HTTPStatusError):
         client.list_stations("waterlevel")
+
+
+@respx.mock
+def test_invalid_key_raises_httpx_error() -> None:
+    respx.get(f"{BASE}/bad-key/waterlevel/info.json").mock(
+        return_value=httpx.Response(401)
+    )
+
+    client = HRFCOClient(service_key="bad-key")
+    with pytest.raises(httpx.HTTPStatusError):
+        client.list_stations("waterlevel")
+
+
+@respx.mock
+def test_context_manager_closes_underlying_client() -> None:
+    respx.get(f"{BASE}/test-key/waterlevel/info.json").mock(
+        return_value=httpx.Response(200, json={"content": []})
+    )
+
+    with HRFCOClient(service_key="test-key") as client:
+        client.list_stations("waterlevel")
+
+    # After __exit__, the underlying httpx.Client should be closed.
+    assert client._client.is_closed
