@@ -95,14 +95,30 @@ class DatasetBasedClient:
                 f"call search_datasets first"
             )
 
+        # The auth key is injected as a default client-level param. If callers
+        # also pass it in per-call `params`, httpx merges with the per-call
+        # value winning — silently clobbering the auth key. Reject explicitly.
+        merged = dict(params) if params else {}
+        if self.KEY_PARAM_NAME in merged:
+            raise ValueError(
+                f"params must not contain {self.KEY_PARAM_NAME!r}; "
+                "the auth key is injected by the client automatically"
+            )
+
         endpoint_path = entry["endpoint_path"]
         url = f"{self.BASE_URL}{endpoint_path}"
-        response = self._client.get(url, params=params or {})
+        response = self._client.get(url, params=merged)
         response.raise_for_status()
         return response.json()
 
     def _extract_items(self, raw: dict[str, Any]) -> list[dict[str, Any]]:
-        """기본은 raw[ITEMS_KEY]. 응답이 중첩이면 서브클래스가 override."""
+        """raw get_dataset() 응답에서 데이터 리스트를 꺼낸다.
+
+        주의: `get_dataset` 자체가 호출하지 않는다 — raw 응답을 받은 호출자
+        (도구 계층 또는 테스트)가 필요 시 명시적으로 호출한다. 응답이
+        `raw[ITEMS_KEY]`보다 깊게 중첩된 경우(예: `raw["response"]["body"]
+        ["items"]`)에 서브클래스에서 override한다.
+        """
         return raw.get(self.ITEMS_KEY, [])
 
     def close(self) -> None:

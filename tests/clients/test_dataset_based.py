@@ -129,3 +129,32 @@ def test_context_manager_closes(index_path: Path) -> None:
     with _SampleClient(auth_key="k", index_path=index_path) as client:
         pass
     assert client._client.is_closed
+
+
+def test_get_dataset_rejects_auth_key_in_params(index_path: Path) -> None:
+    """클라이언트가 주입하는 auth key를 호출자가 params에도 넣으면 거부."""
+    client = _SampleClient(auth_key="k", index_path=index_path)
+    with pytest.raises(ValueError, match="serviceKey"):
+        client.get_dataset("DS001", params={"serviceKey": "different-key"})
+
+
+def test_default_index_path_resolves_when_subclass_overrides(
+    tmp_path: Path,
+) -> None:
+    """서브클래스가 _default_index_path를 override하면 index_path 생략 가능."""
+    index_file = tmp_path / "subclass_index.json"
+    index_file.write_text(
+        json.dumps([{"id": "X", "title": "x", "description": "x",
+                     "category": "x", "endpoint_path": "/x"}],
+                    ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    class _OverridingClient(_SampleClient):
+        @classmethod
+        def _default_index_path(cls):
+            return index_file
+
+    client = _OverridingClient(auth_key="k")  # index_path 생략
+    results = client.search_datasets(query="")
+    assert [r["id"] for r in results] == ["X"]
