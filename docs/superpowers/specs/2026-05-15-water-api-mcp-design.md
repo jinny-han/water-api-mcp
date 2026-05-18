@@ -10,19 +10,25 @@
 
 ## 2. 범위
 
-### Phase 1 — 자체 인증·자체 도메인 API 2개 사이트
-- 한강홍수통제소 (HRFCO) — `api.hrfco.go.kr`, 자체 서비스키
-- 국가지하수정보센터 (GIMS) — `www.gims.go.kr`, 자체 활용신청 키
+### Phase 1 — HRFCO 단일 사이트
+- 한강홍수통제소 (HRFCO) — `api.hrfco.go.kr`, 자체 서비스키, 5개 카테고리(waterlevel/rainfall/dam/bo/fldfct)가 단일 URL 패턴으로 통일된 단순 구조.
 
-### Phase 2 — data.go.kr ServiceKey 기반 6개 사이트 (Phase 1 완료 후 시도)
-data.go.kr에서 발급받은 단일 ServiceKey로 호출하는 사이트들. 일부는 호출 도메인이 자체(예: K-water)이지만 인증은 data.go.kr 경유라 같은 트랙으로 묶는다.
+### Phase 2 — "데이터셋 인덱스 + endpoint 매핑" 공통 패턴 (Phase 1 완료 후)
+다음 사이트들은 모두 "데이터셋별 활용신청 + 각자 다른 endpoint URL + 단일 키로 여러 데이터셋 호출" 구조다. 인증 키 종류와 호출 도메인만 다르므로 공통 클라이언트 골격으로 묶어 구현한다.
 
-- 물환경정보시스템 (water.nier.go.kr)
-- 하수도정보시스템 (hasudoinfo.or.kr)
-- RIMGIS (river.go.kr)
-- 국가가뭄정보포털 (drought.go.kr)
-- 국가상수도정보시스템 (waternow.go.kr) — data.go.kr K-water 서비스 `15090339` 경유
-- **K-water 공공데이터 개방포털** — `opendata.kwater.or.kr/openapi-data/service/...` 호출, data.go.kr ServiceKey 사용, 데이터셋별 활용신청 필요. (Phase 1 작업 중 작성된 클라이언트·도구 코드는 placeholder로 보존되어 있으며 Phase 2에서 BASE_URL·endpoint·인증을 정정한다.)
+| 사이트 | 호출 도메인 | 인증 키 종류 | 인증 파라미터 |
+|---|---|---|---|
+| 국가지하수정보센터 (GIMS) | `www.gims.go.kr` | GIMS 자체 발급 | `KEY` |
+| K-water 공공데이터 개방포털 | `opendata.kwater.or.kr` | data.go.kr ServiceKey | `serviceKey` |
+| 물환경정보시스템 (NIER) | data.go.kr 또는 자체 | data.go.kr ServiceKey | `serviceKey` |
+| 하수도정보시스템 | data.go.kr 경유 | data.go.kr ServiceKey | `serviceKey` |
+| RIMGIS 하천관리지리정보 | 자체 (`www.river.go.kr`) | 미확정 (data.go.kr 경유 가능성) | 미확정 |
+| 국가가뭄정보포털 | data.go.kr 또는 자체 | data.go.kr ServiceKey | `serviceKey` |
+| 국가상수도정보시스템 | data.go.kr (K-water 서비스 `15090339`) | data.go.kr ServiceKey | `serviceKey` |
+
+Phase 2의 공통 골격: `clients/dataset_based.py` (가칭) — `DatasetBasedClient(auth_key, key_param_name, dataset_index)` 형태로 7개 사이트가 같은 클래스를 인스턴스화한다. 데이터셋 인덱스는 사이트별로 `_data/<site>_index.json`에 저장한다.
+
+**Phase 1 작업 중 작성된 GIMS·K-water 클라이언트/도구 코드는 placeholder로 보존**되어 있다. Phase 2에서 위 공통 골격에 맞춰 재설계하면서 흡수한다.
 
 ### 명시적 제외
 - 물모아: 단독 서비스가 존재하지 않음 (MyWater로 흡수). 별도 트랙 없음.

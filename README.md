@@ -2,9 +2,9 @@
 
 한국 물 관련 정부 OpenAPI를 MCP(Model Context Protocol)로 묶어, Claude 같은 LLM이 도구로 직접 호출할 수 있게 해주는 Python 패키지입니다.
 
-**Phase 1 (현재 사용 가능)**: 한강홍수통제소(HRFCO) · 국가지하수정보센터(GIMS) — 자체 인증·자체 도메인 API.
+**Phase 1 (현재 사용 가능)**: 한강홍수통제소(HRFCO) — 자체 서비스키, 5개 카테고리가 단일 URL 패턴으로 통일된 단순 구조.
 
-**Phase 2 (개발 중, placeholder 코드만 존재)**: K-water 공공데이터 개방포털을 비롯해 물환경 · 하수도 · RIMGIS · 가뭄 · 상수도 — data.go.kr에서 발급받은 ServiceKey로 호출.
+**Phase 2 (개발 중, placeholder 코드만 존재)**: GIMS · K-water · 물환경 · 하수도 · RIMGIS · 가뭄 · 상수도 — "데이터셋 인덱스 + endpoint 매핑" 공통 패턴으로 7개 사이트 통합 예정.
 
 > ⚠️ **사전 확인**: 일부 응답 스키마는 API 키 발급 후 실제 호출로 검증해야 합니다. 발급 후 도구가 정상 동작하지 않으면 [Issue](https://github.com/<USERNAME>/water-api-mcp/issues)를 열어주세요.
 
@@ -21,14 +21,13 @@
 
 ### 1단계: API 키 발급
 
-Phase 1에서는 두 사이트의 키만 있으면 됩니다. (한 곳만 받아도 그 사이트의 도구는 사용 가능)
+Phase 1에서는 HRFCO 키 하나만 있으면 됩니다.
 
 | 사이트 | 발급 URL | 소요 시간 |
 |---|---|---|
 | 한강홍수통제소 (HRFCO) | <https://www.hrfco.go.kr/web/openapiPage/intro.do> | 회원가입 후 즉시 |
-| 국가지하수정보센터 (GIMS) | <https://www.gims.go.kr/apiIntro.do> | 활용신청 1~3영업일 |
 
-Phase 2 사이트(K-water 등)는 `data.go.kr` ServiceKey로 호출하지만, 해당 도구들은 아직 placeholder 상태이므로 실제 사용은 Phase 2 완료 후 가능합니다.
+Phase 2 사이트(GIMS · K-water · 물환경 · 하수도 · RIMGIS · 가뭄 · 상수도)는 각자의 인증키가 필요하지만, 해당 도구들은 아직 placeholder 상태이므로 실제 사용은 Phase 2 완료 후 가능합니다.
 
 ### 2단계: 설치 (PyPI 없이도 GitHub에서 바로)
 
@@ -78,17 +77,16 @@ Claude Desktop을 재시작하면 채팅창 아래에 도구 아이콘이 나타
 
 ```bash
 water-api-mcp                # 통합 (있는 키에 해당하는 도구만, 기본)
-water-api-mcp --site all     # 통합 (명시적)
-water-api-mcp --site hrfco   # 한강홍수통제소만 (5개 도구)
-water-api-mcp --site gims    # 국가지하수정보센터만 (3개 도구)
-water-api-mcp --site kwater  # K-water (Phase 2, placeholder — 미완성)
+water-api-mcp --site hrfco   # 한강홍수통제소만 (5개 도구) — Phase 1 권장
+water-api-mcp --site gims    # GIMS (Phase 2, placeholder — 동작 보장 안 됨)
+water-api-mcp --site kwater  # K-water (Phase 2, placeholder — 동작 보장 안 됨)
 ```
 
 키가 없는 사이트의 도구는 통합 모드에서도 **자동으로 비활성화**됩니다.
 
-## 📚 Phase 1 도구 목록 (총 8개)
+## 📚 Phase 1 도구 목록 (총 5개)
 
-### 한강홍수통제소 (HRFCO) — 5개
+### 한강홍수통제소 (HRFCO)
 
 | 도구 | 설명 |
 |---|---|
@@ -98,21 +96,14 @@ water-api-mcp --site kwater  # K-water (Phase 2, placeholder — 미완성)
 | `hrfco_get_dam` | 댐 저수위·유입·방류 시계열 |
 | `hrfco_get_weir` | 보 상·하류 수위·유량 시계열 |
 
-### 국가지하수정보센터 (GIMS) — 3개
-
-| 도구 | 설명 |
-|---|---|
-| `gims_list_stations` | 지하수 관측망 목록 (지역 필터 가능) |
-| `gims_get_groundwater_level` | 지하수위 시계열 |
-| `gims_get_water_quality` | 지하수 수질 측정자료 |
-
 ## 🚧 Phase 2 도구 (placeholder, 미완성)
 
-다음 사이트의 도구는 모두 data.go.kr ServiceKey 기반으로 호출됩니다. 코드가 일부 존재하지만 **실제 호출은 동작 보장되지 않습니다.** Phase 2 작업 시 BASE_URL · 엔드포인트 · 데이터셋 인덱스를 실제 명세에 맞게 채워야 합니다.
+다음 7개 사이트는 모두 "데이터셋 인덱스 + endpoint 매핑" 공통 패턴으로 처리될 예정입니다. 일부 코드가 존재하지만 **실제 호출은 동작 보장되지 않습니다.**
 
 | 사이트 | 도구 (예정) | 상태 |
 |---|---|---|
-| K-water 공공데이터 개방포털 | `kwater_search_datasets`, `kwater_get_dataset` | 코드만 존재, placeholder 인덱스 |
+| 국가지하수정보센터 (GIMS) | `gims_list_stations`, `gims_get_groundwater_level`, `gims_get_water_quality` | 코드 존재, 인증/endpoint 가정이 실제와 다름 |
+| K-water 공공데이터 개방포털 | `kwater_search_datasets`, `kwater_get_dataset` | 코드 존재, placeholder 인덱스 |
 | 물환경정보시스템 | (예정) | 미작성 |
 | 하수도정보시스템 | (예정) | 미작성 |
 | RIMGIS 하천관리지리정보 | (예정) | 미작성 |
@@ -144,17 +135,18 @@ LLM: kwater_get_dataset(dataset_id=...) 호출
 
 ## 🗺️ 로드맵
 
-**Phase 1 (구현 완료 / 실호출 검증 대기)**: HRFCO + GIMS — 자체 인증, 자체 도메인 호출. 도구 8개.
+**Phase 1 (구현 완료 / 실호출 검증 대기)**: HRFCO — 자체 서비스키, 단일 URL 패턴. 도구 5개.
 
-**Phase 2 (계획)**: data.go.kr ServiceKey 기반 6개 사이트 통합
-- K-water 공공데이터 개방포털 (Phase 1 작업분의 placeholder 코드 재설계)
+**Phase 2 (계획)**: 7개 사이트를 공통 패턴으로 통합
+- GIMS (Phase 1 placeholder 코드 흡수)
+- K-water 공공데이터 개방포털 (Phase 1 placeholder 코드 흡수)
 - 물환경정보시스템
 - 하수도정보시스템
 - RIMGIS 하천관리지리정보
 - 국가가뭄정보포털
 - 국가상수도정보시스템
 
-K-water가 Phase 2에 위치하는 이유: 호출 도메인은 자체(`opendata.kwater.or.kr`)이지만 키 발급·인증이 모두 `data.go.kr` 경유라 다른 Phase 2 사이트와 동일한 트랙으로 묶는 게 자연스러움.
+**Phase 2 구조**: `DatasetBasedClient(auth_key, key_param_name, dataset_index)` 형태의 공통 클라이언트로 7개 사이트가 모두 같은 골격을 사용합니다. 사이트 간 차이는 (1) 인증 키 종류 (GIMS 자체 키 vs data.go.kr ServiceKey), (2) 인증 파라미터 이름 (`KEY` vs `serviceKey`), (3) 호출 도메인 세 가지뿐입니다.
 
 ## 🏗️ 개발
 
