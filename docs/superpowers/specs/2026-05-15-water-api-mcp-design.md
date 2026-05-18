@@ -10,17 +10,19 @@
 
 ## 2. 범위
 
-### Phase 1 — 자체 REST API가 확인된 3개 사이트
-- 한강홍수통제소 (HRFCO) — `api.hrfco.go.kr`
-- 국가지하수정보센터 (GIMS) — `www.gims.go.kr`
-- K-water 공공데이터 개방포털 — `opendata.kwater.or.kr` (411건 데이터셋, FILE+API 혼재)
+### Phase 1 — 자체 인증·자체 도메인 API 2개 사이트
+- 한강홍수통제소 (HRFCO) — `api.hrfco.go.kr`, 자체 서비스키
+- 국가지하수정보센터 (GIMS) — `www.gims.go.kr`, 자체 활용신청 키
 
-### Phase 2 — 공공데이터포털(data.go.kr) 경유 5개 사이트 (Phase 1 완료 후 시도)
+### Phase 2 — data.go.kr ServiceKey 기반 6개 사이트 (Phase 1 완료 후 시도)
+data.go.kr에서 발급받은 단일 ServiceKey로 호출하는 사이트들. 일부는 호출 도메인이 자체(예: K-water)이지만 인증은 data.go.kr 경유라 같은 트랙으로 묶는다.
+
 - 물환경정보시스템 (water.nier.go.kr)
 - 하수도정보시스템 (hasudoinfo.or.kr)
 - RIMGIS (river.go.kr)
 - 국가가뭄정보포털 (drought.go.kr)
 - 국가상수도정보시스템 (waternow.go.kr) — data.go.kr K-water 서비스 `15090339` 경유
+- **K-water 공공데이터 개방포털** — `opendata.kwater.or.kr/openapi-data/service/...` 호출, data.go.kr ServiceKey 사용, 데이터셋별 활용신청 필요. (Phase 1 작업 중 작성된 클라이언트·도구 코드는 placeholder로 보존되어 있으며 Phase 2에서 BASE_URL·endpoint·인증을 정정한다.)
 
 ### 명시적 제외
 - 물모아: 단독 서비스가 존재하지 않음 (MyWater로 흡수). 별도 트랙 없음.
