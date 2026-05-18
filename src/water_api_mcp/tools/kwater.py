@@ -46,12 +46,18 @@ def register_tools(mcp: FastMCP, client: KwaterClient) -> None:
         """특정 데이터셋의 실제 데이터를 조회한다.
 
         `params`는 데이터셋별로 다르다. 먼저 `kwater_search_datasets`로
-        메타데이터를 검색하고, 결과의 fields 정보를 보고 어떤 파라미터가
-        필요한지 결정한다.
+        메타데이터를 검색하고, 결과의 `description`이나 K-water 포털의 호출
+        가이드에서 필요한 파라미터를 확인한다.
 
         Args:
-            dataset_id: 데이터셋 식별자 (검색 결과의 `id` 필드).
+            dataset_id: 데이터셋 식별자 (검색 결과의 `id` 필드). 빈 문자열은
+                허용되지 않는다.
             params: 데이터셋별 쿼리 파라미터. 기본 None.
+
+        Raises:
+            ValueError: dataset_id가 빈 문자열일 때.
         """
+        if not dataset_id or not dataset_id.strip():
+            raise ValueError("dataset_id must be a non-empty string")
         raw = client.get_dataset(dataset_id, params=params)
         return {"source": "kwater", "data": raw}

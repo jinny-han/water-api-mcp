@@ -93,3 +93,18 @@ def test_get_dataset_default_params_none(
     fn(dataset_id="DS001")
 
     fake_client.get_dataset.assert_called_once_with("DS001", params=None)
+
+
+def test_get_dataset_rejects_empty_id(
+    mcp: FastMCP, fake_client: MagicMock
+) -> None:
+    register_tools(mcp, fake_client)
+    fn = _get_tool_fn(mcp, "kwater_get_dataset")
+
+    with pytest.raises(ValueError, match="dataset_id"):
+        fn(dataset_id="")
+
+    with pytest.raises(ValueError, match="dataset_id"):
+        fn(dataset_id="   ")
+
+    fake_client.get_dataset.assert_not_called()
