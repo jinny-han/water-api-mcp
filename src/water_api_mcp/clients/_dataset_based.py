@@ -1,0 +1,115 @@
+"""Phase 2 사이트들이 공유하는 베이스 클라이언트.
+
+각 사이트는 이 클래스를 상속하고 클래스 속성 4개(BASE_URL, KEY_PARAM_NAME,
+ITEMS_KEY, DEFAULT_FORMAT)만 override한다. 응답 구조가 표준과 다르면
+`_extract_items` 메서드를 override한다.
+
+데이터셋 인덱스(JSON)는 인스턴스 생성 시 주입한다. K-water 411건 사례처럼
+도구로 모두 노출할 수 없는 대량 데이터셋도 LLM이 search → fetch 2단계로
+접근할 수 있게 해 준다.
+"""
+from __future__ import annotations
+
+import json
+import threading
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+
+class DatasetBasedClient:
+    BASE_URL: str = ""
+    KEY_PARAM_NAME: str = "serviceKey"
+    ITEMS_KEY: str = "items"
+    DEFAULT_FORMAT: str = "json"
+
+    def __init__(
+        self,
+        auth_key: str,
+        index_path: Path | None = None,
+        timeout: float = 10.0,
+    ) -> None:
+        if not self.BASE_URL:
+            raise NotImplementedError(
+                f"{type(self).__name__} must set BASE_URL"
+            )
+        self._auth_key = auth_key
+        self._client = httpx.Client(
+            timeout=timeout, params={self.KEY_PARAM_NAME: auth_key}
+        )
+        self._index_path = index_path or self._default_index_path()
+        self._index_cache: list[dict[str, Any]] | None = None
+        self._index_lock = threading.Lock()
+
+    @classmethod
+    def _default_index_path(cls) -> Path:
+        """서브클래스가 override해서 자신의 _data/<site>_index.json을 가리킨다."""
+        raise NotImplementedError(
+            f"{cls.__name__} must override _default_index_path "
+            "(or callers must pass index_path explicitly)"
+        )
+
+    def _load_index(self) -> list[dict[str, Any]]:
+        if self._index_cache is None:
+            with self._index_lock:
+                if self._index_cache is None:
+                    text = self._index_path.read_text(encoding="utf-8")
+                    self._index_cache = json.loads(text)
+        return self._index_cache
+
+    def search_datasets(
+        self,
+        query: str,
+        category: str | None = None,
+        limit: int = 20,
+    ) -> list[dict[str, Any]]:
+        items = self._load_index()
+        results: list[dict[str, Any]] = []
+        tokens = query.strip().lower().split()
+        for item in items:
+            if category and item.get("category") != category:
+                continue
+            if tokens:
+                haystack = (
+                    item.get("title", "") + " " + item.get("description", "")
+                ).lower()
+                if not all(t in haystack for t in tokens):
+                    continue
+            results.append(item)
+            if len(results) >= limit:
+                break
+        return results
+
+    def get_dataset(
+        self, dataset_id: str, params: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
+        if not dataset_id or not dataset_id.strip():
+            raise ValueError("dataset_id must be a non-empty string")
+
+        index = self._load_index()
+        entry = next((it for it in index if it.get("id") == dataset_id), None)
+        if entry is None:
+            raise ValueError(
+                f"unknown dataset_id {dataset_id!r}; "
+                f"call search_datasets first"
+            )
+
+        endpoint_path = entry["endpoint_path"]
+        url = f"{self.BASE_URL}{endpoint_path}"
+        response = self._client.get(url, params=params or {})
+        response.raise_for_status()
+        return response.json()
+
+    def _extract_items(self, raw: dict[str, Any]) -> list[dict[str, Any]]:
+        """기본은 raw[ITEMS_KEY]. 응답이 중첩이면 서브클래스가 override."""
+        return raw.get(self.ITEMS_KEY, [])
+
+    def close(self) -> None:
+        self._client.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self.close()
