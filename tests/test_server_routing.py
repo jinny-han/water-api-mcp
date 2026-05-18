@@ -5,7 +5,7 @@ from water_api_mcp.server import build_mcp
 from tests.conftest import tool_names
 
 
-def test_all_keys_present_registers_ten_tools() -> None:
+def test_all_keys_present_registers_eleven_tools() -> None:
     config = Config(
         hrfco_api_key="h",
         gims_api_key="g",
@@ -13,13 +13,14 @@ def test_all_keys_present_registers_ten_tools() -> None:
     )
     mcp = build_mcp(config, site="all")
     names = tool_names(mcp)
-    assert len(names) == 10
+    assert len(names) == 11
     assert {n for n in names if n.startswith("hrfco_")} == {
         "hrfco_list_stations",
         "hrfco_get_waterlevel",
         "hrfco_get_rainfall",
         "hrfco_get_dam",
         "hrfco_get_weir",
+        "hrfco_get_floodforecast",
     }
     assert {n for n in names if n.startswith("gims_")} == {
         "gims_list_stations",
@@ -36,14 +37,14 @@ def test_no_site_arg_is_same_as_all() -> None:
     config = Config(hrfco_api_key="h", gims_api_key="g", kwater_api_key="k")
     mcp = build_mcp(config)  # default site="all"
     names = tool_names(mcp)
-    assert len(names) == 10
+    assert len(names) == 11
 
 
-def test_site_hrfco_only_registers_five() -> None:
+def test_site_hrfco_only_registers_six() -> None:
     config = Config(hrfco_api_key="h", gims_api_key="g", kwater_api_key="k")
     mcp = build_mcp(config, site="hrfco")
     names = tool_names(mcp)
-    assert len(names) == 5
+    assert len(names) == 6
     assert all(n.startswith("hrfco_") for n in names)
 
 
@@ -70,8 +71,8 @@ def test_missing_gims_key_skips_gims_tools(
     mcp = build_mcp(config, site="all")
     names = tool_names(mcp)
     assert not any(n.startswith("gims_") for n in names)
-    # Still has HRFCO (5) + K-water (2) = 7
-    assert len(names) == 7
+    # Still has HRFCO (6) + K-water (2) = 8
+    assert len(names) == 8
     stderr = capsys.readouterr().err
     assert "GIMS_API_KEY" in stderr
 

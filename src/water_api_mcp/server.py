@@ -54,7 +54,7 @@ def build_mcp(config: Config, site: str = "all") -> FastMCP:
             )
         else:
             print(
-                "HRFCO_API_KEY missing → 5 HRFCO tools disabled",
+                "HRFCO_API_KEY missing → 6 HRFCO tools disabled",
                 file=sys.stderr,
             )
 

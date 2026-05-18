@@ -45,6 +45,25 @@ class HRFCOClient:
         response.raise_for_status()
         return response.json()
 
+    def get_floodforecast(self, edt: str | None = None) -> dict[str, Any]:
+        """홍수예보 발령 정보를 조회한다.
+
+        다른 4종(수위·강수·댐·보)과 달리 시계열이 아니라 이벤트 목록이며,
+        URL 패턴도 단순하다: `/fldfct/list[.json]` 또는 `/fldfct/list/{edt}.json`.
+        관측소 코드·TimeType·Sdt 같은 파라미터가 없다.
+
+        Args:
+            edt: 종료일(YYYYMMDD). 명시하면 그 날짜 기준 전일 자료,
+                생략하면 전체 관측소의 최근 24시간 자료.
+        """
+        if edt:
+            url = f"{self.BASE_URL}/{self._service_key}/fldfct/list/{edt}.json"
+        else:
+            url = f"{self.BASE_URL}/{self._service_key}/fldfct/list.json"
+        response = self._client.get(url)
+        response.raise_for_status()
+        return response.json()
+
     def close(self) -> None:
         self._client.close()
 

@@ -95,7 +95,7 @@ water-api-mcp --site kwater  # K-water (Phase 2, placeholder — 동작 보장 �
 
 키가 없는 사이트의 도구는 통합 모드에서도 **자동으로 비활성화**됩니다.
 
-## 📚 Phase 1 도구 목록 (총 5개)
+## 📚 Phase 1 도구 목록 (총 6개)
 
 ### 한강홍수통제소 (HRFCO)
 
@@ -106,6 +106,7 @@ water-api-mcp --site kwater  # K-water (Phase 2, placeholder — 동작 보장 �
 | `hrfco_get_rainfall` | 강수량 시계열 |
 | `hrfco_get_dam` | 댐 저수위·유입·방류 시계열 |
 | `hrfco_get_weir` | 보 상·하류 수위·유량 시계열 |
+| `hrfco_get_floodforecast` | 홍수예보 발령 정보 (이벤트 목록) |
 
 ## 🚧 Phase 2 도구 (placeholder, 미완성)
 
@@ -146,7 +147,7 @@ LLM: kwater_get_dataset(dataset_id=...) 호출
 
 ## 🗺️ 로드맵
 
-**Phase 1 (구현 완료 / 실호출 검증 대기)**: HRFCO — 자체 서비스키, 단일 URL 패턴. 도구 5개.
+**Phase 1 (구현 완료 / 실호출 검증 대기)**: HRFCO — 자체 서비스키, 단일 URL 패턴. 도구 6개 (수위·강수·댐·보 시계열 4개 + 관측소 목록 + 홍수예보 발령).
 
 **Phase 2 (계획)**: 7개 사이트를 공통 패턴으로 통합
 - GIMS (Phase 1 placeholder 코드 흡수)

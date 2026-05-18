@@ -23,6 +23,16 @@ def fake_client() -> MagicMock:
             {"ymdhm": "202601010100", "wl": "1.24", "fw": "101"},
         ]
     }
+    client.get_floodforecast.return_value = {
+        "content": [
+            {
+                "ANCDT": "202605181200",
+                "OBSNM": "한강대교",
+                "KIND": "주의보",
+                "RVRNM": "한강",
+            }
+        ]
+    }
     return client
 
 
@@ -31,7 +41,7 @@ def _get_tool_fn(mcp: FastMCP, name: str):
     return mcp._tool_manager.get_tool(name).fn  # type: ignore[attr-defined]
 
 
-async def test_register_tools_adds_five_tools(
+async def test_register_tools_adds_six_tools(
     mcp: FastMCP, fake_client: MagicMock
 ) -> None:
     register_tools(mcp, fake_client)
@@ -43,6 +53,7 @@ async def test_register_tools_adds_five_tools(
         "hrfco_get_rainfall",
         "hrfco_get_dam",
         "hrfco_get_weir",
+        "hrfco_get_floodforecast",
     }
 
 
@@ -126,3 +137,36 @@ def test_get_waterlevel_within_limit_marks_not_truncated(
     assert result["truncated"] is False
     assert len(result["data"]) == 2
     assert result["last_timestamp"] is None
+
+
+def test_floodforecast_default_edt_none(
+    mcp: FastMCP, fake_client: MagicMock
+) -> None:
+    register_tools(mcp, fake_client)
+    fn = _get_tool_fn(mcp, "hrfco_get_floodforecast")
+
+    result = fn()
+
+    fake_client.get_floodforecast.assert_called_once_with(edt=None)
+    assert result == {
+        "source": "hrfco",
+        "data": [
+            {
+                "ANCDT": "202605181200",
+                "OBSNM": "한강대교",
+                "KIND": "주의보",
+                "RVRNM": "한강",
+            }
+        ],
+    }
+
+
+def test_floodforecast_forwards_edt(
+    mcp: FastMCP, fake_client: MagicMock
+) -> None:
+    register_tools(mcp, fake_client)
+    fn = _get_tool_fn(mcp, "hrfco_get_floodforecast")
+
+    fn(edt="20260518")
+
+    fake_client.get_floodforecast.assert_called_once_with(edt="20260518")

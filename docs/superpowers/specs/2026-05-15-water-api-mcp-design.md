@@ -109,7 +109,7 @@ water-api-mcp = "water_api_mcp.server:main"
 
 ## 5. 도구 정의
 
-### 5.1 HRFCO 도구 (5개)
+### 5.1 HRFCO 도구 (6개)
 
 > ⚠️ 아래 응답 필드는 **예상값**이다. 구현 첫 단계에서 실제 API 응답을 점검한 뒤 확정한다.
 
@@ -119,9 +119,12 @@ water-api-mcp = "water_api_mcp.server:main"
 | `hrfco_get_rainfall` | `station_code, start, end, interval, limit` | 시계열 [{time, rainfall_mm}] |
 | `hrfco_get_dam` | `dam_code, start, end, interval, limit` | [{time, storage_level_m, inflow_m3s, outflow_m3s}] |
 | `hrfco_get_weir` | `weir_code, start, end, interval, limit` | [{time, upstream_level, downstream_level, flow}] |
-| `hrfco_list_stations` | `type: "waterlevel"\|"rainfall"\|"dam"\|"weir"` | [{code, name, river, lat?, lon?}] (좌표 포함 여부는 API 확인 후) |
+| `hrfco_list_stations` | `type: "waterlevel"\|"rainfall"\|"dam"\|"bo"` | [{code, name, river, lat, lon}] (좌표 포함됨) |
+| `hrfco_get_floodforecast` | `edt: str(YYYYMMDD)\|None = None` | [{ANCDT, OBSNM, KIND, RVRNM, STTCURHGT, ...}] — 이벤트 목록 (시계열 아님) |
 
-API URL 패턴: `https://api.hrfco.go.kr/{ServiceKey}/{type}/list/{interval}/{station}/{start}/{end}.json`
+API URL 패턴:
+- 시계열: `https://api.hrfco.go.kr/{ServiceKey}/{type}/list/{interval}/{station}/{start}/{end}.json`
+- 홍수예보 발령: `https://api.hrfco.go.kr/{ServiceKey}/fldfct/list[/edt].json`
 
 페이징: `limit`을 초과한 응답은 응답 본문에 `truncated: true`와 마지막 timestamp를 포함하여 LLM이 후속 호출을 결정할 수 있도록 한다.
 

@@ -1,7 +1,12 @@
-"""HRFCO MCP 도구 정의. `register_tools(mcp, client)`로 5개 도구를 등록한다.
+"""HRFCO MCP 도구 정의. `register_tools(mcp, client)`로 6개 도구를 등록한다.
 
 도구 함수는 동기(`def`)다. FastMCP가 자동으로 스레드풀에 dispatch하므로
 이벤트 루프 블로킹은 발생하지 않는다.
+
+도구 구성:
+- `hrfco_list_stations`: 관측소 메타데이터 (수위·강수·댐·보)
+- `hrfco_get_waterlevel`, `_rainfall`, `_dam`, `_weir`: 시계열 4종
+- `hrfco_get_floodforecast`: 홍수예보 발령 이벤트 목록 (시계열 아님)
 """
 from __future__ import annotations
 
@@ -141,3 +146,19 @@ def register_tools(mcp: FastMCP, client: HRFCOClient) -> None:
         return shape_timeseries(
             raw, source=_SOURCE, items_key=_ITEMS_KEY, time_key=_TIME_KEY, limit=limit
         )
+
+    @mcp.tool()
+    def hrfco_get_floodforecast(edt: str | None = None) -> dict[str, Any]:
+        """홍수예보 발령 정보를 조회한다.
+
+        시계열이 아니라 이벤트 목록이라 truncated/last_timestamp 없이
+        `{source, data}` 형태로만 반환한다. 응답의 각 항목은 발표일시(ANCDT),
+        지점(OBSNM), 예보종류(KIND), 강명(RVRNM), 현재수위(STTCURHGT) 등을
+        포함한다.
+
+        Args:
+            edt: 종료일(YYYYMMDD). 명시하면 그 날짜 기준 전일 자료,
+                생략하면 전체 관측소의 최근 24시간 자료.
+        """
+        raw = client.get_floodforecast(edt=edt)
+        return shape_list(raw, source=_SOURCE, items_key=_ITEMS_KEY)
