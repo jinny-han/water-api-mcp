@@ -2,6 +2,8 @@
 name = "water-api-mcp"
 version = "0.1.0"
 description = "MCP server for Korean water-related government APIs (HRFCO, GIMS, K-water)"
+keywords = ["mcp", "claude", "korean-government", "water", "groundwater", "hrfco", "gims", "kwater"]
+authors = [{ name = "<USERNAME>" }]
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -20,6 +22,11 @@ dev = [
 
 [project.scripts]
 water-api-mcp = "water_api_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/<USERNAME>/water-api-mcp"
+Repository = "https://github.com/<USERNAME>/water-api-mcp"
+Issues = "https://github.com/<USERNAME>/water-api-mcp/issues"
 
 [build-system]
 requires = ["hatchling"]
