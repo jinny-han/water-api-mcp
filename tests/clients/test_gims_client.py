@@ -96,3 +96,16 @@ def test_context_manager_closes_underlying_client() -> None:
         client.list_stations()
 
     assert client._client.is_closed
+
+
+@respx.mock
+def test_service_key_is_included_in_query() -> None:
+    route = respx.get(f"{BASE}/stations").mock(
+        return_value=httpx.Response(200, json={"items": []})
+    )
+
+    client = GIMSClient(service_key="k")
+    client.list_stations()
+
+    query = route.calls[0].request.url.query.decode()
+    assert "serviceKey=k" in query

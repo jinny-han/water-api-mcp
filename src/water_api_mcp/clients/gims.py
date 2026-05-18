@@ -16,6 +16,9 @@ class GIMSClient:
 
     def __init__(self, service_key: str, timeout: float = 10.0) -> None:
         self._service_key = service_key
+        # serviceKey is injected as a default client-level param. Methods must
+        # NOT re-pass serviceKey in their own `params=...` argument, or the
+        # default will be clobbered for that single request.
         self._client = httpx.Client(
             timeout=timeout, params={"serviceKey": service_key}
         )
