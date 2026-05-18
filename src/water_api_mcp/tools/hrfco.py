@@ -10,28 +10,11 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 from water_api_mcp.clients.hrfco import HRFCOClient, Interval, StationType
+from water_api_mcp.tools._helpers import shape_list, shape_timeseries
 
-
-def _shape_timeseries(raw: dict[str, Any], limit: int) -> dict[str, Any]:
-    items = raw.get("content", [])
-    if limit <= 0:
-        return {
-            "source": "hrfco",
-            "truncated": bool(items),
-            "data": [],
-            "last_timestamp": None,
-        }
-    truncated = len(items) > limit
-    return {
-        "source": "hrfco",
-        "truncated": truncated,
-        "data": items[:limit],
-        "last_timestamp": items[limit - 1].get("ymdhm") if truncated else None,
-    }
-
-
-def _shape_list(raw: dict[str, Any]) -> dict[str, Any]:
-    return {"source": "hrfco", "data": raw.get("content", [])}
+_SOURCE = "hrfco"
+_ITEMS_KEY = "content"
+_TIME_KEY = "ymdhm"
 
 
 def register_tools(mcp: FastMCP, client: HRFCOClient) -> None:
@@ -44,7 +27,7 @@ def register_tools(mcp: FastMCP, client: HRFCOClient) -> None:
                 dam=댐, bo=보).
         """
         raw = client.list_stations(station_type)
-        return _shape_list(raw)
+        return shape_list(raw, source=_SOURCE, items_key=_ITEMS_KEY)
 
     @mcp.tool()
     def hrfco_get_waterlevel(
@@ -71,7 +54,9 @@ def register_tools(mcp: FastMCP, client: HRFCOClient) -> None:
             end=end,
             interval=interval,
         )
-        return _shape_timeseries(raw, limit)
+        return shape_timeseries(
+            raw, source=_SOURCE, items_key=_ITEMS_KEY, time_key=_TIME_KEY, limit=limit
+        )
 
     @mcp.tool()
     def hrfco_get_rainfall(
@@ -97,7 +82,9 @@ def register_tools(mcp: FastMCP, client: HRFCOClient) -> None:
             end=end,
             interval=interval,
         )
-        return _shape_timeseries(raw, limit)
+        return shape_timeseries(
+            raw, source=_SOURCE, items_key=_ITEMS_KEY, time_key=_TIME_KEY, limit=limit
+        )
 
     @mcp.tool()
     def hrfco_get_dam(
@@ -123,7 +110,9 @@ def register_tools(mcp: FastMCP, client: HRFCOClient) -> None:
             end=end,
             interval=interval,
         )
-        return _shape_timeseries(raw, limit)
+        return shape_timeseries(
+            raw, source=_SOURCE, items_key=_ITEMS_KEY, time_key=_TIME_KEY, limit=limit
+        )
 
     @mcp.tool()
     def hrfco_get_weir(
@@ -149,4 +138,6 @@ def register_tools(mcp: FastMCP, client: HRFCOClient) -> None:
             end=end,
             interval=interval,
         )
-        return _shape_timeseries(raw, limit)
+        return shape_timeseries(
+            raw, source=_SOURCE, items_key=_ITEMS_KEY, time_key=_TIME_KEY, limit=limit
+        )

@@ -106,3 +106,23 @@ def test_shape_timeseries_rejects_non_positive_limit(
     assert result["data"] == []
     assert result["truncated"] is True  # underlying data existed
     assert result["last_timestamp"] is None
+
+
+def test_get_waterlevel_within_limit_marks_not_truncated(
+    mcp: FastMCP, fake_client: MagicMock
+) -> None:
+    register_tools(mcp, fake_client)
+    fn = _get_tool_fn(mcp, "hrfco_get_waterlevel")
+
+    # fake_client returns 2 items; limit=5 means all items fit, not truncated.
+    result = fn(
+        station_code="1018640",
+        start="202601010000",
+        end="202601020000",
+        interval="1H",
+        limit=5,
+    )
+
+    assert result["truncated"] is False
+    assert len(result["data"]) == 2
+    assert result["last_timestamp"] is None

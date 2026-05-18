@@ -10,28 +10,13 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 from water_api_mcp.clients.gims import GIMSClient
+from water_api_mcp.tools._helpers import shape_list, shape_timeseries
 
-
-def _shape_list(raw: dict[str, Any]) -> dict[str, Any]:
-    return {"source": "gims", "data": raw.get("items", [])}
-
-
-def _shape_timeseries(raw: dict[str, Any], limit: int) -> dict[str, Any]:
-    items = raw.get("items", [])
-    if limit <= 0:
-        return {
-            "source": "gims",
-            "truncated": bool(items),
-            "data": [],
-            "last_timestamp": None,
-        }
-    truncated = len(items) > limit
-    return {
-        "source": "gims",
-        "truncated": truncated,
-        "data": items[:limit],
-        "last_timestamp": items[limit - 1].get("time") if truncated else None,
-    }
+_SOURCE = "gims"
+_ITEMS_KEY = "items"
+# Task 0 확인 후 실제 시계열 응답의 시간 필드명에 맞게 교체.
+# 후보: "time", "msr_dt", "obs_dt", "obsrvtn_dt" 등.
+_TIME_KEY = "time"
 
 
 def register_tools(mcp: FastMCP, client: GIMSClient) -> None:
@@ -43,7 +28,7 @@ def register_tools(mcp: FastMCP, client: GIMSClient) -> None:
             region: 지역 필터(시도/시군구 명, 예: "대전"). 기본 None(전체).
         """
         raw = client.list_stations(region=region)
-        return _shape_list(raw)
+        return shape_list(raw, source=_SOURCE, items_key=_ITEMS_KEY)
 
     @mcp.tool()
     def gims_get_groundwater_level(
@@ -59,7 +44,9 @@ def register_tools(mcp: FastMCP, client: GIMSClient) -> None:
                 다음 호출의 start로 사용해 이어 조회할 수 있다.
         """
         raw = client.get_groundwater_level(station_code, start, end)
-        return _shape_timeseries(raw, limit)
+        return shape_timeseries(
+            raw, source=_SOURCE, items_key=_ITEMS_KEY, time_key=_TIME_KEY, limit=limit
+        )
 
     @mcp.tool()
     def gims_get_water_quality(
@@ -73,4 +60,4 @@ def register_tools(mcp: FastMCP, client: GIMSClient) -> None:
                 Task 0 확인 결과에 맞춰 파라미터를 수정한다.
         """
         raw = client.get_water_quality(station_code, year)
-        return _shape_list(raw)
+        return shape_list(raw, source=_SOURCE, items_key=_ITEMS_KEY)
