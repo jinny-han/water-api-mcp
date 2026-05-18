@@ -5,7 +5,8 @@
   2) 없으면 패키지에 동봉된 정적 인덱스(JSON)에서 로컬 필터링
 
 현재 구현은 (2) 정적 인덱스 fallback 기반. (1)이 가능해지면
-`search_datasets` 메서드 본문만 교체하면 된다.
+`search_datasets` 메서드 본문만 교체하면 된다. 인덱스 파일을 채우는
+스크래퍼는 `scripts/scrape_kwater_index.py`에 stub으로 마련되어 있다.
 
 조회(`get_dataset`)는 데이터셋 ID 기반 단일 GET 호출. 데이터셋마다 호출 URL과
 파라미터 구조가 달라서 raw 응답을 그대로 반환한다.
@@ -13,6 +14,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from importlib.resources import files
 from pathlib import Path
 from typing import Any, Literal
@@ -40,17 +42,24 @@ class KwaterClient:
         )
         self._index_path = index_path or self._default_index_path()
         self._index_cache: list[dict[str, Any]] | None = None
+        # 인덱스 로딩은 FastMCP의 스레드풀 dispatch 하에서 동시 호출될 수 있다.
+        # double-checked locking으로 보호한다.
+        self._index_lock = threading.Lock()
 
     @staticmethod
     def _default_index_path() -> Path:
-        # importlib.resources gives a MultiplexedPath; convert to a real Path
-        # via str() so we can use Path operations consistently.
+        # importlib.resources.files() returns a Traversable; for editable
+        # installs and wheel installs, str() yields a usable filesystem path.
+        # This is fragile under zip-installed packages but acceptable for the
+        # current distribution model (uvx/uv tool install both extract to disk).
         return Path(str(files("water_api_mcp") / "_data" / "kwater_index.json"))
 
     def _load_index(self) -> list[dict[str, Any]]:
         if self._index_cache is None:
-            text = self._index_path.read_text(encoding="utf-8")
-            self._index_cache = json.loads(text)
+            with self._index_lock:
+                if self._index_cache is None:  # double-checked locking
+                    text = self._index_path.read_text(encoding="utf-8")
+                    self._index_cache = json.loads(text)
         return self._index_cache
 
     def search_datasets(
@@ -62,17 +71,17 @@ class KwaterClient:
     ) -> list[dict[str, Any]]:
         items = self._load_index()
         results: list[dict[str, Any]] = []
-        q = query.strip().lower()
+        tokens = query.strip().lower().split()  # multi-token AND match
         for item in items:
             if category and item.get("category") != category:
                 continue
             if dataset_type and item.get("dataset_type") != dataset_type:
                 continue
-            if q:
+            if tokens:
                 haystack = (
                     item.get("title", "") + " " + item.get("description", "")
                 ).lower()
-                if q not in haystack:
+                if not all(t in haystack for t in tokens):
                     continue
             results.append(item)
             if len(results) >= limit:

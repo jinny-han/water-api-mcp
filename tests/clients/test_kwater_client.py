@@ -137,6 +137,27 @@ def test_default_index_path_uses_packaged_data() -> None:
     """When `index_path` is not supplied, the client must locate the packaged
     seed file (`src/water_api_mcp/_data/kwater_index.json`)."""
     client = KwaterClient(service_key="k")
-    # Should not raise. The packaged file may contain only a placeholder entry.
+    # Should not raise. The packaged seed file is an empty array.
     results = client.search_datasets(query="")
     assert isinstance(results, list)
+
+
+def test_search_multi_token_query_uses_all_tokens(index_path: Path) -> None:
+    """Multi-token query: all tokens must appear in the haystack."""
+    client = KwaterClient(service_key="k", index_path=index_path)
+
+    # Both "다목적댐" and "발전" appear in DS001's title.
+    results = client.search_datasets(query="다목적댐 발전")
+    assert [r["id"] for r in results] == ["DS001"]
+
+    # "발전" appears only in DS001; "수질" appears only in DS003. No item has both.
+    results = client.search_datasets(query="발전 수질")
+    assert results == []
+
+
+def test_search_combined_category_and_query(index_path: Path) -> None:
+    client = KwaterClient(service_key="k", index_path=index_path)
+
+    # category="수자원" filters to DS001 + DS002; query="발전" further filters to DS001.
+    results = client.search_datasets(query="발전", category="수자원")
+    assert [r["id"] for r in results] == ["DS001"]
