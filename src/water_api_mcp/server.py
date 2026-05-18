@@ -96,9 +96,13 @@ def main() -> None:
 
     config = Config.from_env()
     mcp = build_mcp(config, site=args.site)
-    # TODO: register a teardown hook to call client.close() on each client
-    # (currently OK because anyio.run / OS cleanup handles socket release at
-    # process exit for stdio transport).
+    # PHASE2-TODO: clients created inside build_mcp are not closed on shutdown.
+    # OK for stdio (process exits, OS cleans up sockets). When adding non-stdio
+    # transports (HTTP/SSE) or embedding build_mcp in a long-lived process,
+    # either:
+    #   (a) return (FastMCP, list[Closeable]) from build_mcp so callers close
+    #       clients explicitly, or
+    #   (b) use FastMCP lifespan hooks to register client.close() callbacks.
     mcp.run()
 
 
