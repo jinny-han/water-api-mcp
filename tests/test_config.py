@@ -71,6 +71,17 @@ def test_available_sites_all_keys_present(
     }
 
 
+def test_available_sites_empty_when_no_keys(
+    monkeypatch: pytest.MonkeyPatch, no_dotenv: None
+) -> None:
+    for var in ("HRFCO_API_KEY", "GIMS_API_KEY", "DATA_GO_KR_API_KEY"):
+        monkeypatch.delenv(var, raising=False)
+
+    config = Config.from_env()
+
+    assert config.available_sites() == set()
+
+
 def test_from_env_empty_string_treated_as_missing(
     monkeypatch: pytest.MonkeyPatch, no_dotenv: None
 ) -> None:

@@ -56,3 +56,13 @@ class Config:
             if getattr(self, field_name) is not None:
                 sites.update(site_set)
         return sites
+
+
+# `_KEY_TO_SITES`의 키와 Config 필드명이 어긋나면 `available_sites()`가 런타임에
+# AttributeError를 낸다. import 시점에서 즉시 잡아준다.
+import dataclasses as _dc  # noqa: E402
+
+assert set(_KEY_TO_SITES) == {f.name for f in _dc.fields(Config)}, (
+    "_KEY_TO_SITES keys do not match Config fields. "
+    "Update the table when adding/renaming Config fields."
+)
