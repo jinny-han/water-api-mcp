@@ -1,7 +1,7 @@
 """Phase 2 사이트들이 공유하는 베이스 클라이언트.
 
-각 사이트는 이 클래스를 상속하고 클래스 속성 4개(BASE_URL, KEY_PARAM_NAME,
-ITEMS_KEY, DEFAULT_FORMAT)만 override한다. 응답 구조가 표준과 다르면
+각 사이트는 이 클래스를 상속하고 클래스 속성(BASE_URL, KEY_PARAM_NAME,
+ITEMS_KEY)을 필요한 것만 override한다. 응답 구조가 표준과 다르면
 `_extract_items` 메서드를 override한다.
 
 데이터셋 인덱스(JSON)는 인스턴스 생성 시 주입한다. K-water 411건 사례처럼
@@ -23,7 +23,6 @@ class DatasetBasedClient:
     BASE_URL: str = ""
     KEY_PARAM_NAME: str = "serviceKey"
     ITEMS_KEY: str = "items"
-    DEFAULT_FORMAT: str = "json"
 
     def __init__(
         self,
