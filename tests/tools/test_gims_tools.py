@@ -79,3 +79,19 @@ def test_get_dataset_wraps_raw_with_source(
     result = fn(dataset_id="groundwater_level", params={"station_code": "GW001"})
 
     assert result == {"source": "gims", "data": {"items": [{"k": "v"}]}}
+
+
+async def test_tools_have_non_empty_descriptions(
+    mcp: FastMCP, client: GIMSClient
+) -> None:
+    """Phase 2 도구의 description이 빈 문자열로 등록되는 회귀를 방지한다.
+    (`__doc__` 할당이 데코레이터 후에 일어나면 description이 empty가 됨)"""
+    register_tools(mcp, client)
+    tools = await mcp.list_tools()
+    for tool in tools:
+        assert tool.description, (
+            f"Tool {tool.name!r}의 description이 비어있음. "
+            "@mcp.tool(description=...) 형태로 데코레이터에 직접 전달해야 함."
+        )
+        # 사이트 한국어 설명이 들어갔는지 확인
+        assert "국가지하수정보센터" in tool.description

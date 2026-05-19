@@ -30,7 +30,31 @@ def register_dataset_tools(
     search_name = f"{prefix}_search_datasets"
     get_name = f"{prefix}_get_dataset"
 
-    @mcp.tool(name=search_name)
+    # NOTE: 도구 description은 `@mcp.tool(description=...)`로 미리 넘긴다.
+    # 데코레이터 시점에 FastMCP가 Tool 객체를 만들면서 fn.__doc__을 읽기 때문에,
+    # 데코레이터 뒤에 `fn.__doc__ = ...`로 할당하면 무효이다 (description이 빈
+    # 문자열로 등록됨).
+    search_description = (
+        f"{site_description_ko}의 데이터셋 메타정보를 검색한다.\n\n"
+        "검색어는 공백으로 토큰화되어 모든 토큰이 제목·설명에 포함된 데이터셋만\n"
+        "반환된다(대소문자 무시). 결과의 `id`를 사용해 같은 사이트의\n"
+        f"`{get_name}`을 호출하면 실제 데이터를 받을 수 있다.\n\n"
+        "Args:\n"
+        "    query: 검색어. 빈 문자열이면 카테고리 필터만 적용.\n"
+        "    category: 카테고리 필터 (사이트별로 다름).\n"
+        "    limit: 반환할 최대 데이터셋 수. 기본 20.\n"
+    )
+    get_description = (
+        f"{site_description_ko}의 특정 데이터셋의 실제 데이터를 조회한다.\n\n"
+        f"먼저 `{search_name}`로 데이터셋을 검색해 id와 필요 파라미터를\n"
+        "확인한 뒤 호출한다.\n\n"
+        "Args:\n"
+        "    dataset_id: 검색 결과의 `id` 필드.\n"
+        "    params: 데이터셋별 쿼리 파라미터 (검색 결과의\n"
+        "        `required_params`/`optional_params` 참고).\n"
+    )
+
+    @mcp.tool(name=search_name, description=search_description)
     def _search_datasets(
         query: str,
         category: str | None = None,
@@ -41,31 +65,10 @@ def register_dataset_tools(
         )
         return {"source": source, "data": results}
 
-    _search_datasets.__doc__ = (
-        f"{site_description_ko}의 데이터셋 메타정보를 검색한다.\n\n"
-        "검색어는 공백으로 토큰화되어 모든 토큰이 제목·설명에 포함된 데이터셋만\n"
-        "반환된다(대소문자 무시). 결과의 `id`를 사용해 같은 사이트의\n"
-        f"`{get_name}`을 호출하면 실제 데이터를 받을 수 있다.\n\n"
-        "Args:\n"
-        "    query: 검색어. 빈 문자열이면 카테고리 필터만 적용.\n"
-        "    category: 카테고리 필터 (사이트별로 다름).\n"
-        "    limit: 반환할 최대 데이터셋 수. 기본 20.\n"
-    )
-
-    @mcp.tool(name=get_name)
+    @mcp.tool(name=get_name, description=get_description)
     def _get_dataset(
         dataset_id: str,
         params: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         raw = client.get_dataset(dataset_id, params=params)
         return {"source": source, "data": raw}
-
-    _get_dataset.__doc__ = (
-        f"{site_description_ko}의 특정 데이터셋의 실제 데이터를 조회한다.\n\n"
-        f"먼저 `{search_name}`로 데이터셋을 검색해 id와 필요 파라미터를\n"
-        "확인한 뒤 호출한다.\n\n"
-        "Args:\n"
-        "    dataset_id: 검색 결과의 `id` 필드.\n"
-        "    params: 데이터셋별 쿼리 파라미터 (검색 결과의\n"
-        "        `required_params`/`optional_params` 참고).\n"
-    )

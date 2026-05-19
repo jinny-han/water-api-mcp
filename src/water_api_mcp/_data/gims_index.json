@@ -1,12 +1,1 @@
-[
-  {
-    "id": "PLACEHOLDER",
-    "title": "GIMS 시드 데이터셋",
-    "description": "GIMS 활용신청 결과를 보고 사용자가 채워야 하는 placeholder. 실제 데이터셋의 id, title, description, endpoint_path, params를 입력하세요.",
-    "category": "지하수",
-    "endpoint_path": "/api/PLACEHOLDER",
-    "required_params": [],
-    "optional_params": [],
-    "notes": "실제 GIMS endpoint는 활용신청 승인 후 마이페이지 또는 활용가이드에서 확인. 사용자가 알려준 정보로 이 항목을 교체."
-  }
-]
+[]
