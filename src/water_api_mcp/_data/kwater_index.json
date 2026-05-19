@@ -1,1 +1,172 @@
-[]
+[
+  {
+    "id": "15098927",
+    "title": "한국수자원공사_물과 여행 정보",
+    "description": "K-water가 관리하는 댐·저수지·하천 인근 여행·관광 정보(체험 프로그램, 시설 안내 등)",
+    "category": "수자원",
+    "apply_url": "https://www.data.go.kr/data/15098927/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099026",
+    "title": "한국수자원공사_다목적댐 발전량",
+    "description": "K-water가 관리하는 다목적댐의 수력 발전량 정보. 전력 생산량 및 국가 전력 수급 계획 지표로 활용",
+    "category": "발전",
+    "apply_url": "https://www.data.go.kr/data/15099026/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099032",
+    "title": "한국수자원공사_다목적댐 수질 정보",
+    "description": "다목적댐 방류수 수질 정보. pH, 용존산소(DO), 클로로필, 염분, 총인(TP) 등 측정값 제공",
+    "category": "수질",
+    "apply_url": "https://www.data.go.kr/data/15099032/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099047",
+    "title": "한국수자원공사_용수댐 운영 정보",
+    "description": "K-water가 관리하는 용수전용댐의 운영 정보. 강우량·유입량·방류량·수위·저수량 데이터 제공",
+    "category": "댐",
+    "apply_url": "https://www.data.go.kr/data/15099047/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099049",
+    "title": "한국수자원공사_다목적댐 운영 정보",
+    "description": "K-water가 관리하는 다목적댐 운영 정보. 강우량·유입량·방류량·수위·저수량·저수율 등 제공",
+    "category": "댐",
+    "apply_url": "https://www.data.go.kr/data/15099049/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099051",
+    "title": "한국수자원공사_다기능보 운영 정보",
+    "description": "K-water가 관리하는 주요 하천 다기능보의 운영 현황. 수위·방류량·수문 개도 등 종합 운영 데이터 제공",
+    "category": "수문",
+    "apply_url": "https://www.data.go.kr/data/15099051/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099052",
+    "title": "한국수자원공사_팔당취수장 수질 정보",
+    "description": "팔당취수장 원수 수질 정보. 냄새물질(Geosmin, 2-MIB)·탁도·pH·알칼리도·전기전도도·온도·생물감시 항목 제공",
+    "category": "수질",
+    "apply_url": "https://www.data.go.kr/data/15099052/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099094",
+    "title": "한국수자원공사_다목적댐 가뭄정보",
+    "description": "다목적댐의 가뭄 대응 단계(관심·주의·경계·심각) 및 저수율 정보 제공",
+    "category": "댐",
+    "apply_url": "https://www.data.go.kr/data/15099094/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099100",
+    "title": "한국수자원공사_공업생활용수 수질 정보",
+    "description": "K-water 관리 광역·공업용수 정수장에서 공급하는 공업용수 및 생활용수 수질 정보(일별·주별·월별)",
+    "category": "수질",
+    "apply_url": "https://www.data.go.kr/data/15099100/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099103",
+    "title": "한국수자원공사_낙동강 하굿둑 염분2",
+    "description": "낙동강 하굿둑 수심별 염분·수온·전기전도도 관측 데이터 제공",
+    "category": "수자원",
+    "apply_url": "https://www.data.go.kr/data/15099103/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099104",
+    "title": "한국수자원공사_다목적댐 발전소 운영현황",
+    "description": "K-water가 관리하는 다목적댐 발전소의 운영 현황. 설비용량·발전량·가동 상태 등 성과 지표 제공",
+    "category": "발전",
+    "apply_url": "https://www.data.go.kr/data/15099104/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099105",
+    "title": "한국수자원공사_댐코드 조회",
+    "description": "K-water가 관리하는 댐(다목적댐·용수댐) 및 보의 고유 코드 정보. 타 데이터셋 조회 시 필요한 댐·보 식별 코드 제공",
+    "category": "댐",
+    "apply_url": "https://www.data.go.kr/data/15099105/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099107",
+    "title": "한국수자원공사_수문 제원 현황",
+    "description": "K-water가 관리하는 댐 및 보의 제원 정보. 형식·높이·길이·저수면적·계획홍수위·총저수용량 등 구조 제원 제공",
+    "category": "수문",
+    "apply_url": "https://www.data.go.kr/data/15099107/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099110",
+    "title": "한국수자원공사_수문 운영 정보",
+    "description": "K-water가 관리하는 댐 및 보 61개소의 수문 운영 정보. 댐수위·강우량·유입량·총방류량·저수량 10분·시간·일별 제공",
+    "category": "수문",
+    "apply_url": "https://www.data.go.kr/data/15099110/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15099115",
+    "title": "한국수자원공사_우량수위 관측소 운영 정보",
+    "description": "K-water가 운영하는 우량·수위 관측소의 강우량(mm)·누적우량·수위·유량 데이터(시간별) 제공",
+    "category": "수자원",
+    "apply_url": "https://www.data.go.kr/data/15099115/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15130647",
+    "title": "한국수자원공사_낙동강 하굿둑 강우량",
+    "description": "낙동강 하굿둑 강우량 데이터를 10분·시간·일별 간격으로 제공하는 Open API 서비스",
+    "category": "수자원",
+    "apply_url": "https://www.data.go.kr/data/15130647/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  },
+  {
+    "id": "15133195",
+    "title": "한국수자원공사_조선시대 측우기 정보",
+    "description": "조선시대 측우기를 이용한 역사적 강우량 측정 기록. K-water가 제공하는 역사·문화 수자원 데이터",
+    "category": "수자원",
+    "apply_url": "https://www.data.go.kr/data/15133195/openapi.do",
+    "endpoint_path": "",
+    "required_params": [],
+    "optional_params": []
+  }
+]
