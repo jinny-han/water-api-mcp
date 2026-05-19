@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import threading
+from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
@@ -44,11 +45,16 @@ class DatasetBasedClient:
 
     @classmethod
     def _default_index_path(cls) -> Path:
-        """서브클래스가 override해서 자신의 _data/<site>_index.json을 가리킨다."""
-        raise NotImplementedError(
-            f"{cls.__name__} must override _default_index_path "
-            "(or callers must pass index_path explicitly)"
-        )
+        """`_data/<slug>_index.json` 경로를 반환한다.
+
+        slug는 클래스명에서 'Client' 접미사를 떼고 소문자화한 값이다.
+        예: `GIMSClient` → `gims`, `KwaterClient` → `kwater`,
+        `NierClient` → `nier`.
+
+        규약이 안 맞는 서브클래스는 override해서 명시적 path를 반환한다.
+        """
+        slug = cls.__name__.lower().removesuffix("client")
+        return Path(str(files("water_api_mcp") / "_data" / f"{slug}_index.json"))
 
     def _load_index(self) -> list[dict[str, Any]]:
         if self._index_cache is None:
