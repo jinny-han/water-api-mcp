@@ -65,15 +65,13 @@ def fetch_by_filter(
     return all_items
 
 
-def to_index_entry(item: dict[str, Any]) -> dict[str, Any]:
-    """API 응답 항목을 우리 인덱스 JSON 스키마로 변환."""
+def to_dataset_entry(item: dict[str, Any]) -> dict[str, Any]:
+    """API 응답 항목을 우리 인덱스 JSON 스키마로 변환 (operation 단위)."""
     list_id = item.get("list_id", "")
     return {
         "id": str(list_id),
-        "operation_seq": str(item.get("operation_seq", "")),
         "title": item.get("list_title") or item.get("title", ""),
-        "operation_name": item.get("operation_nm", ""),
-        "description": (item.get("desc") or "").strip()[:500],  # 너무 길면 자름
+        "description": (item.get("desc") or "").strip()[:500],
         "category": item.get("new_category_nm") or item.get("category_nm", ""),
         "keywords": item.get("keywords", ""),
         "organization": item.get("org_nm", ""),
@@ -81,15 +79,48 @@ def to_index_entry(item: dict[str, Any]) -> dict[str, Any]:
         "apply_url": f"https://www.data.go.kr/data/{list_id}/openapi.do" if list_id else "",
         "meta_url": item.get("meta_url", ""),
         "data_format": item.get("data_format", ""),
-        "request_params_ko": item.get("request_param_nm", ""),
-        "request_params_en": item.get("request_param_nm_en", ""),
-        "response_params_ko": item.get("response_param_nm", ""),
-        "response_params_en": item.get("response_param_nm_en", ""),
-        # 사용자가 활용신청 후 호출 가이드 보고 채움
-        "endpoint_path": "",
-        "required_params": [],
-        "optional_params": [],
+        # operation 정보 (dedupe 시 operations 배열로 합쳐짐)
+        "_operation_seq": str(item.get("operation_seq", "")),
+        "_operation_name": item.get("operation_nm", ""),
+        "_request_params_ko": item.get("request_param_nm", ""),
+        "_request_params_en": item.get("request_param_nm_en", ""),
+        "_response_params_ko": item.get("response_param_nm", ""),
+        "_response_params_en": item.get("response_param_nm_en", ""),
     }
+
+
+def dedupe_by_list_id(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """같은 list_id의 여러 operation entry를 한 entry + operations 배열로 통합."""
+    grouped: dict[str, dict[str, Any]] = {}
+    for e in entries:
+        lid = e["id"]
+        if lid not in grouped:
+            grouped[lid] = {
+                "id": e["id"],
+                "title": e["title"],
+                "description": e["description"],
+                "category": e["category"],
+                "keywords": e["keywords"],
+                "organization": e["organization"],
+                "org_cd": e["org_cd"],
+                "apply_url": e["apply_url"],
+                "meta_url": e["meta_url"],
+                "data_format": e["data_format"],
+                "operations": [],
+                # 사용자가 활용신청 후 호출 가이드 보고 채움 (operation별 또는 데이터셋 공통)
+                "endpoint_path": "",
+                "required_params": [],
+                "optional_params": [],
+            }
+        grouped[lid]["operations"].append({
+            "operation_seq": e["_operation_seq"],
+            "operation_name": e["_operation_name"],
+            "request_params_en": e["_request_params_en"],
+            "request_params_ko": e["_request_params_ko"],
+            "response_params_en": e["_response_params_en"],
+            "response_params_ko": e["_response_params_ko"],
+        })
+    return list(grouped.values())
 
 
 def filter_by_keyword(
@@ -108,12 +139,23 @@ def filter_by_keyword(
     return result
 
 
+def merge_unique(*item_lists: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """여러 검색 결과를 (list_id + operation_seq) 키로 중복 제거하며 합친다."""
+    seen: set[str] = set()
+    merged: list[dict[str, Any]] = []
+    for items in item_lists:
+        for it in items:
+            key = f"{it.get('list_id','')}_{it.get('operation_seq','')}"
+            if key in seen:
+                continue
+            seen.add(key)
+            merged.append(it)
+    return merged
+
+
 def write_index(site_name: str, entries: list[dict[str, Any]]) -> None:
-    """사이트 인덱스 JSON 저장 (id 기준 정렬, operation_seq tiebreaker)."""
-    entries_sorted = sorted(
-        entries,
-        key=lambda e: (e.get("id", ""), e.get("operation_seq", "")),
-    )
+    """사이트 인덱스 JSON 저장 (id 기준 정렬)."""
+    entries_sorted = sorted(entries, key=lambda e: e.get("id", ""))
     path = DATA_DIR / f"{site_name}_index.json"
     path.write_text(
         json.dumps(entries_sorted, ensure_ascii=False, indent=2),
@@ -134,44 +176,57 @@ def main() -> int:
 
     print("  K-water (한국수자원공사 B500001):")
     kwater_items = fetch_by_filter(key, {"org_cd::EQ": "B500001"})
-    print(f"    수집: {len(kwater_items)} entries")
+    print(f"    수집: {len(kwater_items)} entries (operation 단위)")
 
     print("  NIER (국립환경과학원 1482021):")
     nier_items = fetch_by_filter(key, {"org_cd::EQ": "1482021"})
-    print(f"    수집: {len(nier_items)} entries")
+    print(f"    수집: {len(nier_items)} entries (operation 단위)")
 
-    print("  하수도 (한국환경공단 B552584):")
+    print("  하수도 (한국환경공단 B552584 + 키워드 '하수도'):")
     envcorp_items = fetch_by_filter(key, {"org_cd::EQ": "B552584"})
-    print(f"    수집: {len(envcorp_items)} entries")
+    sewage_kw_items = fetch_by_filter(key, {"keywords::LIKE": "하수도"})
+    sewage_combined = merge_unique(envcorp_items, sewage_kw_items)
+    print(
+        f"    수집: 한국환경공단 {len(envcorp_items)} + 하수도 키워드 {len(sewage_kw_items)} "
+        f"= 중복제거 {len(sewage_combined)} entries"
+    )
 
     # 2. 주제별 추가 수집 (가뭄 — 운영기관 무관)
     print("[2/3] 주제별 카탈로그 수집...")
     print("  가뭄 (keywords LIKE 가뭄):")
     drought_items = fetch_by_filter(key, {"keywords::LIKE": "가뭄"})
-    print(f"    수집: {len(drought_items)} entries")
+    print(f"    수집: {len(drought_items)} entries (operation 단위)")
 
     # 3. K-water 결과의 부분집합으로 GIMS·상수도 추출
     print("[3/3] K-water subset에서 GIMS·상수도 분리...")
 
-    # 인덱스 변환·필터
-    kwater_entries = [to_index_entry(it) for it in kwater_items]
-    nier_entries = [to_index_entry(it) for it in nier_items]
-    sewage_entries = [to_index_entry(it) for it in envcorp_items]  # 한국환경공단 전체
-    drought_entries = [to_index_entry(it) for it in drought_items]
+    # operation 단위 인덱스 변환
+    kwater_ops = [to_dataset_entry(it) for it in kwater_items]
+    nier_ops = [to_dataset_entry(it) for it in nier_items]
+    sewage_ops = [to_dataset_entry(it) for it in sewage_combined]
+    drought_ops = [to_dataset_entry(it) for it in drought_items]
 
-    # K-water 153건 중 지하수 → GIMS, 상수도/수돗물 → waterworks
-    gims_subset = filter_by_keyword(kwater_entries, ["지하수"])
-    waterworks_subset = filter_by_keyword(kwater_entries, ["상수도", "수돗물", "수도시설"])
+    # K-water operation 중 지하수 → GIMS, 상수도/수돗물 → waterworks
+    gims_ops = filter_by_keyword(kwater_ops, ["지하수"])
+    waterworks_ops = filter_by_keyword(kwater_ops, ["상수도", "수돗물", "수도시설"])
+
+    # ★ dedupe: list_id 단위로 합치고 operation들은 operations 배열로 통합
+    kwater_entries = dedupe_by_list_id(kwater_ops)
+    nier_entries = dedupe_by_list_id(nier_ops)
+    sewage_entries = dedupe_by_list_id(sewage_ops)
+    drought_entries = dedupe_by_list_id(drought_ops)
+    gims_entries = dedupe_by_list_id(gims_ops)
+    waterworks_entries = dedupe_by_list_id(waterworks_ops)
 
     # 결과 저장
     print()
-    print("=== 인덱스 저장 ===")
+    print("=== 인덱스 저장 (list_id 단위 dedupe 적용) ===")
     write_index("kwater", kwater_entries)
     write_index("nier", nier_entries)
     write_index("sewage", sewage_entries)
     write_index("drought", drought_entries)
-    write_index("gims", gims_subset)
-    write_index("waterworks", waterworks_subset)
+    write_index("gims", gims_entries)
+    write_index("waterworks", waterworks_entries)
 
     print()
     print("완료. README의 '데이터셋 인덱스 채우기' 섹션을 참고해서")
