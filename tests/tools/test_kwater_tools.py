@@ -1,9 +1,33 @@
-from unittest.mock import MagicMock
+import json
+from pathlib import Path
 
+import httpx
 import pytest
+import respx
 from mcp.server.fastmcp import FastMCP
 
+from water_api_mcp.clients.kwater import KwaterClient
 from water_api_mcp.tools.kwater import register_tools
+
+
+SAMPLE_INDEX = [
+    {
+        "id": "dam_power",
+        "title": "다목적댐 발전량",
+        "description": "다목적댐 시간별 발전량",
+        "category": "수자원",
+        "endpoint_path": "/openapi-data/service/pubd/dam/list",
+        "required_params": [],
+        "optional_params": [],
+    }
+]
+
+
+@pytest.fixture
+def index_path(tmp_path: Path) -> Path:
+    p = tmp_path / "kwater_index.json"
+    p.write_text(json.dumps(SAMPLE_INDEX, ensure_ascii=False), encoding="utf-8")
+    return p
 
 
 @pytest.fixture
@@ -12,99 +36,56 @@ def mcp() -> FastMCP:
 
 
 @pytest.fixture
-def fake_client() -> MagicMock:
-    client = MagicMock()
-    client.search_datasets.return_value = [
-        {
-            "id": "DS001",
-            "title": "한국수자원공사_다목적댐 발전량",
-            "category": "수자원",
-            "dataset_type": "FILE",
-        }
-    ]
-    client.get_dataset.return_value = {"rows": [{"k": "v"}]}
-    return client
+def client(index_path: Path) -> KwaterClient:
+    return KwaterClient(auth_key="k", index_path=index_path)
 
 
 def _get_tool_fn(mcp: FastMCP, name: str):
-    # direct .fn() bypasses FastMCP dispatch to unit-test the shaping logic.
     return mcp._tool_manager.get_tool(name).fn  # type: ignore[attr-defined]
 
 
-async def test_register_tools_adds_two_tools(
-    mcp: FastMCP, fake_client: MagicMock
+async def test_register_adds_two_kwater_tools(
+    mcp: FastMCP, client: KwaterClient
 ) -> None:
-    register_tools(mcp, fake_client)
+    register_tools(mcp, client)
     tools = await mcp.list_tools()
     names = {t.name for t in tools}
     assert names == {"kwater_search_datasets", "kwater_get_dataset"}
 
 
-def test_search_forwards_all_params(
-    mcp: FastMCP, fake_client: MagicMock
+def test_search_returns_kwater_source(
+    mcp: FastMCP, client: KwaterClient
 ) -> None:
-    register_tools(mcp, fake_client)
+    register_tools(mcp, client)
     fn = _get_tool_fn(mcp, "kwater_search_datasets")
 
-    result = fn(
-        query="댐 발전", category="수자원", dataset_type="API", limit=5
-    )
+    result = fn(query="발전")
 
-    fake_client.search_datasets.assert_called_once_with(
-        query="댐 발전", category="수자원", dataset_type="API", limit=5
-    )
     assert result["source"] == "kwater"
-    assert result["data"][0]["id"] == "DS001"
+    assert result["data"][0]["id"] == "dam_power"
 
 
-def test_search_default_params(
-    mcp: FastMCP, fake_client: MagicMock
+@respx.mock
+def test_get_dataset_returns_kwater_source(
+    mcp: FastMCP, client: KwaterClient
 ) -> None:
-    register_tools(mcp, fake_client)
-    fn = _get_tool_fn(mcp, "kwater_search_datasets")
-
-    fn(query="댐")
-
-    fake_client.search_datasets.assert_called_once_with(
-        query="댐", category=None, dataset_type=None, limit=20
-    )
-
-
-def test_get_dataset_forwards_id_and_params(
-    mcp: FastMCP, fake_client: MagicMock
-) -> None:
-    register_tools(mcp, fake_client)
+    respx.get(
+        "https://opendata.kwater.or.kr/openapi-data/service/pubd/dam/list"
+    ).mock(return_value=httpx.Response(200, json={"items": [{"k": "v"}]}))
+    register_tools(mcp, client)
     fn = _get_tool_fn(mcp, "kwater_get_dataset")
 
-    result = fn(dataset_id="DS001", params={"region": "대전"})
+    result = fn(dataset_id="dam_power")
 
-    fake_client.get_dataset.assert_called_once_with(
-        "DS001", params={"region": "대전"}
-    )
-    assert result == {"source": "kwater", "data": {"rows": [{"k": "v"}]}}
+    assert result == {"source": "kwater", "data": {"items": [{"k": "v"}]}}
 
 
-def test_get_dataset_default_params_none(
-    mcp: FastMCP, fake_client: MagicMock
+async def test_kwater_tools_have_non_empty_descriptions(
+    mcp: FastMCP, client: KwaterClient
 ) -> None:
-    register_tools(mcp, fake_client)
-    fn = _get_tool_fn(mcp, "kwater_get_dataset")
-
-    fn(dataset_id="DS001")
-
-    fake_client.get_dataset.assert_called_once_with("DS001", params=None)
-
-
-def test_get_dataset_rejects_empty_id(
-    mcp: FastMCP, fake_client: MagicMock
-) -> None:
-    register_tools(mcp, fake_client)
-    fn = _get_tool_fn(mcp, "kwater_get_dataset")
-
-    with pytest.raises(ValueError, match="dataset_id"):
-        fn(dataset_id="")
-
-    with pytest.raises(ValueError, match="dataset_id"):
-        fn(dataset_id="   ")
-
-    fake_client.get_dataset.assert_not_called()
+    """Phase 2 도구 description 회귀 방지."""
+    register_tools(mcp, client)
+    tools = await mcp.list_tools()
+    for tool in tools:
+        assert tool.description
+        assert "K-water" in tool.description

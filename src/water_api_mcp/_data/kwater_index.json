@@ -1,9 +1,1 @@
-[
-  {
-    "id": "PLACEHOLDER",
-    "title": "한국수자원공사_샘플 데이터셋 (placeholder)",
-    "description": "이 항목은 placeholder입니다. opendata.kwater.or.kr의 실제 411건 메타데이터로 교체하려면 scripts/scrape_kwater_index.py를 실행하세요 (Task 0 확인 후).",
-    "category": "수자원",
-    "dataset_type": "FILE"
-  }
-]
+[]
