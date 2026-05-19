@@ -142,15 +142,19 @@ def register_dataset_tools(
     "required_params": ["station_code"],
     "optional_params": ["region"],
     "response_format": "json",
-    "notes": "관측소 코드는 gims_list_stations(미구현) 또는 사이트에서 확인"
+    "apply_url": "https://www.gims.go.kr/apiDetail.do?apiNo=12",
+    "notes": "관측소 코드는 사이트에서 확인"
   }
 ]
 ```
 
 - `id`: LLM이 `get_dataset(id=...)` 호출 시 사용 (URL에 안 들어감)
-- `title`/`description`: search_datasets의 매칭 대상 (Phase 1 K-water 클라이언트의 token-AND 매칭 그대로 사용)
+- `title`/`description`: search_datasets의 매칭 대상 (token-AND 매칭)
 - `endpoint_path`: `BASE_URL + endpoint_path` 로 실제 호출 URL 조립
-- `required_params` / `optional_params`: LLM에게 어떤 파라미터 필요한지 안내 (도구 docstring + 응답에 포함)
+- `required_params` / `optional_params`: LLM에게 어떤 파라미터 필요한지 안내
+- `apply_url` (선택): 이 데이터셋의 활용신청 페이지 URL. 다른 사용자가 이 패키지를 받아 쓸 때 자기 계정에서 신청해야 하므로, 검색 결과에 포함되어 LLM이 안내할 수 있도록 한다.
+
+인덱스 entry는 raw dict로 search_datasets 결과에 통과되므로, `apply_url` 외에도 사이트별로 필요한 추가 필드를 자유롭게 넣을 수 있다 (예: `response_schema`, `pagination_supported`, `data_freshness`).
 
 ## 6. 환경 설정 / API 키
 

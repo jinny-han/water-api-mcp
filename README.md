@@ -161,7 +161,8 @@ Phase 2 사이트는 `src/water_api_mcp/_data/<site>_index.json` 파일에 미�
   "category": "가뭄지수",
   "endpoint_path": "/openapi/drought/spi/list",
   "required_params": [],
-  "optional_params": ["region", "year"]
+  "optional_params": ["region", "year"],
+  "apply_url": "https://www.data.go.kr/data/15012345/openapi.do"
 }
 ```
 
@@ -169,9 +170,16 @@ Phase 2 사이트는 `src/water_api_mcp/_data/<site>_index.json` 파일에 미�
 1. data.go.kr (또는 GIMS는 자체 사이트)에서 사용할 데이터셋 활용신청
 2. 승인 후 발급된 endpoint URL의 path 부분을 `endpoint_path`에 적기
 3. 호출 가이드의 요청 파라미터를 `required_params` / `optional_params`에 적기
-4. 같은 사이트의 여러 데이터셋을 한 인덱스 파일에 배열로 누적
+4. 해당 데이터셋의 활용신청 페이지 URL을 `apply_url`에 적기 (선택, 다른 사용자 편의용)
+5. 같은 사이트의 여러 데이터셋을 한 인덱스 파일에 배열로 누적
 
 검색(`<site>_search_datasets`)이 빈 배열을 반환하면 인덱스가 비어 있다는 신호입니다.
+
+### 왜 `apply_url`이 중요한가
+
+한국 공공API는 **사용자별 인증** 모델입니다. 다른 사람이 이 패키지를 받아 써도, 그 사람은 자기 ServiceKey를 발급받고 데이터셋마다 자기 계정에서 활용신청을 클릭해야 합니다 (대부분 즉시 승인).
+
+인덱스에 `apply_url`을 넣어두면 검색 결과에 자동으로 포함되어, LLM이 "이 데이터셋은 [링크]에서 먼저 신청하세요"라고 사용자에게 안내해 줄 수 있습니다. 안 넣어도 동작은 하지만 다른 사용자의 부담이 큽니다.
 
 ## 🚨 트러블슈팅
 
