@@ -1,7 +1,14 @@
 """water-api-mcp 진입점.
 
-`--site` 옵션에 따라 HRFCO/GIMS/K-water 도구를 선택적으로 등록한다. 키가 없는
-사이트의 도구는 등록 시점에 자동으로 제외되고 stderr에 비활성 로그가 출력된다.
+`--site` 옵션에 따라 8개 사이트 도구를 선택적으로 등록한다.
+인증 키 매핑:
+  - HRFCO_API_KEY → hrfco
+  - GIMS_API_KEY → gims
+  - DATA_GO_KR_API_KEY → kwater, nier, drought, sewage, waterworks
+    (5개 사이트가 같은 키 공유 — data.go.kr 표준 ServiceKey)
+
+키가 없는 사이트의 도구는 등록 시점에 자동으로 제외되고 stderr에 비활성 로그가
+출력된다.
 """
 from __future__ import annotations
 
@@ -10,15 +17,34 @@ import sys
 
 from mcp.server.fastmcp import FastMCP
 
+from water_api_mcp.clients.drought import DroughtClient
 from water_api_mcp.clients.gims import GIMSClient
 from water_api_mcp.clients.hrfco import HRFCOClient
 from water_api_mcp.clients.kwater import KwaterClient
+from water_api_mcp.clients.nier import NierClient
+from water_api_mcp.clients.sewage import SewageClient
+from water_api_mcp.clients.waterworks import WaterworksClient
 from water_api_mcp.config import Config
+from water_api_mcp.tools import drought as drought_tools
 from water_api_mcp.tools import gims as gims_tools
 from water_api_mcp.tools import hrfco as hrfco_tools
 from water_api_mcp.tools import kwater as kwater_tools
+from water_api_mcp.tools import nier as nier_tools
+from water_api_mcp.tools import sewage as sewage_tools
+from water_api_mcp.tools import waterworks as waterworks_tools
 
-_VALID_SITES: frozenset[str] = frozenset({"all", "hrfco", "gims", "kwater"})
+_VALID_SITES: frozenset[str] = frozenset({
+    "all", "hrfco", "gims", "kwater", "nier", "drought", "sewage", "waterworks"
+})
+
+# data.go.kr ServiceKey를 공유하는 5개 사이트 (site_name, client_cls, tool_module)
+_DATA_GO_KR_SITES: tuple[tuple[str, type, object], ...] = (
+    ("kwater", KwaterClient, kwater_tools),
+    ("nier", NierClient, nier_tools),
+    ("drought", DroughtClient, drought_tools),
+    ("sewage", SewageClient, sewage_tools),
+    ("waterworks", WaterworksClient, waterworks_tools),
+)
 
 
 def build_mcp(config: Config, site: str = "all") -> FastMCP:
@@ -26,11 +52,10 @@ def build_mcp(config: Config, site: str = "all") -> FastMCP:
 
     Args:
         config: API 키들이 담긴 Config 객체.
-        site: "all"(기본) / "hrfco" / "gims" / "kwater" 중 하나.
+        site: "all"(기본) 또는 _VALID_SITES 중 하나.
 
     Returns:
-        도구가 등록된 FastMCP 인스턴스. 키가 없는 사이트의 도구는
-        제외되고 stderr에 안내 로그가 출력된다.
+        도구가 등록된 FastMCP 인스턴스.
 
     Raises:
         ValueError: site가 _VALID_SITES에 없을 때.
@@ -61,22 +86,29 @@ def build_mcp(config: Config, site: str = "all") -> FastMCP:
     if _enabled("gims"):
         if config.gims_api_key:
             gims_tools.register_tools(
-                mcp, GIMSClient(service_key=config.gims_api_key)
+                mcp, GIMSClient(auth_key=config.gims_api_key)
             )
         else:
             print(
-                "GIMS_API_KEY missing → 3 GIMS tools disabled",
+                "GIMS_API_KEY missing → 2 GIMS tools disabled",
                 file=sys.stderr,
             )
 
-    if _enabled("kwater"):
-        if config.kwater_api_key:
-            kwater_tools.register_tools(
-                mcp, KwaterClient(service_key=config.kwater_api_key)
-            )
-        else:
+    # 5개 사이트가 DATA_GO_KR_API_KEY 공유
+    if config.data_go_kr_api_key:
+        for site_name, client_cls, tool_module in _DATA_GO_KR_SITES:
+            if _enabled(site_name):
+                tool_module.register_tools(
+                    mcp, client_cls(auth_key=config.data_go_kr_api_key)
+                )
+    else:
+        any_data_site_enabled = any(
+            _enabled(s) for s, *_ in _DATA_GO_KR_SITES
+        )
+        if any_data_site_enabled:
             print(
-                "KWATER_API_KEY missing → 2 K-water tools disabled",
+                "DATA_GO_KR_API_KEY missing → 10 tools disabled "
+                "(K-water/NIER/drought/sewage/waterworks)",
                 file=sys.stderr,
             )
 
@@ -84,7 +116,7 @@ def build_mcp(config: Config, site: str = "all") -> FastMCP:
 
 
 def main() -> None:
-    """CLI 진입점. argparse로 --site를 파싱하고 stdio 위에서 MCP 서버를 실행한다."""
+    """CLI 진입점. argparse로 --site 파싱하고 stdio MCP 서버 실행."""
     parser = argparse.ArgumentParser(prog="water-api-mcp")
     parser.add_argument(
         "--site",
