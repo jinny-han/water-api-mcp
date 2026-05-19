@@ -1,9 +1,33 @@
-from unittest.mock import MagicMock
+import json
+from pathlib import Path
 
+import httpx
 import pytest
+import respx
 from mcp.server.fastmcp import FastMCP
 
+from water_api_mcp.clients.gims import GIMSClient
 from water_api_mcp.tools.gims import register_tools
+
+
+SAMPLE_INDEX = [
+    {
+        "id": "groundwater_level",
+        "title": "국가지하수 관측망 시간별 수위",
+        "description": "전국 관측망의 시간별 지하수위",
+        "category": "지하수",
+        "endpoint_path": "/api/groundwater/level",
+        "required_params": ["station_code"],
+        "optional_params": [],
+    }
+]
+
+
+@pytest.fixture
+def index_path(tmp_path: Path) -> Path:
+    p = tmp_path / "gims_index.json"
+    p.write_text(json.dumps(SAMPLE_INDEX, ensure_ascii=False), encoding="utf-8")
+    return p
 
 
 @pytest.fixture
@@ -12,21 +36,8 @@ def mcp() -> FastMCP:
 
 
 @pytest.fixture
-def fake_client() -> MagicMock:
-    client = MagicMock()
-    client.list_stations.return_value = {
-        "items": [{"code": "GW001", "name": "서울 1호"}]
-    }
-    client.get_groundwater_level.return_value = {
-        "items": [
-            {"time": "20260101", "level_m": 5.1},
-            {"time": "20260102", "level_m": 5.2},
-        ]
-    }
-    client.get_water_quality.return_value = {
-        "items": [{"year": "2026", "ph": 7.1}]
-    }
-    return client
+def client(index_path: Path) -> GIMSClient:
+    return GIMSClient(auth_key="k", index_path=index_path)
 
 
 def _get_tool_fn(mcp: FastMCP, name: str):
@@ -34,78 +45,37 @@ def _get_tool_fn(mcp: FastMCP, name: str):
     return mcp._tool_manager.get_tool(name).fn  # type: ignore[attr-defined]
 
 
-async def test_register_tools_adds_three_tools(
-    mcp: FastMCP, fake_client: MagicMock
+async def test_register_tools_adds_two_tools(
+    mcp: FastMCP, client: GIMSClient
 ) -> None:
-    register_tools(mcp, fake_client)
+    register_tools(mcp, client)
     tools = await mcp.list_tools()
     names = {t.name for t in tools}
-    assert names == {
-        "gims_list_stations",
-        "gims_get_groundwater_level",
-        "gims_get_water_quality",
-    }
+    assert names == {"gims_search_datasets", "gims_get_dataset"}
 
 
-def test_list_stations_unwraps_items_and_forwards_region(
-    mcp: FastMCP, fake_client: MagicMock
+def test_search_wraps_results_with_source(
+    mcp: FastMCP, client: GIMSClient
 ) -> None:
-    register_tools(mcp, fake_client)
-    fn = _get_tool_fn(mcp, "gims_list_stations")
+    register_tools(mcp, client)
+    fn = _get_tool_fn(mcp, "gims_search_datasets")
 
-    result = fn(region="대전")
+    result = fn(query="수위")
 
-    fake_client.list_stations.assert_called_once_with(region="대전")
-    assert result == {
-        "source": "gims",
-        "data": [{"code": "GW001", "name": "서울 1호"}],
-    }
-
-
-def test_groundwater_level_applies_limit_and_marks_truncated(
-    mcp: FastMCP, fake_client: MagicMock
-) -> None:
-    register_tools(mcp, fake_client)
-    fn = _get_tool_fn(mcp, "gims_get_groundwater_level")
-
-    result = fn(
-        station_code="GW001", start="20260101", end="20260102", limit=1
-    )
-
-    fake_client.get_groundwater_level.assert_called_once_with(
-        "GW001", "20260101", "20260102"
-    )
     assert result["source"] == "gims"
-    assert result["truncated"] is True
-    assert len(result["data"]) == 1
-    assert result["last_timestamp"] == "20260101"
+    assert result["data"][0]["id"] == "groundwater_level"
 
 
-def test_groundwater_level_rejects_non_positive_limit(
-    mcp: FastMCP, fake_client: MagicMock
+@respx.mock
+def test_get_dataset_wraps_raw_with_source(
+    mcp: FastMCP, client: GIMSClient
 ) -> None:
-    register_tools(mcp, fake_client)
-    fn = _get_tool_fn(mcp, "gims_get_groundwater_level")
-
-    result = fn(
-        station_code="GW001", start="20260101", end="20260102", limit=0
+    respx.get("https://www.gims.go.kr/api/groundwater/level").mock(
+        return_value=httpx.Response(200, json={"items": [{"k": "v"}]})
     )
+    register_tools(mcp, client)
+    fn = _get_tool_fn(mcp, "gims_get_dataset")
 
-    assert result["data"] == []
-    assert result["truncated"] is True  # mock returned 2 items
-    assert result["last_timestamp"] is None
+    result = fn(dataset_id="groundwater_level", params={"station_code": "GW001"})
 
-
-def test_water_quality_unwraps_items(
-    mcp: FastMCP, fake_client: MagicMock
-) -> None:
-    register_tools(mcp, fake_client)
-    fn = _get_tool_fn(mcp, "gims_get_water_quality")
-
-    result = fn(station_code="GW001", year="2026")
-
-    fake_client.get_water_quality.assert_called_once_with("GW001", "2026")
-    assert result == {
-        "source": "gims",
-        "data": [{"year": "2026", "ph": 7.1}],
-    }
+    assert result == {"source": "gims", "data": {"items": [{"k": "v"}]}}

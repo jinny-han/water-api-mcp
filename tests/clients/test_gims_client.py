@@ -1,111 +1,62 @@
+import json
+from pathlib import Path
+
 import httpx
 import pytest
 import respx
+
 from water_api_mcp.clients.gims import GIMSClient
 
 
-BASE = "https://www.gims.go.kr/api"  # Task 0 확인 후 spec에서 확정한 값으로 교체
+SAMPLE_INDEX = [
+    {
+        "id": "groundwater_level",
+        "title": "국가지하수 관측망 시간별 수위",
+        "description": "전국 관측망의 시간별 지하수위 측정자료",
+        "category": "지하수",
+        "endpoint_path": "/api/groundwater/level",
+        "required_params": ["station_code"],
+        "optional_params": ["start", "end"],
+    },
+    {
+        "id": "well_info",
+        "title": "국가지하수 측정망 관정 제원",
+        "description": "허가공·신고공·기타공 관정의 위치 구조 장비 시공이력",
+        "category": "지하수",
+        "endpoint_path": "/api/groundwater/wellInfo",
+        "required_params": [],
+        "optional_params": ["region"],
+    },
+]
+
+
+@pytest.fixture
+def index_path(tmp_path: Path) -> Path:
+    p = tmp_path / "gims_index.json"
+    p.write_text(json.dumps(SAMPLE_INDEX, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+def test_gims_class_attributes_set() -> None:
+    assert GIMSClient.BASE_URL == "https://www.gims.go.kr"
+    assert GIMSClient.KEY_PARAM_NAME == "KEY"
 
 
 @respx.mock
-def test_list_stations_returns_raw_json() -> None:
-    respx.get(f"{BASE}/stations").mock(
-        return_value=httpx.Response(
-            200, json={"items": [{"code": "GW001", "name": "서울 1호"}]}
-        )
-    )
-
-    client = GIMSClient(service_key="k")
-    result = client.list_stations()
-
-    assert result == {"items": [{"code": "GW001", "name": "서울 1호"}]}
-
-
-@respx.mock
-def test_list_stations_passes_region_filter() -> None:
-    route = respx.get(f"{BASE}/stations").mock(
+def test_gims_get_dataset_uses_KEY_param(index_path: Path) -> None:
+    route = respx.get("https://www.gims.go.kr/api/groundwater/level").mock(
         return_value=httpx.Response(200, json={"items": []})
     )
 
-    client = GIMSClient(service_key="k")
-    client.list_stations(region="대전")
-
-    assert route.called
-    request = route.calls[0].request
-    query = request.url.query.decode()
-    assert "region=" in query
-    # encoded form of "대전"
-    assert "%EB%8C%80%EC%A0%84" in query or "대전" in query
-
-
-@respx.mock
-def test_get_groundwater_level_calls_endpoint_with_params() -> None:
-    route = respx.get(f"{BASE}/groundwater-level").mock(
-        return_value=httpx.Response(200, json={"items": []})
-    )
-
-    client = GIMSClient(service_key="k")
-    client.get_groundwater_level("GW001", "20260101", "20260102")
-
-    assert route.called
-    request = route.calls[0].request
-    query = request.url.query.decode()
-    assert "GW001" in query
-    assert "20260101" in query
-    assert "20260102" in query
-
-
-@respx.mock
-def test_get_water_quality_calls_endpoint_with_year() -> None:
-    route = respx.get(f"{BASE}/water-quality").mock(
-        return_value=httpx.Response(200, json={"items": []})
-    )
-
-    client = GIMSClient(service_key="k")
-    client.get_water_quality("GW001", "2026")
-
-    assert route.called
-    query = route.calls[0].request.url.query.decode()
-    assert "GW001" in query
-    assert "2026" in query
-
-
-@respx.mock
-def test_upstream_error_raises_httpx_error() -> None:
-    respx.get(f"{BASE}/stations").mock(return_value=httpx.Response(503))
-    client = GIMSClient(service_key="k")
-    with pytest.raises(httpx.HTTPStatusError):
-        client.list_stations()
-
-
-@respx.mock
-def test_invalid_key_raises_httpx_error() -> None:
-    respx.get(f"{BASE}/stations").mock(return_value=httpx.Response(401))
-    client = GIMSClient(service_key="bad")
-    with pytest.raises(httpx.HTTPStatusError):
-        client.list_stations()
-
-
-@respx.mock
-def test_context_manager_closes_underlying_client() -> None:
-    respx.get(f"{BASE}/stations").mock(
-        return_value=httpx.Response(200, json={"items": []})
-    )
-
-    with GIMSClient(service_key="k") as client:
-        client.list_stations()
-
-    assert client._client.is_closed
-
-
-@respx.mock
-def test_service_key_is_included_in_query() -> None:
-    route = respx.get(f"{BASE}/stations").mock(
-        return_value=httpx.Response(200, json={"items": []})
-    )
-
-    client = GIMSClient(service_key="k")
-    client.list_stations()
+    client = GIMSClient(auth_key="my-gims-key", index_path=index_path)
+    client.get_dataset("groundwater_level", params={"station_code": "GW001"})
 
     query = route.calls[0].request.url.query.decode()
-    assert "serviceKey=k" in query
+    assert "KEY=my-gims-key" in query
+    assert "station_code=GW001" in query
+
+
+def test_gims_search_by_query(index_path: Path) -> None:
+    client = GIMSClient(auth_key="k", index_path=index_path)
+    results = client.search_datasets(query="관정")
+    assert [r["id"] for r in results] == ["well_info"]
