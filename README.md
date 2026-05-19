@@ -1,33 +1,38 @@
 # water-api-mcp
 
-한국 물 관련 정부 OpenAPI를 MCP(Model Context Protocol)로 묶어, Claude 같은 LLM이 도구로 직접 호출할 수 있게 해주는 Python 패키지입니다.
+한국 물 관련 정부 OpenAPI 7개를 MCP(Model Context Protocol)로 묶어, Claude 같은 LLM이 도구로 직접 호출할 수 있게 해주는 Python 패키지입니다.
 
-**Phase 1 (현재 사용 가능)**: 한강홍수통제소(HRFCO) — 자체 서비스키, 5개 카테고리가 단일 URL 패턴으로 통일된 단순 구조.
+**현재 사용 가능 (Phase 1 + Phase 2 완료)**: 한강홍수통제소(HRFCO) · 국가지하수정보센터(GIMS) · K-water 공공데이터 개방포털 · 물환경정보시스템(NIER) · 국가가뭄정보포털 · 하수도정보시스템 · 국가상수도정보시스템.
 
-**Phase 2 (개발 중, placeholder 코드만 존재)**: GIMS · K-water · 물환경 · 하수도 · RIMGIS · 가뭄 · 상수도 — "데이터셋 인덱스 + endpoint 매핑" 공통 패턴으로 7개 사이트 통합 예정.
+**총 도구 18개** (HRFCO 6 + 나머지 6사이트 × 2). 키가 발급된 사이트만 자동 활성화됩니다.
 
-> ⚠️ **사전 확인**: 일부 응답 스키마는 API 키 발급 후 실제 호출로 검증해야 합니다. 발급 후 도구가 정상 동작하지 않으면 [Issue](https://github.com/<USERNAME>/water-api-mcp/issues)를 열어주세요.
+> ⚠️ 일부 사이트(GIMS·K-water·NIER·가뭄·하수도·상수도)의 데이터셋 인덱스는 **씨앗만 들어 있습니다.** 사용자가 활용신청 후 받은 endpoint 정보를 `src/water_api_mcp/_data/<site>_index.json`에 직접 채워야 실제 데이터를 받을 수 있습니다. 자세한 절차는 아래 "데이터셋 인덱스 채우기" 섹션 참고.
 
 ## ✨ 무엇을 할 수 있나
 
 | 질문 예시 | 동작 |
 |---|---|
-| "한강대교 어제 수위는?" | HRFCO 도구로 관측소 코드 조회 → 시계열 조회 |
-| "대전 지하수위 추세 보여줘" | GIMS 도구로 관측망 조회 → 시계열 조회 |
-| "K-water에 다목적댐 발전량 데이터 있어?" | K-water 도구로 데이터셋 검색 → 데이터 조회 |
-| "오늘 한반도에 비가 많이 온 지역" | HRFCO 강수량 도구로 여러 관측소 병렬 조회 |
+| "한강대교 어제 수위는?" | `hrfco_list_stations` → `hrfco_get_waterlevel` |
+| "오늘 비 많이 온 지역" | `hrfco_get_rainfall` 병렬 호출 |
+| "현재 활성 홍수예보 있어?" | `hrfco_get_floodforecast` |
+| "지하수 관측망 자료 뭐 있어?" | `gims_search_datasets("")` → `gims_get_dataset(id)` |
+| "다목적댐 발전량 데이터 있어?" | `kwater_search_datasets("다목적댐 발전")` → `kwater_get_dataset(id)` |
+| "수질측정망 데이터 보여줘" | `nier_search_datasets("수질")` → `nier_get_dataset(id)` |
+| "SPI 가뭄지수는?" | `drought_search_datasets("SPI")` → `drought_get_dataset(id)` |
+| "하수도 보급률 통계" | `sewage_search_datasets("보급률")` → `sewage_get_dataset(id)` |
+| "상수도 수질검사 결과" | `waterworks_search_datasets("수질")` → `waterworks_get_dataset(id)` |
 
-## 🚀 빠른 시작 (3분)
+## 🚀 빠른 시작
 
 ### 1단계: API 키 발급
 
-Phase 1에서는 HRFCO 키 하나만 있으면 됩니다.
-
-| 사이트 | 발급 URL | 소요 시간 |
+| 사이트 | 발급 위치 | 환경변수 |
 |---|---|---|
-| 한강홍수통제소 (HRFCO) | <https://www.hrfco.go.kr/web/openapiPage/intro.do> | 회원가입 후 즉시 |
+| 한강홍수통제소 (HRFCO) | <https://www.hrfco.go.kr/web/openapiPage/intro.do> | `HRFCO_API_KEY` |
+| 국가지하수정보센터 (GIMS) | <https://www.gims.go.kr/apiIntro.do> (활용신청 1~3영업일) | `GIMS_API_KEY` |
+| **그 외 5개 사이트** (K-water·NIER·가뭄·하수도·상수도) | <https://www.data.go.kr> 회원가입 + 사용할 데이터셋마다 활용신청 | `DATA_GO_KR_API_KEY` (1개 키 공유) |
 
-Phase 2 사이트(GIMS · K-water · 물환경 · 하수도 · RIMGIS · 가뭄 · 상수도)는 각자의 인증키가 필요하지만, 해당 도구들은 아직 placeholder 상태이므로 실제 사용은 Phase 2 완료 후 가능합니다.
+data.go.kr 키 하나가 5개 사이트를 동시에 활성화합니다. 한 번만 발급받고 사용할 데이터셋마다 활용신청 클릭하면 됩니다.
 
 ### 2단계: 설치 (PyPI 없이도 GitHub에서 바로)
 
@@ -50,7 +55,7 @@ cp .env.example .env
 # .env 파일을 열어 발급받은 키를 채워 넣음
 ```
 
-`.env`는 `.gitignore`에 포함돼 있어 커밋되지 않습니다. `Config.from_env()`가 자동으로 `.env`를 읽지만, **이미 설정된 OS 환경변수가 있으면 그것이 우선**합니다 (Claude Desktop 설정의 `env` 필드가 .env에 의해 덮어써지지 않도록).
+`.env`는 `.gitignore`에 포함돼 있어 커밋되지 않습니다. **이미 설정된 OS 환경변수가 있으면 그것이 우선**합니다 (Claude Desktop 설정의 `env` 필드가 .env에 의해 덮어써지지 않도록).
 
 ### 3단계: Claude Desktop 설정
 
@@ -69,7 +74,7 @@ cp .env.example .env
       "env": {
         "HRFCO_API_KEY": "발급받은-HRFCO-키",
         "GIMS_API_KEY": "발급받은-GIMS-키",
-        "KWATER_API_KEY": "발급받은-K-water-키"
+        "DATA_GO_KR_API_KEY": "발급받은-data.go.kr-ServiceKey"
       }
     }
   }
@@ -87,17 +92,21 @@ Claude Desktop을 재시작하면 채팅창 아래에 도구 아이콘이 나타
 `--site` 옵션으로 특정 사이트의 도구만 노출할 수 있습니다.
 
 ```bash
-water-api-mcp                # 통합 (있는 키에 해당하는 도구만, 기본)
-water-api-mcp --site hrfco   # 한강홍수통제소만 (5개 도구) — Phase 1 권장
-water-api-mcp --site gims    # GIMS (Phase 2, placeholder — 동작 보장 안 됨)
-water-api-mcp --site kwater  # K-water (Phase 2, placeholder — 동작 보장 안 됨)
+water-api-mcp                   # 통합 (모든 사이트, 기본)
+water-api-mcp --site hrfco      # 한강홍수통제소 (6 도구)
+water-api-mcp --site gims       # 국가지하수정보센터 (2 도구)
+water-api-mcp --site kwater     # K-water (2 도구)
+water-api-mcp --site nier       # 물환경정보시스템 (2 도구)
+water-api-mcp --site drought    # 국가가뭄정보포털 (2 도구)
+water-api-mcp --site sewage     # 하수도정보시스템 (2 도구)
+water-api-mcp --site waterworks # 국가상수도정보시스템 (2 도구)
 ```
 
 키가 없는 사이트의 도구는 통합 모드에서도 **자동으로 비활성화**됩니다.
 
-## 📚 Phase 1 도구 목록 (총 6개)
+## 📚 도구 목록 (총 18개)
 
-### 한강홍수통제소 (HRFCO)
+### 한강홍수통제소 (HRFCO) — 6개
 
 | 도구 | 설명 |
 |---|---|
@@ -106,59 +115,83 @@ water-api-mcp --site kwater  # K-water (Phase 2, placeholder — 동작 보장 �
 | `hrfco_get_rainfall` | 강수량 시계열 |
 | `hrfco_get_dam` | 댐 저수위·유입·방류 시계열 |
 | `hrfco_get_weir` | 보 상·하류 수위·유량 시계열 |
-| `hrfco_get_floodforecast` | 홍수예보 발령 정보 (이벤트 목록) |
+| `hrfco_get_floodforecast` | 홍수예보 발령 정보 |
 
-## 🚧 Phase 2 도구 (placeholder, 미완성)
+### Phase 2 사이트들 (사이트당 search + fetch 2개씩)
 
-다음 7개 사이트는 모두 "데이터셋 인덱스 + endpoint 매핑" 공통 패턴으로 처리될 예정입니다. 일부 코드가 존재하지만 **실제 호출은 동작 보장되지 않습니다.**
+각 사이트마다 두 가지 도구가 등록됩니다:
+- `<site>_search_datasets(query, category?, limit?)` — 사이트의 데이터셋 인덱스에서 메타정보 검색
+- `<site>_get_dataset(dataset_id, params?)` — 검색 결과의 id로 실제 데이터 조회
 
-| 사이트 | 도구 (예정) | 상태 |
+| 사이트 | 도구 prefix | 설명 |
 |---|---|---|
-| 국가지하수정보센터 (GIMS) | `gims_list_stations`, `gims_get_groundwater_level`, `gims_get_water_quality` | 코드 존재, 인증/endpoint 가정이 실제와 다름 |
-| K-water 공공데이터 개방포털 | `kwater_search_datasets`, `kwater_get_dataset` | 코드 존재, placeholder 인덱스 |
-| 물환경정보시스템 | (예정) | 미작성 |
-| 하수도정보시스템 | (예정) | 미작성 |
-| RIMGIS 하천관리지리정보 | (예정) | 미작성 |
-| 국가가뭄정보포털 | (예정) | 미작성 |
-| 국가상수도정보시스템 | (예정) | 미작성 |
+| 국가지하수정보센터 | `gims_` | 지하수위·수질·관정 제원 등 |
+| K-water 공공데이터 개방포털 | `kwater_` | 다목적댐·발전량·저수율·시화조력 등 411건 |
+| 물환경정보시스템 (NIER) | `nier_` | 수질측정망·자동측정망·조류경보 등 |
+| 국가가뭄정보포털 | `drought_` | SPI 가뭄지수·저수율·가뭄 예경보 등 |
+| 하수도정보시스템 | `sewage_` | 보급률·공공하수처리시설·하수도요금 등 |
+| 국가상수도정보시스템 | `waterworks_` | 상수도법정수질정보·광역상수도 등 |
 
-## 🧭 LLM 활용 흐름 예시
+## 🧭 LLM 활용 흐름 (Phase 2 사이트)
 
-K-water 데이터(Phase 2)는 **검색 → 조회 2단계**입니다:
+Phase 2 사이트의 데이터는 항상 **검색 → 조회 2단계**입니다:
 
 ```
-사용자: "다목적댐 발전량 자료 있어?"
+사용자: "다목적댐 발전량 자료 보여줘"
 ↓
-LLM: kwater_search_datasets(query="다목적댐 발전") 호출
+LLM: kwater_search_datasets(query="다목적댐 발전")
 ↓
-응답에 데이터셋 ID와 description 포함됨
+{source: "kwater", data: [{id: "...", title: "...", endpoint_path: "...", required_params: [...]}]}
 ↓
-LLM: kwater_get_dataset(dataset_id=...) 호출
+LLM: kwater_get_dataset(dataset_id="...", params={...})
 ↓
 실제 데이터 반환
 ```
+
+## 📦 데이터셋 인덱스 채우기 (Phase 2 사이트)
+
+Phase 2 사이트는 `src/water_api_mcp/_data/<site>_index.json` 파일에 미리 정의된 데이터셋 목록을 기반으로 작동합니다. 패키지 빌드 시점에는 빈 배열(`[]`)이므로 사용자가 직접 채워야 합니다.
+
+각 항목의 형식:
+```json
+{
+  "id": "spi_index",
+  "title": "SPI 가뭄지수",
+  "description": "표준강수지수 기반 가뭄 분석 정보",
+  "category": "가뭄지수",
+  "endpoint_path": "/openapi/drought/spi/list",
+  "required_params": [],
+  "optional_params": ["region", "year"]
+}
+```
+
+채우는 절차:
+1. data.go.kr (또는 GIMS는 자체 사이트)에서 사용할 데이터셋 활용신청
+2. 승인 후 발급된 endpoint URL의 path 부분을 `endpoint_path`에 적기
+3. 호출 가이드의 요청 파라미터를 `required_params` / `optional_params`에 적기
+4. 같은 사이트의 여러 데이터셋을 한 인덱스 파일에 배열로 누적
+
+검색(`<site>_search_datasets`)이 빈 배열을 반환하면 인덱스가 비어 있다는 신호입니다.
 
 ## 🚨 트러블슈팅
 
 - **도구가 보이지 않음**: 환경변수가 제대로 전달되었는지 확인. Claude Desktop은 `claude_desktop_config.json`의 `env` 필드만 인식하며 OS 환경변수는 사용하지 않습니다.
 - **`KEY_NAME missing → ... tools disabled` 메시지**: 해당 키가 비어 있거나 환경변수가 전달되지 않았습니다.
 - **401 Unauthorized**: 키가 만료되었거나 잘못되었습니다. 발급 사이트에서 갱신.
-- **GIMS 응답이 비어있음**: 일부 응답 필드는 placeholder입니다. 실제 GIMS API 명세 확인 후 보고해 주세요.
+- **404 Not Found**: 인덱스의 `endpoint_path`가 실제 API와 다릅니다. 사이트 호출 가이드 재확인.
+- **`unknown dataset_id`**: 해당 id가 사이트 인덱스에 없습니다. 먼저 `<site>_search_datasets`로 검색하세요.
+- **`<site>_search_datasets`가 빈 배열 반환**: 해당 사이트의 `_data/<site>_index.json`이 아직 비어 있습니다.
 
 ## 🗺️ 로드맵
 
-**Phase 1 (구현 완료 / 실호출 검증 대기)**: HRFCO — 자체 서비스키, 단일 URL 패턴. 도구 6개 (수위·강수·댐·보 시계열 4개 + 관측소 목록 + 홍수예보 발령).
+**완료**:
+- Phase 1: HRFCO (도구 6개, 실호출 검증 완료)
+- Phase 2: GIMS · K-water · NIER · 가뭄 · 하수도 · 상수도 (도구 12개, 골격 완료, 인덱스 점진 채우기)
 
-**Phase 2 (계획)**: 7개 사이트를 공통 패턴으로 통합
-- GIMS (Phase 1 placeholder 코드 흡수)
-- K-water 공공데이터 개방포털 (Phase 1 placeholder 코드 흡수)
-- 물환경정보시스템
-- 하수도정보시스템
-- RIMGIS 하천관리지리정보
-- 국가가뭄정보포털
-- 국가상수도정보시스템
-
-**Phase 2 구조**: `DatasetBasedClient(auth_key, key_param_name, dataset_index)` 형태의 공통 클라이언트로 7개 사이트가 모두 같은 골격을 사용합니다. 사이트 간 차이는 (1) 인증 키 종류 (GIMS 자체 키 vs data.go.kr ServiceKey), (2) 인증 파라미터 이름 (`KEY` vs `serviceKey`), (3) 호출 도메인 세 가지뿐입니다.
+**향후 가능한 확장**:
+- RIMGIS 하천관리지리정보 (현재 제외 — REST API 거의 없음, PDF/SHP 다운로드 위주)
+- 더 풍부한 데이터셋 인덱스 (사용 중 점진 추가)
+- WMS/WFS 공간 데이터 처리 (LLM 친화 변환 필요)
 
 ## 🏗️ 개발
 
@@ -168,7 +201,7 @@ git clone https://github.com/<USERNAME>/water-api-mcp
 cd water-api-mcp
 uv sync --extra dev
 
-# 테스트 (현재 55개)
+# 테스트 (현재 95개)
 uv run pytest -v
 
 # 로컬에서 MCP 서버 실행 (개발용)
@@ -182,8 +215,12 @@ MIT (자세한 내용은 [LICENSE](LICENSE) 참조)
 
 ## 🙏 데이터 출처
 
-- 한강홍수통제소 (환경부)
-- 국가지하수정보센터 (환경부 / K-water)
-- K-water 공공데이터 개방포털 (한국수자원공사)
+- 환경부 한강홍수통제소
+- 환경부 국가지하수정보센터
+- 한국수자원공사 공공데이터 개방포털
+- 국립환경과학원 물환경정보시스템
+- 행정안전부·K-water 국가가뭄정보포털
+- 한국환경공단 하수도정보시스템
+- 한국수자원공사 국가상수도정보시스템
 
-각 사이트의 이용약관과 표시·인용 의무를 준수해 주세요.
+각 사이트의 이용약관과 표시·인용 의무를 준수해 주세요. 모든 데이터셋 메타·인용 출처는 해당 기관에 있습니다.
