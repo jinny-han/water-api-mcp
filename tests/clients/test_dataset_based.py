@@ -158,3 +158,40 @@ def test_default_index_path_resolves_when_subclass_overrides(
     client = _OverridingClient(auth_key="k")  # index_path 생략
     results = client.search_datasets(query="")
     assert [r["id"] for r in results] == ["X"]
+
+
+def test_load_index_raises_runtime_error_on_missing_file(tmp_path: Path) -> None:
+    missing = tmp_path / "does_not_exist.json"
+    client = _SampleClient(auth_key="k", index_path=missing)
+    with pytest.raises(RuntimeError, match="데이터셋 인덱스 파일을 찾을 수 없"):
+        client.search_datasets(query="anything")
+
+
+def test_load_index_raises_runtime_error_on_malformed_json(tmp_path: Path) -> None:
+    bad = tmp_path / "bad.json"
+    bad.write_text("not valid json {{", encoding="utf-8")
+    client = _SampleClient(auth_key="k", index_path=bad)
+    with pytest.raises(RuntimeError, match="JSON 파싱 실패"):
+        client.search_datasets(query="anything")
+
+
+@pytest.mark.parametrize("client_cls,expected_filename", [
+    ("water_api_mcp.clients.gims.GIMSClient", "gims_index.json"),
+    ("water_api_mcp.clients.kwater.KwaterClient", "kwater_index.json"),
+    ("water_api_mcp.clients.nier.NierClient", "nier_index.json"),
+    ("water_api_mcp.clients.drought.DroughtClient", "drought_index.json"),
+    ("water_api_mcp.clients.sewage.SewageClient", "sewage_index.json"),
+    ("water_api_mcp.clients.waterworks.WaterworksClient", "waterworks_index.json"),
+])
+def test_slug_convention_resolves_index_path_for_real_clients(
+    client_cls: str, expected_filename: str
+) -> None:
+    """`_default_index_path`의 slug 규약이 6개 실제 클래스에 모두 일관되게 작동."""
+    import importlib
+    module_name, class_name = client_cls.rsplit(".", 1)
+    cls = getattr(importlib.import_module(module_name), class_name)
+    path = cls._default_index_path()
+    assert str(path).endswith(expected_filename), (
+        f"{class_name}._default_index_path() returned {path}, "
+        f"expected to end with {expected_filename}"
+    )

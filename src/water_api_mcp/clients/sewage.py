@@ -13,4 +13,4 @@ from water_api_mcp.clients._dataset_based import DatasetBasedClient
 
 
 class SewageClient(DatasetBasedClient):
-    BASE_URL = "http://apis.data.go.kr"
+    BASE_URL = "https://apis.data.go.kr"

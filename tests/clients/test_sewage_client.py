@@ -29,13 +29,13 @@ def index_path(tmp_path: Path) -> Path:
 
 
 def test_sewage_class_attributes() -> None:
-    assert SewageClient.BASE_URL == "http://apis.data.go.kr"
+    assert SewageClient.BASE_URL == "https://apis.data.go.kr"
     assert SewageClient.KEY_PARAM_NAME == "serviceKey"
 
 
 @respx.mock
 def test_sewage_get_dataset_uses_serviceKey(index_path: Path) -> None:
-    route = respx.get("http://apis.data.go.kr/openapi/sewage/coverage").mock(
+    route = respx.get("https://apis.data.go.kr/openapi/sewage/coverage").mock(
         return_value=httpx.Response(200, json={"items": [{"k": "v"}]})
     )
 
@@ -55,7 +55,7 @@ def test_sewage_search_by_query(index_path: Path) -> None:
 
 @respx.mock
 def test_sewage_get_dataset_raises_on_401(index_path: Path) -> None:
-    respx.get("http://apis.data.go.kr/openapi/sewage/coverage").mock(
+    respx.get("https://apis.data.go.kr/openapi/sewage/coverage").mock(
         return_value=httpx.Response(401)
     )
     client = SewageClient(auth_key="bad", index_path=index_path)

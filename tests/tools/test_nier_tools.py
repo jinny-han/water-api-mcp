@@ -67,7 +67,7 @@ def test_nier_search_returns_nier_source(
 def test_nier_get_dataset_wraps_with_nier_source(
     mcp: FastMCP, client: NierClient
 ) -> None:
-    respx.get("http://apis.data.go.kr/B500001/wq/list").mock(
+    respx.get("https://apis.data.go.kr/B500001/wq/list").mock(
         return_value=httpx.Response(200, json={"items": []})
     )
     register_tools(mcp, client)

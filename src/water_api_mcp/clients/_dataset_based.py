@@ -59,8 +59,21 @@ class DatasetBasedClient:
         if self._index_cache is None:
             with self._index_lock:
                 if self._index_cache is None:
-                    text = self._index_path.read_text(encoding="utf-8")
-                    self._index_cache = json.loads(text)
+                    try:
+                        text = self._index_path.read_text(encoding="utf-8")
+                    except FileNotFoundError as e:
+                        raise RuntimeError(
+                            f"데이터셋 인덱스 파일을 찾을 수 없습니다: "
+                            f"{self._index_path}. "
+                            f"README의 '데이터셋 인덱스 채우기' 섹션 참고."
+                        ) from e
+                    try:
+                        self._index_cache = json.loads(text)
+                    except json.JSONDecodeError as e:
+                        raise RuntimeError(
+                            f"데이터셋 인덱스 JSON 파싱 실패: "
+                            f"{self._index_path} (line {e.lineno}): {e.msg}"
+                        ) from e
         return self._index_cache
 
     def search_datasets(

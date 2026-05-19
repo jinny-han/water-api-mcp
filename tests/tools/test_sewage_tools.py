@@ -67,7 +67,7 @@ def test_search_returns_sewage_source(
 def test_sewage_get_dataset_wraps_source(
     mcp: FastMCP, client: SewageClient
 ) -> None:
-    respx.get("http://apis.data.go.kr/openapi/sewage/coverage").mock(
+    respx.get("https://apis.data.go.kr/openapi/sewage/coverage").mock(
         return_value=httpx.Response(200, json={"items": []})
     )
     register_tools(mcp, client)

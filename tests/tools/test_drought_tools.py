@@ -67,7 +67,7 @@ def test_search_returns_drought_source(
 def test_drought_get_dataset_wraps_source(
     mcp: FastMCP, client: DroughtClient
 ) -> None:
-    respx.get("http://apis.data.go.kr/openapi/drought/spi").mock(
+    respx.get("https://apis.data.go.kr/openapi/drought/spi").mock(
         return_value=httpx.Response(200, json={"items": []})
     )
     register_tools(mcp, client)
