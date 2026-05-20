@@ -125,3 +125,25 @@ async def test_get_dataset_tool_accepts_operation_param(
     tools = await mcp.list_tools()
     get_tool = next(t for t in tools if t.name == "kwater_get_dataset")
     assert "operation" in get_tool.inputSchema["properties"]
+
+
+def test_search_tool_browse_mode_returns_envelope(
+    mcp: FastMCP, client: KwaterClient
+) -> None:
+    """빈 검색이 도구 envelope로 슬림 목록을 반환한다."""
+    register_tools(mcp, client)
+    fn = _get_tool_fn(mcp, "kwater_search_datasets")
+    result = fn(query="")
+    assert result["source"] == "kwater"
+    assert isinstance(result["data"], list)
+    assert result["data"][0]["id"] == "dam_power"
+    assert "summary" in result["data"][0]
+
+
+async def test_search_description_documents_browse_mode(
+    mcp: FastMCP, client: KwaterClient
+) -> None:
+    register_tools(mcp, client)
+    tools = await mcp.list_tools()
+    search_tool = next(t for t in tools if t.name == "kwater_search_datasets")
+    assert 'query=""' in search_tool.description

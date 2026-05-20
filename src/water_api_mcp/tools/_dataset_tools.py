@@ -35,20 +35,22 @@ def register_dataset_tools(
     # 데코레이터 뒤에 `fn.__doc__ = ...`로 할당하면 무효이다 (description이 빈
     # 문자열로 등록됨).
     search_description = (
-        f"{site_description_ko}의 데이터셋 메타정보를 검색한다.\n\n"
-        "검색어는 공백으로 토큰화되어 모든 토큰이 제목·설명·키워드·기능명·\n"
-        "응답 항목명 중 어딘가에 포함된 데이터셋만 반환된다(대소문자 무시,\n"
-        f"AND 조건). 결과의 `id`로 같은 사이트의 `{get_name}`을 호출하면\n"
-        "실제 데이터를 받을 수 있다.\n\n"
-        "검색 팁: 데이터는 공공기관 공식 용어로 등록되어 있다. 0건이 나오면\n"
-        "일상어를 공식 용어로 바꾸거나 토큰을 줄여 재시도하라. 동의어를\n"
-        "시도하는 것이 효과적이다.\n"
+        f"{site_description_ko}의 데이터셋을 검색/탐색한다.\n\n"
+        '먼저 query를 비워(query="") 전체 목록을 훑어보라. 각 데이터셋의 제목·\n'
+        "요약과 함께 어떤 조회 기능(operations)이 있고 무슨 필드를 반환하는지\n"
+        "(returns)가 슬림하게 나오므로, 원하는 데이터가 어디 있는지 빠짐없이\n"
+        "파악할 수 있다. 후보를 찾으면 키워드로 검색해 상세(요청 파라미터 등)를\n"
+        f"확인하거나, 바로 `{get_name}`(dataset_id, operation)으로 호출한다.\n\n"
+        '  - query="": 사이트 전체를 슬림 목록으로 (탐색용, 기본 전체 반환)\n'
+        '  - query="키워드": 매칭 데이터셋을 상세 형태로 (확인용)\n\n'
+        "검색 팁: 데이터는 공공기관 공식 용어로 등록되어 있다. 키워드 검색이\n"
+        "0건이면 일상어를 공식 용어로 바꾸거나 토큰을 줄여 재시도하라.\n"
         "  예) 수원시설 → 취수시설 / 취수장,  수돗물 → 상수도,\n"
         "      제원 → 시설정보 / 시설용량,  보(洑) → 수문\n\n"
         "Args:\n"
-        "    query: 검색어. 빈 문자열이면 카테고리 필터만 적용.\n"
+        "    query: 검색어. 빈 문자열이면 전체 슬림 목록(전체 훑기).\n"
         "    category: 카테고리 필터 (사이트별로 다름).\n"
-        "    limit: 반환할 최대 데이터셋 수. 기본 20.\n"
+        "    limit: 반환 최대 수. 미지정 시 전체 훑기는 무제한, 키워드는 20.\n"
     )
     get_description = (
         f"{site_description_ko}의 특정 데이터셋의 실제 데이터를 조회한다.\n\n"
@@ -71,7 +73,7 @@ def register_dataset_tools(
     def _search_datasets(
         query: str,
         category: str | None = None,
-        limit: int = 20,
+        limit: int | None = None,
     ) -> dict[str, Any]:
         results = client.search_datasets(
             query=query, category=category, limit=limit
