@@ -261,6 +261,95 @@ def test_search_no_false_positive_on_unrelated_tokens(
     assert results == []
 
 
+# === multi-operation 데이터셋: get_dataset(operation=...) 으로 호출할
+# operation(=endpoint)을 선택 ===
+
+MULTIOP_INDEX = [
+    {
+        # 실제 15089952 상수도시설정보처럼 한 데이터셋에 endpoint가 여럿.
+        "id": "MULTI",
+        "title": "상수도시설정보",
+        "description": "취수·정수·가압 시설 제원",
+        "category": "수도",
+        "endpoint_path": "/api/getItk",  # 대표값(첫 operation = 취수)
+        "operations": [
+            {"operation_name": "취수시설정보 조회", "endpoint_path": "/api/getItk"},
+            {"operation_name": "정수시설정보 조회", "endpoint_path": "/api/getCwp"},
+            {"operation_name": "가압시설정보 조회", "endpoint_path": "/api/getPress"},
+        ],
+    },
+    {
+        # operation은 있지만 endpoint가 비어있는(메타데이터 누락) 케이스.
+        "id": "NOEP",
+        "title": "엔드포인트 없는 기능 데이터셋",
+        "description": "x",
+        "category": "x",
+        "endpoint_path": "/api/main",
+        "operations": [
+            {"operation_name": "엔드포인트 미등록 기능", "endpoint_path": ""},
+        ],
+    },
+]
+
+
+@pytest.fixture
+def multiop_index_path(tmp_path: Path) -> Path:
+    p = tmp_path / "multiop_index.json"
+    p.write_text(json.dumps(MULTIOP_INDEX, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+@respx.mock
+def test_get_dataset_default_uses_entry_endpoint(multiop_index_path: Path) -> None:
+    """operation 미지정이면 기존처럼 대표 endpoint(취수)를 호출한다 (하위호환)."""
+    route = respx.get("https://example.go.kr/api/getItk").mock(
+        return_value=httpx.Response(200, json={"items": ["취수"]})
+    )
+    client = _SampleClient(auth_key="k", index_path=multiop_index_path)
+    result = client.get_dataset("MULTI")
+    assert result == {"items": ["취수"]}
+    assert route.called
+
+
+@respx.mock
+def test_get_dataset_operation_selects_endpoint(multiop_index_path: Path) -> None:
+    """operation 이름(부분 매칭)으로 정수·가압 endpoint를 골라 호출한다."""
+    respx.get("https://example.go.kr/api/getCwp").mock(
+        return_value=httpx.Response(200, json={"items": ["정수"]})
+    )
+    respx.get("https://example.go.kr/api/getPress").mock(
+        return_value=httpx.Response(200, json={"items": ["가압"]})
+    )
+    client = _SampleClient(auth_key="k", index_path=multiop_index_path)
+    assert client.get_dataset("MULTI", operation="정수") == {"items": ["정수"]}
+    assert client.get_dataset("MULTI", operation="가압") == {"items": ["가압"]}
+
+
+def test_get_dataset_unknown_operation_lists_available(
+    multiop_index_path: Path,
+) -> None:
+    """없는 operation을 주면 사용 가능한 operation 이름을 안내하며 실패한다."""
+    client = _SampleClient(auth_key="k", index_path=multiop_index_path)
+    with pytest.raises(ValueError, match="취수시설정보 조회"):
+        client.get_dataset("MULTI", operation="없는기능")
+
+
+def test_get_dataset_ambiguous_operation_raises(multiop_index_path: Path) -> None:
+    """여러 operation에 매칭되는 모호한 검색어는 거부한다."""
+    client = _SampleClient(auth_key="k", index_path=multiop_index_path)
+    with pytest.raises(ValueError, match="모호|ambiguous"):
+        client.get_dataset("MULTI", operation="시설")  # 취수·정수·가압 모두 포함
+
+
+def test_get_dataset_operation_without_endpoint_raises(
+    multiop_index_path: Path,
+) -> None:
+    """선택한 operation의 endpoint가 비어있으면 명확히 거부한다."""
+    client = _SampleClient(auth_key="k", index_path=multiop_index_path)
+    with pytest.raises(ValueError, match="endpoint"):
+        client.get_dataset("NOEP", operation="엔드포인트 미등록")
+
+
 @pytest.mark.parametrize("client_cls,expected_filename", [
     ("water_api_mcp.clients.gims.GIMSClient", "gims_index.json"),
     ("water_api_mcp.clients.kwater.KwaterClient", "kwater_index.json"),

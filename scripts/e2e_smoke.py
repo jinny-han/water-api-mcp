@@ -98,6 +98,28 @@ async def main() -> int:
             print(f"  source: {data2['source']}")
             print(f"  응답(앞부분): {json.dumps(raw, ensure_ascii=False)[:400]}")
 
+            # === multi-operation 선택: 같은 데이터셋의 정수·가압 기능 호출 ===
+            if target["id"] == "15089952":
+                print(
+                    "\n=== 4b. operation 선택 — 15089952의 정수/가압 기능 ==="
+                )
+                for op in ("정수시설", "가압시설"):
+                    rop = await session.call_tool(
+                        "kwater_get_dataset",
+                        {
+                            "dataset_id": "15089952",
+                            "operation": op,
+                            "params": {
+                                "pageNo": 1,
+                                "numOfRows": 1,
+                                "viewType": "json",
+                            },
+                        },
+                    )
+                    body = _payload(rop)["data"]["response"]["body"]
+                    total = body.get("itemsInfo", {}).get("totalCount", 0)
+                    print(f"  operation={op}: totalCount={total}")
+
             # === HRFCO (Phase 1) — 구조가 다른 사이트 실호출 ===
             print(
                 "\n=== 5. HRFCO(Phase 1) — list_stations('waterlevel') ==="

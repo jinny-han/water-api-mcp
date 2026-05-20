@@ -54,10 +54,17 @@ def register_dataset_tools(
         f"{site_description_ko}의 특정 데이터셋의 실제 데이터를 조회한다.\n\n"
         f"먼저 `{search_name}`로 데이터셋을 검색해 id와 필요 파라미터를\n"
         "확인한 뒤 호출한다.\n\n"
+        "한 데이터셋에 조회 기능(operation)이 여러 개일 수 있다. 검색 결과의\n"
+        "`operations` 배열에 기능이 2개 이상이면, 원하는 기능을 `operation`\n"
+        "인자로 지정해야 한다. 미지정 시 첫 번째(대표) 기능만 호출된다. 예를\n"
+        "들어 상수도시설정보는 취수/정수/가압 3개 기능을 가지므로 정수장을\n"
+        "원하면 operation='정수시설'처럼 호출한다.\n\n"
         "Args:\n"
         "    dataset_id: 검색 결과의 `id` 필드.\n"
         "    params: 데이터셋별 쿼리 파라미터 (검색 결과의\n"
         "        `required_params`/`optional_params` 참고).\n"
+        "    operation: (선택) 여러 기능 중 호출할 기능 이름. 검색 결과의\n"
+        "        `operations[].operation_name`에 대한 부분 문자열로 매칭한다.\n"
     )
 
     @mcp.tool(name=search_name, description=search_description)
@@ -75,6 +82,9 @@ def register_dataset_tools(
     def _get_dataset(
         dataset_id: str,
         params: dict[str, Any] | None = None,
+        operation: str | None = None,
     ) -> dict[str, Any]:
-        raw = client.get_dataset(dataset_id, params=params)
+        raw = client.get_dataset(
+            dataset_id, params=params, operation=operation
+        )
         return {"source": source, "data": raw}

@@ -206,6 +206,19 @@ python -m uv run python scripts/e2e_smoke.py
 3. `DATA_GO_KR_API_KEY`(또는 `GIMS_API_KEY`)를 `.env`/환경변수에 설정
 4. `<site>_get_dataset(dataset_id, params)` 호출 → 실제 데이터 수신
 
+#### 한 데이터셋에 기능이 여러 개일 때 — `operation` 인자
+
+일부 데이터셋은 한 ID 안에 조회 기능(operation)을 여러 개 가집니다 (검색 결과의 `operations` 배열이 2개 이상). 이때 `operation` 인자로 원하는 기능을 골라야 합니다. 미지정 시 첫 번째(대표) 기능만 호출됩니다.
+
+```python
+# 상수도시설정보(15089952)는 취수/정수/가압 3개 기능을 가짐
+kwater_get_dataset("15089952")                       # 취수시설 (대표)
+kwater_get_dataset("15089952", operation="정수시설")  # 정수시설
+kwater_get_dataset("15089952", operation="가압시설")  # 가압시설
+```
+
+`operation` 값은 `operations[].operation_name`에 대한 부분 문자열로 매칭됩니다. 없는 이름이면 사용 가능한 기능 목록을 알려주고, 여러 개에 걸리면 더 구체적으로 지정하라고 안내합니다.
+
 > 인덱스에 없는 신규 데이터셋을 추가하려면 위 "자동 갱신"의 `refresh_indexes.py`를 다시 실행하면 됩니다. 스크립트가 메타데이터 API의 `operation_url`(없으면 활용신청 페이지 HTML)에서 endpoint를 자동 추출해 채웁니다.
 
 ### 왜 `apply_url`이 중요한가

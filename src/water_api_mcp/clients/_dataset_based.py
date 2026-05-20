@@ -119,7 +119,10 @@ class DatasetBasedClient:
         return " ".join(parts).lower()
 
     def get_dataset(
-        self, dataset_id: str, params: dict[str, Any] | None = None
+        self,
+        dataset_id: str,
+        params: dict[str, Any] | None = None,
+        operation: str | None = None,
     ) -> dict[str, Any]:
         if not dataset_id or not dataset_id.strip():
             raise ValueError("dataset_id must be a non-empty string")
@@ -142,11 +145,60 @@ class DatasetBasedClient:
                 "the auth key is injected by the client automatically"
             )
 
-        endpoint_path = entry["endpoint_path"]
+        endpoint_path = self._resolve_endpoint(entry, operation)
         url = f"{self.BASE_URL}{endpoint_path}"
         response = self._client.get(url, params=merged)
         response.raise_for_status()
         return response.json()
+
+    @staticmethod
+    def _resolve_endpoint(
+        entry: dict[str, Any], operation: str | None
+    ) -> str:
+        """호출할 endpoint_path를 결정한다.
+
+        - operation=None: 데이터셋의 대표 endpoint_path(첫 operation)를 쓴다.
+        - operation 지정: operations[] 중 operation_name에 해당 문자열이
+          포함된(대소문자 무시) 것을 골라 그 endpoint_path를 쓴다.
+
+        한 데이터셋에 endpoint가 여럿인 경우(예: 상수도시설정보의 취수/정수/
+        가압)를 operation 이름으로 선택할 수 있게 한다.
+        """
+        if operation is None:
+            endpoint_path = entry.get("endpoint_path", "")
+            if not endpoint_path:
+                raise ValueError(
+                    f"dataset {entry.get('id')!r} has no endpoint_path; "
+                    "the dataset may not expose a callable OpenAPI endpoint"
+                )
+            return endpoint_path
+
+        ops = entry.get("operations", []) or []
+        needle = operation.strip().lower()
+        matches = [
+            op
+            for op in ops
+            if needle in str(op.get("operation_name", "") or "").lower()
+        ]
+        if not matches:
+            available = [op.get("operation_name", "") for op in ops]
+            raise ValueError(
+                f"operation {operation!r} not found in dataset "
+                f"{entry.get('id')!r}; available operations: {available}"
+            )
+        if len(matches) > 1:
+            names = [op.get("operation_name", "") for op in matches]
+            raise ValueError(
+                f"operation {operation!r} is ambiguous (모호함) in dataset "
+                f"{entry.get('id')!r}; matched {names}. Use a more specific term."
+            )
+        endpoint_path = matches[0].get("endpoint_path", "")
+        if not endpoint_path:
+            raise ValueError(
+                f"operation {matches[0].get('operation_name')!r} has no "
+                f"endpoint registered in dataset {entry.get('id')!r}"
+            )
+        return endpoint_path
 
     def _extract_items(self, raw: dict[str, Any]) -> list[dict[str, Any]]:
         """raw get_dataset() 응답에서 데이터 리스트를 꺼낸다.

@@ -105,3 +105,23 @@ async def test_search_tool_description_guides_synonym_retry(
     desc = search_tool.description
     assert "재시도" in desc
     assert "취수시설" in desc  # 동의어 few-shot 예시 포함
+
+
+async def test_get_dataset_tool_description_explains_operation(
+    mcp: FastMCP, client: KwaterClient
+) -> None:
+    """multi-operation 데이터셋에서 operation 인자 사용법이 description에 포함."""
+    register_tools(mcp, client)
+    tools = await mcp.list_tools()
+    get_tool = next(t for t in tools if t.name == "kwater_get_dataset")
+    assert "operation" in get_tool.description
+
+
+async def test_get_dataset_tool_accepts_operation_param(
+    mcp: FastMCP, client: KwaterClient
+) -> None:
+    """get_dataset 도구가 operation 파라미터를 노출한다 (MCP 스키마에 포함)."""
+    register_tools(mcp, client)
+    tools = await mcp.list_tools()
+    get_tool = next(t for t in tools if t.name == "kwater_get_dataset")
+    assert "operation" in get_tool.inputSchema["properties"]
