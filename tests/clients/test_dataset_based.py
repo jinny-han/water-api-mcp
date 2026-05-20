@@ -350,6 +350,46 @@ def test_get_dataset_operation_without_endpoint_raises(
         client.get_dataset("NOEP", operation="엔드포인트 미등록")
 
 
+def test_extract_return_fields_strips_meta_and_quotes() -> None:
+    raw = '"결과코드","결과메시지","한 페이지 결과 수","페이지번호","전체 결과 수","처리시설코드","처리시설"'
+    fields = DatasetBasedClient._extract_return_fields(raw)
+    assert fields == ["처리시설코드", "처리시설"]
+
+
+def test_extract_return_fields_empty_input() -> None:
+    assert DatasetBasedClient._extract_return_fields("") == []
+    assert DatasetBasedClient._extract_return_fields(None) == []
+
+
+def test_to_slim_entry_shape() -> None:
+    item = {
+        "id": "X",
+        "title": "T",
+        "description": "가" * 200,
+        "category": "C",
+        "apply_url": "U",
+        "operations": [
+            {
+                "operation_name": "op1",
+                "response_params_ko": '"결과코드","유입수BOD","방류량"',
+                "request_params_ko": '"인증키"',
+                "request_params_en": "serviceKey",
+            }
+        ],
+    }
+    slim = DatasetBasedClient._to_slim_entry(item)
+    assert slim["id"] == "X"
+    assert slim["title"] == "T"
+    assert slim["category"] == "C"
+    assert slim["apply_url"] == "U"
+    assert slim["operations"] == [{"name": "op1", "returns": "유입수BOD, 방류량"}]
+    # summary trimmed from the 200-char description
+    assert len(slim["summary"]) <= 100
+    # heavy request/response raw fields excluded entirely
+    assert "request_params_en" not in str(slim)
+    assert "response_params_ko" not in str(slim)
+
+
 @pytest.mark.parametrize("client_cls,expected_filename", [
     ("water_api_mcp.clients.gims.GIMSClient", "gims_index.json"),
     ("water_api_mcp.clients.kwater.KwaterClient", "kwater_index.json"),

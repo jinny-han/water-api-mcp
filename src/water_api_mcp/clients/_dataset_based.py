@@ -11,6 +11,7 @@ ITEMS_KEY)을 필요한 것만 override한다. 응답 구조가 표준과 다르
 from __future__ import annotations
 
 import json
+import re
 import threading
 from importlib.resources import files
 from pathlib import Path
@@ -75,6 +76,40 @@ class DatasetBasedClient:
                             f"{self._index_path} (line {e.lineno}): {e.msg}"
                         ) from e
         return self._index_cache
+
+    # response_params_ko에 공통으로 들어가는 페이지네이션·결과코드 메타 필드.
+    # 슬림 뷰의 returns에서 노이즈로 제거한다.
+    _META_FIELDS: frozenset[str] = frozenset({
+        "결과코드", "결과메시지", "한 페이지 결과 수", "페이지번호",
+        "전체 결과 수", "데이터 총 개수", "데이터 순번",
+    })
+
+    @classmethod
+    def _extract_return_fields(cls, response_params_ko: str | None) -> list[str]:
+        """response_params_ko('"필드1","필드2",...')에서 한글 필드명만 뽑고
+        공통 메타 필드는 제거한다."""
+        names = re.findall(r'"([^"]*)"', response_params_ko or "")
+        return [n.strip() for n in names if n.strip() and n.strip() not in cls._META_FIELDS]
+
+    @classmethod
+    def _to_slim_entry(cls, item: dict[str, Any]) -> dict[str, Any]:
+        """전체 훑기 모드용 슬림 뷰. 데이터셋이 '무엇을 반환하는지'를 압축한다."""
+        ops: list[dict[str, str]] = []
+        for op in item.get("operations", []) or []:
+            fields = cls._extract_return_fields(op.get("response_params_ko", ""))
+            ops.append({
+                "name": op.get("operation_name", ""),
+                "returns": ", ".join(fields),
+            })
+        description = item.get("description", "") or ""
+        return {
+            "id": item.get("id", ""),
+            "title": item.get("title", ""),
+            "summary": description[:100],
+            "category": item.get("category", ""),
+            "operations": ops,
+            "apply_url": item.get("apply_url", ""),
+        }
 
     def search_datasets(
         self,
