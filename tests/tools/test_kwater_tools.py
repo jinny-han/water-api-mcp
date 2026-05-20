@@ -70,7 +70,7 @@ def test_get_dataset_returns_kwater_source(
     mcp: FastMCP, client: KwaterClient
 ) -> None:
     respx.get(
-        "https://opendata.kwater.or.kr/openapi-data/service/pubd/dam/list"
+        "https://apis.data.go.kr/openapi-data/service/pubd/dam/list"
     ).mock(return_value=httpx.Response(200, json={"items": [{"k": "v"}]}))
     register_tools(mcp, client)
     fn = _get_tool_fn(mcp, "kwater_get_dataset")

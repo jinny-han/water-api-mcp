@@ -16,9 +16,12 @@ DATA_GO_KR_API_KEY 환경변수 필요 (`공공데이터활용지원센터_목�
 from __future__ import annotations
 
 import json
+import re
 import sys
+import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 
@@ -65,9 +68,72 @@ def fetch_by_filter(
     return all_items
 
 
+def operation_url_to_path(operation_url: str) -> str:
+    """operation_url에서 호출용 path만 뽑는다.
+
+    예: 'http://apis.data.go.kr/B500001/electric/elcpPerformance/elcpPerformancelist'
+        → '/B500001/electric/elcpPerformance/elcpPerformancelist'
+    빈 값/파싱 실패 시 '' 반환.
+    """
+    url = (operation_url or "").strip()
+    if not url:
+        return ""
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return ""
+    return parsed.path or ""
+
+
+# 활용신청 페이지에서 endpoint 추출용 정규식.
+# data.go.kr이 'http://apis.data.go.kr/<프리픽스>/<서비스>/<액션>' 형태로 적어둠.
+# '서비스URL'(/{prefix}/{service}) 같은 짧은 베이스 URL과 '요청주소' 풀 URL
+# 두 가지가 같이 등장하는데, 우리는 가장 긴(=실제 호출용) 풀 URL이 필요하다.
+_APIS_URL_RE = re.compile(r"https?://apis\.data\.go\.kr/[A-Za-z0-9._/\-]+")
+_DETAIL_PAGE_TEMPLATE = "https://www.data.go.kr/data/{list_id}/openapi.do"
+_BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+
+def fetch_endpoint_from_detail_page(
+    list_id: str,
+    client: httpx.Client,
+    polite_sleep: float = 0.3,
+) -> str:
+    """메타데이터 API의 operation_url이 빈 데이터셋에 대해 활용신청 페이지 HTML
+    에서 endpoint URL을 추출하는 fallback.
+
+    같은 페이지에 '서비스URL'(짧음)과 '요청주소'(풀 URL)이 같이 있다 — 가장
+    경로 component가 많은(=풀 URL) 것을 채택한다. 추출 실패 시 ''.
+
+    polite_sleep을 두는 이유는 57건 일괄 fetch 시 서버 측 rate limit/연결
+    리셋(WinError 10054)을 피하기 위함.
+    """
+    if not list_id:
+        return ""
+    url = _DETAIL_PAGE_TEMPLATE.format(list_id=list_id)
+    try:
+        resp = client.get(url, timeout=20, follow_redirects=True)
+    except Exception:
+        return ""
+    if resp.status_code != 200:
+        return ""
+    urls = set(_APIS_URL_RE.findall(resp.text))
+    if not urls:
+        time.sleep(polite_sleep)
+        return ""
+    # 가장 path component가 많은(=풀 endpoint) URL 선택
+    chosen = max(urls, key=lambda u: u.count("/"))
+    time.sleep(polite_sleep)
+    return urlparse(chosen).path or ""
+
+
 def to_dataset_entry(item: dict[str, Any]) -> dict[str, Any]:
     """API 응답 항목을 우리 인덱스 JSON 스키마로 변환 (operation 단위)."""
     list_id = item.get("list_id", "")
+    operation_url = item.get("operation_url", "")
     return {
         "id": str(list_id),
         "title": item.get("list_title") or item.get("title", ""),
@@ -82,6 +148,8 @@ def to_dataset_entry(item: dict[str, Any]) -> dict[str, Any]:
         # operation 정보 (dedupe 시 operations 배열로 합쳐짐)
         "_operation_seq": str(item.get("operation_seq", "")),
         "_operation_name": item.get("operation_nm", ""),
+        "_operation_url": operation_url,
+        "_endpoint_path": operation_url_to_path(operation_url),
         "_request_params_ko": item.get("request_param_nm", ""),
         "_request_params_en": item.get("request_param_nm_en", ""),
         "_response_params_ko": item.get("response_param_nm", ""),
@@ -90,7 +158,13 @@ def to_dataset_entry(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def dedupe_by_list_id(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """같은 list_id의 여러 operation entry를 한 entry + operations 배열로 통합."""
+    """같은 list_id의 여러 operation entry를 한 entry + operations 배열로 통합.
+
+    entry-level `endpoint_path`는 첫 번째 operation의 path로 자동 채운다.
+    데이터셋에 operation이 여럿이고 path가 서로 다른 경우, 각 operation의
+    `operation_url`/`endpoint_path`를 보고 사용자가 entry-level 값을 교체할 수
+    있도록 operations 배열에도 보존한다.
+    """
     grouped: dict[str, dict[str, Any]] = {}
     for e in entries:
         lid = e["id"]
@@ -107,14 +181,21 @@ def dedupe_by_list_id(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "meta_url": e["meta_url"],
                 "data_format": e["data_format"],
                 "operations": [],
-                # 사용자가 활용신청 후 호출 가이드 보고 채움 (operation별 또는 데이터셋 공통)
-                "endpoint_path": "",
+                # 메타데이터 operation_url에서 자동 추출 (첫 operation 기준).
+                # operation별로 path가 다르면 operations[*].endpoint_path 참고.
+                "endpoint_path": e["_endpoint_path"],
                 "required_params": [],
                 "optional_params": [],
             }
+        else:
+            # entry-level endpoint_path가 비어있으면 후속 operation의 값으로 채움
+            if not grouped[lid]["endpoint_path"] and e["_endpoint_path"]:
+                grouped[lid]["endpoint_path"] = e["_endpoint_path"]
         grouped[lid]["operations"].append({
             "operation_seq": e["_operation_seq"],
             "operation_name": e["_operation_name"],
+            "operation_url": e["_operation_url"],
+            "endpoint_path": e["_endpoint_path"],
             "request_params_en": e["_request_params_en"],
             "request_params_ko": e["_request_params_ko"],
             "response_params_en": e["_response_params_en"],
@@ -151,6 +232,40 @@ def merge_unique(*item_lists: list[dict[str, Any]]) -> list[dict[str, Any]]:
             seen.add(key)
             merged.append(it)
     return merged
+
+
+def apply_html_fallback(
+    entries: list[dict[str, Any]],
+    client: httpx.Client,
+    cache: dict[str, str],
+) -> int:
+    """endpoint_path 빈 entries에 대해 활용신청 페이지 HTML에서 추출 시도.
+
+    in-place로 entry["endpoint_path"]를 채운다. cache는 모든 사이트가 공유해서
+    같은 list_id를 두 번 fetch하지 않게 한다. 회수된 건수를 반환.
+    """
+    recovered = 0
+    for entry in entries:
+        if entry.get("endpoint_path"):
+            continue
+        list_id = entry.get("id", "")
+        if list_id in cache:
+            path = cache[list_id]
+        else:
+            path = fetch_endpoint_from_detail_page(list_id, client)
+            cache[list_id] = path
+        if path:
+            entry["endpoint_path"] = path
+            recovered += 1
+    return recovered
+
+
+def drop_uncallable(
+    entries: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], int]:
+    """endpoint_path 빈 entries 제거. (남은 entries, 제거 카운트) 반환."""
+    callable_entries = [e for e in entries if e.get("endpoint_path")]
+    return callable_entries, len(entries) - len(callable_entries)
 
 
 def write_index(site_name: str, entries: list[dict[str, Any]]) -> None:
@@ -218,19 +333,54 @@ def main() -> int:
     gims_entries = dedupe_by_list_id(gims_ops)
     waterworks_entries = dedupe_by_list_id(waterworks_ops)
 
+    site_entries = {
+        "kwater": kwater_entries,
+        "nier": nier_entries,
+        "sewage": sewage_entries,
+        "drought": drought_entries,
+        "gims": gims_entries,
+        "waterworks": waterworks_entries,
+    }
+
+    # 4. HTML fallback — 메타데이터 API의 operation_url이 빈 데이터셋에 대해
+    #    활용신청 페이지 HTML에서 endpoint URL 추출 시도. 같은 list_id가 여러
+    #    사이트에 등장할 수 있으므로 cache로 중복 fetch 방지.
+    print()
+    print("[4/5] HTML fallback (endpoint 미등록 데이터셋 회수)...")
+    fallback_cache: dict[str, str] = {}
+    with httpx.Client(
+        headers={
+            "User-Agent": _BROWSER_UA,
+            "Accept-Language": "ko-KR,ko;q=0.9",
+        }
+    ) as client:
+        for site, entries in site_entries.items():
+            empty_before = sum(1 for e in entries if not e.get("endpoint_path"))
+            if empty_before == 0:
+                continue
+            recovered = apply_html_fallback(entries, client, fallback_cache)
+            print(
+                f"  {site:<10} 빈 {empty_before}건 중 {recovered}건 회수"
+            )
+
+    # 5. 호출 불가 entries 제거 (메타데이터 API + HTML fallback 모두 실패한 케이스).
+    #    유형 2 (OpenAPI 자체 없음) + 유형 3 (지자체 인벤토리 등록물) 제거.
+    print()
+    print("[5/5] 호출 불가 데이터셋 제거 (endpoint_path 빈 entries)...")
+    for site in list(site_entries.keys()):
+        kept, dropped = drop_uncallable(site_entries[site])
+        site_entries[site] = kept
+        if dropped:
+            print(f"  {site:<10} {dropped}건 제거 → {len(kept)} entries 남음")
+
     # 결과 저장
     print()
-    print("=== 인덱스 저장 (list_id 단위 dedupe 적용) ===")
-    write_index("kwater", kwater_entries)
-    write_index("nier", nier_entries)
-    write_index("sewage", sewage_entries)
-    write_index("drought", drought_entries)
-    write_index("gims", gims_entries)
-    write_index("waterworks", waterworks_entries)
+    print("=== 인덱스 저장 (호출 가능한 데이터셋만) ===")
+    for site, entries in site_entries.items():
+        write_index(site, entries)
 
     print()
-    print("완료. README의 '데이터셋 인덱스 채우기' 섹션을 참고해서")
-    print("활용신청한 데이터셋의 endpoint_path만 추가하면 즉시 호출 가능.")
+    print("완료. 인덱스의 모든 entry는 활용신청 + 키 설정만 하면 즉시 호출됩니다.")
     return 0
 
 

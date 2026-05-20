@@ -14,6 +14,8 @@
       {
         "operation_seq": "24693",
         "operation_name": "1시간 유량정보 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "sujCode,stDt,stTm,edDt,edTm,pageNo,numOfRows,fcltyMngNo",
         "request_params_ko": "\"정수장코드\",\"조회시작일\",\"조회시작시간\",\"조회종료일\",\"조회종료시간\",\"페이지수\",\"줄수\",\"시설관리번호\"",
         "response_params_en": "occrrncDt,fcltyNm,fcltyMngNo,dataVal,itemUnit,dataItemDesc,dataItemTagsn,dataItemDiv,no",
@@ -22,13 +24,15 @@
       {
         "operation_seq": "24694",
         "operation_name": "취수장,정수장,가압장 코드 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "fcltyDivCode",
         "request_params_ko": "\"시설구분코드 2:정수장 (1:취수장, 3:가압장)\"",
         "response_params_en": "fcltyMngNm,sujCode",
         "response_params_ko": "\"시설관리명\",\"사업장코드\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/rwis/waterFlux/waterFlux",
     "required_params": [],
     "optional_params": []
   },
@@ -47,6 +51,8 @@
       {
         "operation_seq": "24695",
         "operation_name": "1시간 수질정보 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "stDt,stTm,edDt,edTm,fcltyMngNo,sujCode,liIndDiv,numOfRows,pageNo",
         "request_params_ko": "\"조회시작일자\",\"조회시작시간\",\"조회종료일자\",\"조회종료시간\",\"시설관리번호\",\"사업장코드\",\"생활:1, 공업:2\",\"줄수\",\"페이지번호\"",
         "response_params_en": "no,occrrncDt,fcltyMngNm,fcltyMngNo,fcltyAddr,liIndDivName,clVal,phVal,tbVal,phUnit,tbUnit,clUnit",
@@ -55,6 +61,8 @@
       {
         "operation_seq": "24696",
         "operation_name": "정수장 코드 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "fcltyDivCode,numOfRows,pageNo",
         "request_params_ko": "\"시설구분코드 2:정수장\",\"줄수\",\"페이지번호\"",
         "response_params_en": "fcltyMngNm,sujCode",
@@ -63,13 +71,15 @@
       {
         "operation_seq": "24697",
         "operation_name": "공급지역 정수장 코드 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "numOfRows,pageNo",
         "request_params_ko": "\"줄수\",\"페이지번호\"",
         "response_params_en": "addrName,fcltyMngNm,fcltyMngNo,lgldCode,lgldFullAddr,sujCode,upprLgldCode",
         "response_params_ko": "\"법정동명\",\"시설관리명\",\"시설관리번호\",\"법정동코드\",\"법정동 상세 주소\",\"사업장코드\",\"상위법정동코드\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/rwis/waterQuality/list",
     "required_params": [],
     "optional_params": []
   },
@@ -88,6 +98,8 @@
       {
         "operation_seq": "24691",
         "operation_name": "1시간 수위정보 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "stTm,stDt,edDt,edTm,fcltyMngNo,sujCode,numOfRows,pageNo",
         "request_params_ko": "\"조회시작시간\",\"조회시작일자\",\"조회종료일자\",\"조회종료시간\",\"시설관리번호\",\"정수장코드\",\"줄수\",\"페이지번호\"",
         "response_params_en": "occrrncDt,no,fcltyNm,fcltyMngNo,dataVal,itemUnit,dataItemDesc,dataItemTagsn,dataItemDiv",
@@ -96,13 +108,15 @@
       {
         "operation_seq": "24692",
         "operation_name": "정수장,배수지 코드 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "fcltyDivCode",
         "request_params_ko": "\"시설구분코드 2 정수장 (4 배수지)\"",
         "response_params_en": "fcltyMngNm,sujCode",
         "response_params_ko": "\"시설관리명\",\"사업장코드\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/rwis/waterLevel/list",
     "required_params": [],
     "optional_params": []
   },
@@ -121,6 +135,8 @@
       {
         "operation_seq": "54384",
         "operation_name": "취수장,정수장,가압장 코드 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/rwis/waterPressure_1/fcltylist/codelist_1",
+        "endpoint_path": "/B500001/rwis/waterPressure_1/fcltylist/codelist_1",
         "request_params_en": "fcltyDivCode,numOfRows,pageNo,_type,serviceKey",
         "request_params_ko": "\"시설구분코드 1 취수장 (2 정수장 3 가압장)\",\"줄수\",\"페이지번호\",\"출력형식(xml/json) 기본값 : xml\",\"공공데이터포털에서 받은 인증키\"",
         "response_params_en": "header,body",
@@ -129,13 +145,15 @@
       {
         "operation_seq": "54385",
         "operation_name": "1시간 압력정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/rwis/waterPressure_1/list_1",
+        "endpoint_path": "/B500001/rwis/waterPressure_1/list_1",
         "request_params_en": "stDt,stTm,edDt,edTm,fcltyMngNo,sujCode,numOfRows,pageNo,_type,serviceKey",
         "request_params_ko": "\"조회시작일자\",\"조회시작시간\",\"조회종료일자\",\"조회종료시간\",\"시설관리번호\",\"사업장코드\",\"줄수\",\"페이지번호\",\"출력형식(xml/json) 기본값 : xml\",\"공공데이터포털에서 받은 인증키\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/rwis/waterPressure_1/fcltylist/codelist_1",
     "required_params": [],
     "optional_params": []
   },
@@ -154,13 +172,15 @@
       {
         "operation_seq": "54085",
         "operation_name": "제원 정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/drghtWtwkBaseInfo_1/wtwkBaseListInfo_1",
+        "endpoint_path": "/B500001/drghtWtwkBaseInfo_1/wtwkBaseListInfo_1",
         "request_params_en": "serviceKey,pageNo,numOfRows,sigunCd,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"시군코드\",\"응답 결과 형태 : json, xml\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/drghtWtwkBaseInfo_1/wtwkBaseListInfo_1",
     "required_params": [],
     "optional_params": []
   },
@@ -179,6 +199,8 @@
       {
         "operation_seq": "37004",
         "operation_name": "지방/광역 수도사업자가 운영하는 취수시설정보 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/fcltySvc/getItkFclty",
+        "endpoint_path": "/B500001/fcltySvc/getItkFclty",
         "request_params_en": "serviceKey,pageNo,numOfRows,viewType,BSI,SIGUN",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"응답타입구분(xml or json)\",\"수도사업자 광역시도 검색어 ex)서울특별시, 강원도\",\"수도사업자 시군 검색어 ex)청주시\"",
         "response_params_en": "resultCode,resultMsg,numberOfRows,pageNo,totalCount,RNUM,WILO_NAM,WBIZ_NAM,FCLT_NAM,DTL_ADR,WSYS_NM,WSRC_NM,PHONE_NUM,COMPL_DAT,FCLT_VOL",
@@ -187,6 +209,8 @@
       {
         "operation_seq": "37005",
         "operation_name": "지방/광역 수도사업자가 운영하는 정수시설정보 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/fcltySvc/getCwpFclty",
+        "endpoint_path": "/B500001/fcltySvc/getCwpFclty",
         "request_params_en": "ServiceKey,pageNo,numOfRows,viewType,BSI,SIGUN",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"응답타입구분(xml or json)\",\"수도사업자 광역시도 검색어 ex)서울특별시, 강원도\",\"수도사업자 시군 검색어 ex)청주시\"",
         "response_params_en": "resultCode,resultMsg,numberOfRows,pageNo,totalCount,RNUM,WILO_NAM,WBIZ_NAM,FCLT_NAM,DTL_ADR,TOT_VOL,WSRC_NAM,PHONE_NUM,CWMETH_NAM,COMPL_DAT,DINF_VOL",
@@ -195,13 +219,15 @@
       {
         "operation_seq": "37006",
         "operation_name": "지방/광역 수도사업자가 운영하는 가압시설정보 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/fcltySvc/getPressFclty",
+        "endpoint_path": "/B500001/fcltySvc/getPressFclty",
         "request_params_en": "ServiceKey,pageNo,numOfRows,viewType,BSI,SIGUN",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"응답타입구분(xml or json)\",\"수도사업자 광역시도 검색어 ex)서울특별시, 강원도\",\"수도사업자 시군 검색어 ex)청주시\"",
         "response_params_en": "resultCode,resultMsg,numberOfRows,pageNo,totalCount,RNUM,WBIZ_NAM,FCLT_NAM,DTL_ADR,PHONE_NUM,DSGNF_VOL,COMPL_DAT,MNTRG_CTRL_YN,EMGNC_DVLP_TY_NM",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"데이터 총 개수\",\"데이터 순번\",\"행정구역\",\"가압장명\",\"시설주소(시군구까지만 제공-국가보안시설)\",\"전화번호\",\"설계용량(㎥/일)\",\"준공연도\",\"감시제어유무\",\"비상발전유형\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/fcltySvc/getItkFclty",
     "required_params": [],
     "optional_params": []
   },
@@ -220,6 +246,8 @@
       {
         "operation_seq": "37137",
         "operation_name": "지방/광역 수도사업자가 운영하는 월정수장수질정보 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/qltWtrSvc/MonPurification",
+        "endpoint_path": "/B500001/qltWtrSvc/MonPurification",
         "request_params_en": "serviceKey,pageNo,viewType,year,month,BSI,SIGUN",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"응답타입구분(xml or json)\",\"검사년도 ex)2019\",\"검사월 ex)01\",\"수도사업자 광역시도 검색어\",\"수도사업자 시군 검색어 ex)청주시\"",
         "response_params_en": "resultCode,resultMsg,numberOfRows,pageNo,totalCount,RNUM,FCLT_NAM,REGN_CTY,BRTC_NM,SIGNGU_NM,TELNO,COLL_DAT,INORG_NAM,TCC,TC,EFC,PB,FL,AS,SE,HG,CN,CR,NHN,NON,CD,BOR,BRO,D-URNM,PHEN,DIA,PARA,PENI,CBR,TCE,TTCE,TCF,CC,DDE,DCM,BZ,TOL,EB,XYL,DBCP,DIOX,RC,THMS,CF,BDCM,DBCM,CH,DIT,TRT,TRL,HAS,FOAH,HR,KMN,ODOR,TW,CU,CW,DTG,PH,ZN,CL,RE,FE,MN,TU,SO,AL,UPDATE_DAT",
@@ -228,6 +256,8 @@
       {
         "operation_seq": "37138",
         "operation_name": "지방/광역 수도사업자가 운영하는 월호소수질정보 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/qltWtrSvc/MonLake",
+        "endpoint_path": "/B500001/qltWtrSvc/MonLake",
         "request_params_en": "serviceKey,pageNo,viewType,year,month,BSI,SIGUN",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"응답타입구분(xml or json)\",\"검사년도 ex)2019\",\"검사월 ex)01\",\"수도사업자 광역시도 검색어 ex)서울특별시\",\"수도사업자 시군 검색어 ex)청주시\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,RNUM,FCLT_NAM,REGN_CTY,BRTC_NM,SIGNGU_NM,TELNO,COLL_DAT,WATSRC_SE_NM,WTRSMPLNG_SPOT_NM,TC,EFC,DO,SS,COD,PH,UPDATE_DAT",
@@ -236,13 +266,15 @@
       {
         "operation_seq": "37139",
         "operation_name": "지방/광역 수도사업자가 검사하는 월하천복류수수질정보 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/qltWtrSvc/MonStream",
+        "endpoint_path": "/B500001/qltWtrSvc/MonStream",
         "request_params_en": "serviceKey,pageNo,viewType,year,month,BSI,SIGUN",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"응답타입구분(xml or json)\",\"검사년도 ex)2018\",\"검사월  ex) 01\",\"수도사업자 광역시도 검색어 ex)서울특별시, 강원도\",\"수도사업자 시군 검색어 ex)청주시\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,RNUM,FCLT_NAM,REGN_CTY,BRTC_NM,SIGNGU_NM,TELNO,COLL_DAT,WATSRC_SE_NM,WTRSMPLNG_SPOT_NM,TC,EFC,DO,SS,BOD,PH,UPDATE_DAT",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"데이터 순번\",\"취수장명\",\"수도사업자\",\"시도명\",\"시군구명\",\"관리기관전화번호\",\"채수일자\",\"수원명\",\"채수지점\",\"총대장균군\",\"대장균/분원성대장균군\",\"용존산소량\",\"부유물질량\",\"생물학적산소요구량\",\"수소이온농도\",\"데이터기준일자\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/qltWtrSvc/MonPurification",
     "required_params": [],
     "optional_params": []
   },
@@ -261,13 +293,15 @@
       {
         "operation_seq": "41015",
         "operation_name": "광역상수도 용수공급 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/supply_2022/watersupplylist",
+        "endpoint_path": "/B500001/supply_2022/watersupplylist",
         "request_params_en": "serviceKey,pageNo,numOfRows,hqcd,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"001 : 한강유역본부, 002 : 금강유역본부, 003 : 낙동강유역본부, 004 : 영섬유역본부\",\"검색시작 년(YYYY)\",\"검색종료 년(YYYY)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,hqCd,hqNm,useYm,mtUsgqty",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"001 : 한강권역부문, 002 : 금영섬권역부문, 003 : 낙동강권역부문\",\"유역본부 명\",\"사용년월\",\"용수공급량\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/supply_2022/watersupplylist",
     "required_params": [],
     "optional_params": []
   },
@@ -286,6 +320,8 @@
       {
         "operation_seq": "41144",
         "operation_name": "지방상수도 지자체코드 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterinfos/waterquality/watersgcl/watersgclcodelist",
+        "endpoint_path": "/B500001/waterinfos/waterquality/watersgcl/watersgclcodelist",
         "request_params_en": "serviceKey,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,sgccd,sgcnm",
@@ -294,6 +330,8 @@
       {
         "operation_seq": "41145",
         "operation_name": "지방상수도 정수장코드 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterinfos/waterquality/watersite/watersitecodelist",
+        "endpoint_path": "/B500001/waterinfos/waterquality/watersite/watersitecodelist",
         "request_params_en": "serviceKey,sgccd,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"지자체코드\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,sitecd,sitenm",
@@ -302,6 +340,8 @@
       {
         "operation_seq": "41146",
         "operation_name": "지방상수도 일일 수질정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterinfos/waterquality/daywater/daywaterlist",
+        "endpoint_path": "/B500001/waterinfos/waterquality/daywater/daywaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sgccd,sitecd,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"지자체코드\",\"정수장코드\",\"조회시작일(YYYDDMM)\",\"조회종료일(YYYDDMM)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,sgcnm,sitenm,cltdt,data1,data2,data3,data4,data5,data6",
@@ -310,6 +350,8 @@
       {
         "operation_seq": "41147",
         "operation_name": "지방상수도 주간 수질정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterinfos/waterquality/weekwater/weekwaterlist",
+        "endpoint_path": "/B500001/waterinfos/waterquality/weekwater/weekwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sgccd,sitecd,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"지자체코드\",\"정수장코드\",\"조회시작일(YYYMMDD)\",\"조회종료일(YYYMMDD)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,sgcnm,sitenm,cltdt,data1,data2,data3,data4,data5,data6,data7",
@@ -318,6 +360,8 @@
       {
         "operation_seq": "41148",
         "operation_name": "지방상수도 월간 수질정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterinfos/waterquality/monthwater/monthwaterlist",
+        "endpoint_path": "/B500001/waterinfos/waterquality/monthwater/monthwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sgccd,sitecd,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"지자체코드\",\"정수장코드\",\"조회시작월(YYYYMM)\",\"조회종료월(YYYYMM)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,sgcnm,sitenm,cltdt,data1,data2,data3,data4,data5,data6,data7,data8,data9,data10,data11,data12,data13,data14,data15,data16,data17,data18,data19,data20,data21,data22,data23,data24,data25,data26,data27,data28,data29,data30,data31,data32,data33,data34,data35,data36,data37,data38,data39,data40,data41,data42,data43,data44,data45,data46,data47,data48,data49,data50,data51,data52,data53,data54,data55,data56,data57,data58,data59",
@@ -326,13 +370,15 @@
       {
         "operation_seq": "41149",
         "operation_name": "지방상수도 상수원수 수질정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterinfos/waterquality/monthqtrwater/monthqtrwaterlist",
+        "endpoint_path": "/B500001/waterinfos/waterquality/monthqtrwater/monthqtrwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sgccd,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"지자체코드\",\"조회시작월(YYYYMM)\",\"조회종료월(YYYYMM)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,sgcnm,sitenm,cltdt,data1,data2,data3,data4,data5,data6",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"지자체명\",\"지점명\",\"측정일자\",\"수소이온농도(pH)\",\"BOD(호소수:COD) (mg/L)\",\"부유물질(SS) (mg/L)\",\"용존산소량(DO) (mg/L)\",\"총대장균군(균수/100mL)\",\"분원성대장균군수(균수/100mL)\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/waterinfos/waterquality/watersgcl/watersgclcodelist",
     "required_params": [],
     "optional_params": []
   },
@@ -351,6 +397,8 @@
       {
         "operation_seq": "41042",
         "operation_name": "광역일일 공업용 수질 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/dailindwater/dailindwaterlist",
+        "endpoint_path": "/B500001/waterways/wdr/dailindwater/dailindwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,fcode,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"정수장 코드 조회 서비스 참조\",\"조회시작일(YYYY-MM-DD)\",\"조회종료일(YYYY-MM-DD)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,mesurede,item1,item2,item3,item4,item5,item6,item7,item8,item9,item10",
@@ -359,6 +407,8 @@
       {
         "operation_seq": "41043",
         "operation_name": "광역주간 공업용 수질 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/wikindwater/wikindwaterlist",
+        "endpoint_path": "/B500001/waterways/wdr/wikindwater/wikindwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,fcode,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"정수장 코드 조회 서비스 참조\",\"조회시작월(YYYY-MM)\",\"조회종료월(YYYY-MM)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,mesurede,item1,item2,item3,item4,item5,item6",
@@ -367,6 +417,8 @@
       {
         "operation_seq": "41044",
         "operation_name": "광역월간 공업용 수질 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/dmntindstry/dmntindstrylist",
+        "endpoint_path": "/B500001/waterways/wdr/dmntindstry/dmntindstrylist",
         "request_params_en": "serviceKey,pageNo,numOfRows,fcode,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"정수장 코드 조회 서비스 참조\",\"조회시작월(YYYY-MM)\",\"조회종료월(YYYY-MM)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,mesurede,item1,item2,item3,item4,item5,item6",
@@ -375,6 +427,8 @@
       {
         "operation_seq": "41045",
         "operation_name": "공업용정수장 코드조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/indfltplt/indfltpltlist",
+        "endpoint_path": "/B500001/waterways/wdr/indfltplt/indfltpltlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,fltplt,fltpltnm",
@@ -383,6 +437,8 @@
       {
         "operation_seq": "41046",
         "operation_name": "광역일일 수돗물 수질 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/dailwater/dailwaterlist",
+        "endpoint_path": "/B500001/waterways/wdr/dailwater/dailwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,fcode,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"정수장 코드 조회 서비스 참조\",\"조회시작일\",\"조회종료일\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,mesurede,item1,item2,item3,item4,item5,item6,numOfRows,pageNo,totalCount",
@@ -391,6 +447,8 @@
       {
         "operation_seq": "41047",
         "operation_name": "광역주간 수돗물 수질 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/wikwater/wikwaterlist",
+        "endpoint_path": "/B500001/waterways/wdr/wikwater/wikwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,fcode,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"정수장 코드 조회 서비스 참조\",\"조회시작월(YYYY-MM)\",\"조회종료월(YYYY-MM)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,mesurede,item1,item2,item3,item4,item5,item6,item7,numOfRows,pageNo,totalCount",
@@ -399,6 +457,8 @@
       {
         "operation_seq": "41048",
         "operation_name": "광역월간 수돗물 수질 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/dmntwater/dmntwaterlist",
+        "endpoint_path": "/B500001/waterways/wdr/dmntwater/dmntwaterlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,fcode,stdt,eddt,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"정수장 코드 조회 서비스 참조\",\"조회시작월(YYYY-MM)\",\"조회종료월(YYYY-MM)\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,mesurede,item1,item2,item3,item5,item6,item7,item8,item9,item10,item11,item12,item13,item14,item15,item16,item17,item18,item19,item20,item21,item22,item23,item24,item25,item26,item27,item28,item29,item30,item31,item32,item33,item34,item35,item36,item37,item38,item39,item40,item41,item42,item43,item44,item45,item46,item47,item48,item49,item50,item51,item52,item53,item54,item55,item56,item57,item58,item59,Item60,numOfRows,pageNo,totalCount",
@@ -407,13 +467,15 @@
       {
         "operation_seq": "41049",
         "operation_name": "정수장 코드조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waterways/wdr/waterfltplt/waterfltpltlist",
+        "endpoint_path": "/B500001/waterways/wdr/waterfltplt/waterfltpltlist",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,fltplt,fltpltnm,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과메세지\",\"정수장코드\",\"정수장명\",\"줄수\",\"페이지번호\",\"데이터 총수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/waterways/wdr/dailindwater/dailindwaterlist",
     "required_params": [],
     "optional_params": []
   },
@@ -432,6 +494,8 @@
       {
         "operation_seq": "58842",
         "operation_name": "정수 광역 및 지방상수도 수도꼭지(월) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdClwr/wdr/fctList",
+        "endpoint_path": "/B500001/waternow/twdClwr/wdr/fctList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stMt,edMt,wtwkBsnm,nm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작월\",\"조회 종료월\",\"지역(시도)\",\"공급정수장\"",
         "response_params_en": "header,body",
@@ -440,6 +504,8 @@
       {
         "operation_seq": "58843",
         "operation_name": "정수 광역 및 지방상수도 정수장(월) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdClwr/wdr/clwrList",
+        "endpoint_path": "/B500001/waternow/twdClwr/wdr/clwrList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stMt,edMt,wtwkBsnm,nm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작월\",\"조회 종료월\",\"지역(시도)\",\"시설명\"",
         "response_params_en": "header,body",
@@ -448,6 +514,8 @@
       {
         "operation_seq": "58844",
         "operation_name": "정수 광역 및 지방상수도 급수과정(분기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdClwr/wdr/wspList",
+        "endpoint_path": "/B500001/waternow/twdClwr/wdr/wspList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stQu,edQu,wtwkBsnm,nm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작분기\",\"조회 종료분기\",\"지역(시도)\",\"시설명\"",
         "response_params_en": "header,body",
@@ -456,6 +524,8 @@
       {
         "operation_seq": "58845",
         "operation_name": "정수 소규모 수도시설(년) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdClwr/smscl/yearList",
+        "endpoint_path": "/B500001/waternow/twdClwr/smscl/yearList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,wtwkBsnm,nm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"지역(시도)\",\"시설명\"",
         "response_params_en": "header,body",
@@ -464,13 +534,15 @@
       {
         "operation_seq": "58846",
         "operation_name": "정수 소규모 수도시설(분기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdClwr/smscl/quList",
+        "endpoint_path": "/B500001/waternow/twdClwr/smscl/quList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stMt,edMt,wtwkBsnm,nm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작월\",\"조회 종료월\",\"지역(시도)\",\"시설명\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/waternow/twdClwr/wdr/fctList",
     "required_params": [],
     "optional_params": []
   },
@@ -489,6 +561,8 @@
       {
         "operation_seq": "58866",
         "operation_name": "원수 광역 및 지방상수도 하천복류수(월) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtWdr/riverMtList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtWdr/riverMtList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stMt,edMt,wtwkBsnm,itkplNm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작월\",\"조회 종료월\",\"수도사업자\",\"취수장명\"",
         "response_params_en": "header,body",
@@ -497,6 +571,8 @@
       {
         "operation_seq": "58867",
         "operation_name": "원수 광역 및 지방상수도 호소수(월) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtWdr/hosoMtList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtWdr/hosoMtList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stMt,edMt,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작월\",\"조회 종료월\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -505,6 +581,8 @@
       {
         "operation_seq": "58868",
         "operation_name": "원수 광역 및 지방상수도 해수(분기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtWdr/seawQuList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtWdr/seawQuList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,inspctQu,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"검사분기\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -513,6 +591,8 @@
       {
         "operation_seq": "58869",
         "operation_name": "원수 광역 및 지방상수도 하천복류수(분기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtWdr/riverQuList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtWdr/riverQuList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stQu,edQu,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작분기\",\"조회 종료분기\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -521,6 +601,8 @@
       {
         "operation_seq": "58870",
         "operation_name": "원수 광역 및 지방상수도 호소수(분기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtWdr/hosoQuList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtWdr/hosoQuList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,stQu,edQu,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"조회 시작분기\",\"조회 종료분기\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -529,6 +611,8 @@
       {
         "operation_seq": "58871",
         "operation_name": "원수 광역 및 지방상수도 지하수(반기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtWdr/ugrwtrHtList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtWdr/ugrwtrHtList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,inspctHt,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"검사반기\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -537,13 +621,15 @@
       {
         "operation_seq": "58872",
         "operation_name": "원수 광역 및 지방상수도 해수(년) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtWdr/seawYList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtWdr/seawYList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/waternow/twdOrgwtWdr/riverMtList",
     "required_params": [],
     "optional_params": []
   },
@@ -562,6 +648,8 @@
       {
         "operation_seq": "58889",
         "operation_name": "원수 소규모 수도시설 하천복류수(반기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtSmscl/riverHtList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/riverHtList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,inspctHt,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"검사반기\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -570,6 +658,8 @@
       {
         "operation_seq": "58890",
         "operation_name": "원수 소규모 수도시설 하천복류수(2년) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtSmscl/river2YList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/river2YList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -578,6 +668,8 @@
       {
         "operation_seq": "58891",
         "operation_name": "원수 소규모 수도시설 호소수(반기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtSmscl/hosoHtList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/hosoHtList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,inspctHt,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"검사반기\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -586,6 +678,8 @@
       {
         "operation_seq": "58892",
         "operation_name": "원수 소규모 수도시설 호소수(2년) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtSmscl/hoso2YList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/hoso2YList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -594,6 +688,8 @@
       {
         "operation_seq": "58893",
         "operation_name": "원수 소규모 수도시설 지하수(2년) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtSmscl/ugrwtr2YList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/ugrwtr2YList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -602,6 +698,8 @@
       {
         "operation_seq": "58894",
         "operation_name": "원수 소규모 수도시설 해수(반기) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtSmscl/seawHtList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/seawHtList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,inspctHt,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"검사반기\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
@@ -610,13 +708,15 @@
       {
         "operation_seq": "58895",
         "operation_name": "원수 소규모 수도시설 해수(2년) 수질검사 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/waternow/twdOrgwtSmscl/seaw2YList",
+        "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/seaw2YList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,itkplNm,wtwkBsnm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"취수장명\",\"수도사업자\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/waternow/twdOrgwtSmscl/riverHtList",
     "required_params": [],
     "optional_params": []
   }

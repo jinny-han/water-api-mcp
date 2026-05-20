@@ -14,13 +14,15 @@
       {
         "operation_seq": "24719",
         "operation_name": "운영 정보 조회 서비스",
+        "operation_url": null,
+        "endpoint_path": "",
         "request_params_en": "ServiceKey,pageNo,numOfRows,mngNum,stDt,edDt",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"관측소 관리번호('시설물코드정보서비스' 참고)\",\"관측소 운영 시작 일자\",\"관측소 운영 종료 일자\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,mngnum,obsrvtnm,obsrdate,wal,tprt,ec",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"관측소 관리번호\",\"관측소 명칭\",\"관측년월일\",\"수위 (EL.m)\",\"온도 (℃)\",\"전기전도도 (㎲/㎝)\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/drghtUndgrdNwkOper/operInfoList",
     "required_params": [],
     "optional_params": []
   },
@@ -39,13 +41,15 @@
       {
         "operation_seq": "54074",
         "operation_name": "시설 코드 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/drought/drghtFcltyCode/fcltyList",
+        "endpoint_path": "/B500001/drought/drghtFcltyCode/fcltyList",
         "request_params_en": "ServiceKey,pageNo,numOfRows,_type,fcltyDivCode",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"출력형식(xml/json) 기본값 : xml\",\"시설분류코드 (1001:용수댐, 1002:다목적댐, 1003:수위관측소, 1004:강우관측소. 1005:취수장, 1006:정수장, 1007:지하수관측소, 1008:행정동, 1009:공업단지, 1010:읍면동, 1011:북한행정동, 1012:북한발전소, 1013:북한댐, 1014:북한GTS관측소, 1015:국외GTS관측소, 1016:기상관측소)\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/drought/drghtFcltyCode/fcltyList",
     "required_params": [],
     "optional_params": []
   },
@@ -64,13 +68,15 @@
       {
         "operation_seq": "36366",
         "operation_name": "지수 정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/drghtSGIIdex_20211020/operInfoList_20211020",
+        "endpoint_path": "/B500001/drghtSGIIdex_20211020/operInfoList_20211020",
         "request_params_en": "serviceKey,pageNo,numOfRows,obsrvtCd,stDt,edDt,_type",
         "request_params_ko": "\"발급받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"관측소 코드\",\"분석 시작 일자\",\"분석 종료 일자\",\"xml : xml 타입 출력(기본), json : json 타입출력\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,obsrvtcd,obsrvtnm,anldt,ugrwtrl,anlrst",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지 수\",\"데이터 총수\",\"강우량관측소명\",\"관측소 명칭\",\"분석일자\",\"지하수위\",\"분석결과\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/drghtSGIIdex_20211020/operInfoList_20211020",
     "required_params": [],
     "optional_params": []
   },
@@ -89,13 +95,15 @@
       {
         "operation_seq": "27603",
         "operation_name": "제원 정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/drghtUgrwtrBase/ugrwtrBaseList",
+        "endpoint_path": "/B500001/drghtUgrwtrBase/ugrwtrBaseList",
         "request_params_en": "ServiceKey,pageNo,numOfRows,sigunCd,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"시군코드\",\"응답 결과 형태 : json, xml\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,baseAddr,ugrwtrDivNm,ugrwtrNm,la,lngt,xcrd,ycrd,wellCalbr,wellDph,wpQy,wqcDe,wqcRstNm,chargerCttpc",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"시설주소\",\"시설구분명\",\"시설명\",\"위도\",\"경도\",\"TM X좌표\",\"TM Y좌표\",\"굴착구경(mm)\",\"심도(m)\",\"취수가능량(m3/일)\",\"수질검사일자\",\"수질검사결과\",\"담당자연락처\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/drghtUgrwtrBase/ugrwtrBaseList",
     "required_params": [],
     "optional_params": []
   },
@@ -114,6 +122,8 @@
       {
         "operation_seq": "41031",
         "operation_name": "우량 분강우량 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/dam/excllncobsrvt/mntrf/mntrflist",
+        "endpoint_path": "/B500001/dam/excllncobsrvt/mntrf/mntrflist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sdate,stime,edate,etime,excll,tms,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"조회시작일\",\"조회시작 시각(HH)\",\"조회종료일\",\"조회종료 시각(HH)\",\"우량관측소 코드\",\"조회시간단위\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,acmtlprcptqy,no,obsrdtmnt,prcptqy",
@@ -122,6 +132,8 @@
       {
         "operation_seq": "41032",
         "operation_name": "우량 시강우량 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/dam/excllncobsrvt/hourrf/hourrflist",
+        "endpoint_path": "/B500001/dam/excllncobsrvt/hourrf/hourrflist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sdate,stime,edate,etime,damcode,excll,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"조회시작일\",\"조회시작 시각(HH)\",\"조회종료일\",\"조회종료 시각(HH)\",\"수문제원현황 서비스의 댐코드조회 기능 참조\",\"우량관측소 코드\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,no,obsrdt,hourrf,acmtlrf",
@@ -130,6 +142,8 @@
       {
         "operation_seq": "41033",
         "operation_name": "우량 관측소 코드 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/dam/excllncobsrvt/excll/exclllist",
+        "endpoint_path": "/B500001/dam/excllncobsrvt/excll/exclllist",
         "request_params_en": "serviceKey,damcode,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"수문제원현황 서비스의 댐코드조회 기능 참조\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,excllncobsrvtcode,obsrvtNm",
@@ -138,6 +152,8 @@
       {
         "operation_seq": "41034",
         "operation_name": "수위 분강우량 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/dam/excllncobsrvt/mntwal/mntwallist",
+        "endpoint_path": "/B500001/dam/excllncobsrvt/mntwal/mntwallist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sdate,stime,edate,etime,damcode,wal,tms,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"조회시작일\",\"조회시작 시각(HH)\",\"조회종료일\",\"조회종료 시각(HH)\",\"수문제원현황 서비스의 댐코드조회 기능 참조\",\"수위관측소 코드\",\"조회시간단위\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,no,obsrdtmnt,flux,wal",
@@ -146,6 +162,8 @@
       {
         "operation_seq": "41035",
         "operation_name": "수위 시강우량 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/dam/excllncobsrvt/hourwal/hourwallist",
+        "endpoint_path": "/B500001/dam/excllncobsrvt/hourwal/hourwallist",
         "request_params_en": "serviceKey,pageNo,numOfRows,sdate,stime,edate,etime,damcode,wal,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"조회시작일\",\"조회시작 시각(HH)\",\"조회종료일\",\"조회종료 시각(HH)\",\"수문제원현황 서비스의 댐코드조회 기능 참조\",\"수위관측소 코드\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,no,obsrdt,flux,hourwal",
@@ -154,138 +172,15 @@
       {
         "operation_seq": "41036",
         "operation_name": "수위 관측소 코드 조회",
+        "operation_url": "http://apis.data.go.kr/B500001/dam/excllncobsrvt/wal/wallist",
+        "endpoint_path": "/B500001/dam/excllncobsrvt/wal/wallist",
         "request_params_en": "serviceKey,damcode,_type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"수문제원현황 서비스의 댐코드조회 기능 참조\",\"xml/json 선택\"",
         "response_params_en": "resultCode,resultMsg,walobsrvtcode,obsrvtNm",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"수위 관측소코드\",\"관측소이름\""
       }
     ],
-    "endpoint_path": "",
-    "required_params": [],
-    "optional_params": []
-  },
-  {
-    "id": "15114448",
-    "title": "한국수자원공사_개발이용관정조회서비스",
-    "description": "지하수 개발이용시설의 지역별 현황, 지하수용도, 제원정보 등을 조회할 수 있도록 한국수자원공사에서 제공중인 API 서비스 입니다.\r\n입력값 : 지역코드 출력값 : 종류, 주소, 허가신고형태, 지하수용도, 지하수세부용도, 지하수음용여부, 굴착심도, 굴착직경, 설치심도, 소요수량, 취수계획량, 양수능력, 동력장치마력, 토출관 직경\r\n\r\n 제공되는 지하수 정보는 지역 간 지하수 현황 비교, 지질 및 환경 여건 파악, 지하수 개발이용을 위한 참고자료로의 활용 등 다양한 분야에서 사용될 수 있습니다. 기타 관련된 지하수 정보는 국가지하수정보센터 홈페이지(https://www.gims.go.kr)에서 확인하실 수 있습니다.",
-    "category": "국토관리",
-    "keywords": "지하수,관정,개발,개발이용시설,지하수이용",
-    "organization": "한국수자원공사",
-    "org_cd": "B500001",
-    "apply_url": "https://www.data.go.kr/data/15114448/openapi.do",
-    "meta_url": "https://www.data.go.kr/catalog/15114448/openapi.json",
-    "data_format": "JSON+XML",
-    "operations": [
-      {
-        "operation_seq": "None",
-        "operation_name": null,
-        "request_params_en": null,
-        "request_params_ko": null,
-        "response_params_en": null,
-        "response_params_ko": null
-      }
-    ],
-    "endpoint_path": "",
-    "required_params": [],
-    "optional_params": []
-  },
-  {
-    "id": "15114508",
-    "title": "한국수자원공사_조사시설조회서비스",
-    "description": "지하수 영향조사, 지하수 기초조사, 기초시추, 시추조사 등의 조사시설을 조회할 수 있는 오픈 API(open API) 입니다.\r\n\r\n-영향조사(보고서번호,보고서명,조사기관,1 : 신규 2 : 연장 3 : 변경 4: 보완, 연장회차)\r\n-기초조사(104 : 국가측정망 105 : 보조측정망 211 : 수질측정망 214 : 해수침투망 217 : 농촌지하수  107 : 기타, 측정망명, 주소, 원시자료명, 원시자료관련기관)\r\n\r\n제공되는 지하수 정보는 지역 간 지하수 현황 비교, 지질 및 환경 여건 파악, 지하수 개발이용을 위한 참고자료로의 활용 등 다양한 분야에서 사용될 수 있습니다. 기타 관련된 지하수 정보는 국가지하수정보센터 홈페이지(https://www.gims.go.kr)에서 확인하실 수 있습니다.",
-    "category": "국토관리",
-    "keywords": "지하수,영향조사,기초조사,시추조사,조사시설",
-    "organization": "한국수자원공사",
-    "org_cd": "B500001",
-    "apply_url": "https://www.data.go.kr/data/15114508/openapi.do",
-    "meta_url": "https://www.data.go.kr/catalog/15114508/openapi.json",
-    "data_format": "JSON+XML",
-    "operations": [
-      {
-        "operation_seq": "None",
-        "operation_name": null,
-        "request_params_en": null,
-        "request_params_ko": null,
-        "response_params_en": null,
-        "response_params_ko": null
-      }
-    ],
-    "endpoint_path": "",
-    "required_params": [],
-    "optional_params": []
-  },
-  {
-    "id": "15114509",
-    "title": "한국수자원공사_국가지하수측정자료조회서비스",
-    "description": "한국수자원공사의 국가지하수측정망의 일단위 측정자료로, 측정망번호, 관측날짜, 지하수위, 수온, 심도, 전기전도도(EC)의 측정 데이터가 포함되어 있습니다. 해당 자료는 다양한 기관의 연구와 정책 수립, 산업 발전, 시민 생활 개선 등 여러 분야에서 활용되어, 이용자의 편익 증진과 신산업 창출에 기여합니다.\r\n\r\n제공되는 지하수 정보는 지역 간 지하수 현황 비교, 지질 및 환경 여건 파악, 지하수 개발이용을 위한 참고자료로의 활용 등 다양한 분야에서 사용될 수 있습니다. 기타 관련된 지하수 정보는 국가지하수정보센터 홈페이지(https://www.gims.go.kr)에서 확인하실 수 있습니다.",
-    "category": "국토관리",
-    "keywords": "지하수,측정망,국가측정망,관리측정망,측정자료",
-    "organization": "한국수자원공사",
-    "org_cd": "B500001",
-    "apply_url": "https://www.data.go.kr/data/15114509/openapi.do",
-    "meta_url": "https://www.data.go.kr/catalog/15114509/openapi.json",
-    "data_format": "JSON+XML",
-    "operations": [
-      {
-        "operation_seq": "None",
-        "operation_name": null,
-        "request_params_en": null,
-        "request_params_ko": null,
-        "response_params_en": null,
-        "response_params_ko": null
-      }
-    ],
-    "endpoint_path": "",
-    "required_params": [],
-    "optional_params": []
-  },
-  {
-    "id": "15114511",
-    "title": "한국수자원공사_국가지하수측정자료조회서비스(시간자료)",
-    "description": "한국수자원공사의 국가지하수측정망의 시단위 측정자료로, 측정망번호, 관측날짜, 지하수위, 수온, 심도, 전기전도도(EC)의 측정 데이터가 포함되어 있습니다. 해당 자료는 다양한 기관의 연구와 정책 수립, 산업 발전, 시민 생활 개선 등 여러 분야에서 활용되어, 이용자의 편익 증진과 신산업 창출에 기여합니다.\r\n\r\n제공되는 지하수 정보는 지역 간 지하수 현황 비교, 지질 및 환경 여건 파악, 지하수 개발이용을 위한 참고자료로의 활용 등 다양한 분야에서 사용될 수 있습니다. 기타 관련된 지하수 정보는 국가지하수정보센터 홈페이지(https://www.gims.go.kr)에서 확인하실 수 있습니다.",
-    "category": "국토관리",
-    "keywords": "지하수,수질 변동실태,수위 변동실태,측정망,국가측정망,관리측정망,측정자료",
-    "organization": "한국수자원공사",
-    "org_cd": "B500001",
-    "apply_url": "https://www.data.go.kr/data/15114511/openapi.do",
-    "meta_url": "https://www.data.go.kr/catalog/15114511/openapi.json",
-    "data_format": "JSON+XML",
-    "operations": [
-      {
-        "operation_seq": "None",
-        "operation_name": null,
-        "request_params_en": null,
-        "request_params_ko": null,
-        "response_params_en": null,
-        "response_params_ko": null
-      }
-    ],
-    "endpoint_path": "",
-    "required_params": [],
-    "optional_params": []
-  },
-  {
-    "id": "15114516",
-    "title": "한국수자원공사_측정망제원조회서비스",
-    "description": "지하수 측정망 제원에 대한 정보를 제공합니다. 해당 자료는 구분, 관측소명, 주소, 원시자료명, 원시자료 기관명 등을 제공하고 있습니다.\r\n\r\n 제공되는 지하수 정보는 지역 간 지하수 현황 비교, 지질 및 환경 여건 파악, 지하수 개발이용을 위한 참고자료로의 활용 등 다양한 분야에서 사용될 수 있습니다. 기타 관련된 지하수 정보는 국가지하수정보센터 홈페이지(https://www.gims.go.kr)에서 확인하실 수 있으며, 지하수측정망의 제원정보 및 수위측정 그래프, 수질검사 결과 등의 상세정보를 조회하실 수 있습니다.",
-    "category": "국토관리",
-    "keywords": "지하수,측정망,제원,관측소,지하수측정망",
-    "organization": "한국수자원공사",
-    "org_cd": "B500001",
-    "apply_url": "https://www.data.go.kr/data/15114516/openapi.do",
-    "meta_url": "https://www.data.go.kr/catalog/15114516/openapi.json",
-    "data_format": "JSON+XML",
-    "operations": [
-      {
-        "operation_seq": "None",
-        "operation_name": null,
-        "request_params_en": null,
-        "request_params_ko": null,
-        "response_params_en": null,
-        "response_params_ko": null
-      }
-    ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/dam/excllncobsrvt/mntrf/mntrflist",
     "required_params": [],
     "optional_params": []
   },
@@ -304,6 +199,8 @@
       {
         "operation_seq": "58629",
         "operation_name": "생활용 지하수 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnDtlPrp/lifList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnDtlPrp/lifList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,ctpv,sgg",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"시도\",\"시군구\"",
         "response_params_en": "header,body",
@@ -312,6 +209,8 @@
       {
         "operation_seq": "58630",
         "operation_name": "공업용 지하수 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnDtlPrp/indstryList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnDtlPrp/indstryList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,ctpv,sgg",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"시도\",\"시군구\"",
         "response_params_en": "header,body",
@@ -320,6 +219,8 @@
       {
         "operation_seq": "58631",
         "operation_name": "농업용 지하수 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnDtlPrp/agrtList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnDtlPrp/agrtList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,ctpv,sgg",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"시도\",\"시군구\"",
         "response_params_en": "header,body",
@@ -328,13 +229,15 @@
       {
         "operation_seq": "58632",
         "operation_name": "기타용 지하수 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnDtlPrp/etcList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnDtlPrp/etcList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,ctpv,sgg",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"시도\",\"시군구\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/ngw/ugrwtrUtztnDtlPrp/lifList",
     "required_params": [],
     "optional_params": []
   },
@@ -353,6 +256,8 @@
       {
         "operation_seq": "58652",
         "operation_name": "굴착지름별 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnTy/diaList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnTy/diaList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,year,ctpv",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"시도\"",
         "response_params_en": "header,body",
@@ -361,6 +266,8 @@
       {
         "operation_seq": "58653",
         "operation_name": "굴착깊이별 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnTy/dpList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnTy/dpList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,year,ctpv",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"시도\"",
         "response_params_en": "header,body",
@@ -369,6 +276,8 @@
       {
         "operation_seq": "58654",
         "operation_name": "우물형태별 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnTy/wellList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnTy/wellList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,year,ctpv",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"시도\"",
         "response_params_en": "header,body",
@@ -377,6 +286,8 @@
       {
         "operation_seq": "58655",
         "operation_name": "신규 개발 지하수 현황 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnTy/dvlpList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnTy/dvlpList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,year,ctpv",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"시도\"",
         "response_params_en": "header,body",
@@ -385,6 +296,8 @@
       {
         "operation_seq": "58656",
         "operation_name": "지역별 용도 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnTy/regnbyList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnTy/regnbyList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,year,ctpv",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"시도\"",
         "response_params_en": "header,body",
@@ -393,13 +306,15 @@
       {
         "operation_seq": "58657",
         "operation_name": "연도별 지하수 이용 현황 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/ugrwtrUtztnTy/yearUtztnList",
+        "endpoint_path": "/B500001/ngw/ugrwtrUtztnTy/yearUtztnList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,year,ctpv",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"시도\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/ngw/ugrwtrUtztnTy/diaList",
     "required_params": [],
     "optional_params": []
   },
@@ -418,13 +333,15 @@
       {
         "operation_seq": "58807",
         "operation_name": "지하수 수위현황 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/natnobsvLev/levList",
+        "endpoint_path": "/B500001/ngw/natnobsvLev/levList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,spotNm,obsrDt",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"관측소명\",\"조사년도\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/ngw/natnobsvLev/levList",
     "required_params": [],
     "optional_params": []
   },
@@ -443,13 +360,15 @@
       {
         "operation_seq": "58797",
         "operation_name": "지하수 오염측정망 수질정보 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/natnpollobsvWtr/wtrList",
+        "endpoint_path": "/B500001/ngw/natnpollobsvWtr/wtrList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,yyyy,jiguname",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"지점명\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/ngw/natnpollobsvWtr/wtrList",
     "required_params": [],
     "optional_params": []
   },
@@ -468,13 +387,15 @@
       {
         "operation_seq": "58796",
         "operation_name": "지하수 관리측정망 수질정보 조회서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ngw/natnobsvWtr/wtrList",
+        "endpoint_path": "/B500001/ngw/natnobsvWtr/wtrList",
         "request_params_en": "serviceKey,pageNo,numOfRows,_type,yyyy,jiguname",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"xml/json 선택\",\"년도\",\"지점명\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/ngw/natnobsvWtr/wtrList",
     "required_params": [],
     "optional_params": []
   },
@@ -493,13 +414,15 @@
       {
         "operation_seq": "62789",
         "operation_name": "지하수 제원정보 조회 서비스",
+        "operation_url": "http://apis.data.go.kr/B500001/ugrwtrSpecInfo/SpecInfoList",
+        "endpoint_path": "/B500001/ugrwtrSpecInfo/SpecInfoList",
         "request_params_en": "serviceKey,pageNo,numOfRows",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/B500001/ugrwtrSpecInfo/SpecInfoList",
     "required_params": [],
     "optional_params": []
   }

@@ -14,13 +14,15 @@
       {
         "operation_seq": "25870",
         "operation_name": "골프장 농약사용량 DB 정보",
+        "operation_url": "http://apis.data.go.kr/1480523/SgisGp/getSgisGpList1",
+        "endpoint_path": "/1480523/SgisGp/getSgisGpList1",
         "request_params_en": "ServiceKey,pageNo,numOfRows,resultType,search_year,search_golfclub_nm,search_sido",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"결과형식(XML/JSON)\",\"검색조건 연도\",\"검색조건 골프장명\",\"검색조건 시도\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,spotStdCode,sido,golfclubName,golfTypeName,address,holeCnt,regYear,year,pesGround,totalGround,noneGround,spraySupply,realSupply,thaSpray,thaReal,haSpray,haReal",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"지점표준코드\",\"시도\",\"골프장명\",\"골프장 형태\",\"소재지\",\"홀수\",\"개장년도\",\"입력연도\",\"농약사용면적(m2)\",\"면적총계(m2)\",\"농약미사용면적(m2)\",\"총사용량_실물량(kg)\",\"총사용량_성분량(kg)\",\"전체면적대비_ha_실물량(kg)\",\"전체면적대비_ha_성분량(kg)\",\"농약사용_ha_실물량(kg)\",\"농약사용_ha_성분량(kg)\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/SgisGp/getSgisGpList1",
     "required_params": [],
     "optional_params": []
   },
@@ -39,13 +41,15 @@
       {
         "operation_seq": "17810",
         "operation_name": "정도관리 검증기관 현황",
+        "operation_url": "http://apis.data.go.kr/1480523/Verify/getVerifyOrganList",
+        "endpoint_path": "/1480523/Verify/getVerifyOrganList",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,search_year,field_code,area_nm,search_nm",
         "request_params_ko": "\"서비스 키\",\"페이지 번호 (기본 값 : 1)\",\"페이지 크기 (기본 값 : 10)\",\"결과형식(XML/JSON)\",\"검정년도 입력\",\"분야코드 입력\",\"지역 입력\",\"기관명 입력\"",
         "response_params_en": "resultCode,resultMsg,no,subjectName,fieldName,useDate,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"번호\",\"기관명\",\"분야\",\"유효기간\",\"한 페이지 결과 수\",\"페이지 번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/Verify/getVerifyOrganList",
     "required_params": [],
     "optional_params": []
   },
@@ -64,13 +68,15 @@
       {
         "operation_seq": "17809",
         "operation_name": "환경측정분석전문기관 인증현황",
+        "operation_url": "http://apis.data.go.kr/1480523/OrganCondition/getOrganConditionList",
+        "endpoint_path": "/1480523/OrganCondition/getOrganConditionList",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,field_code,subject_address,subject_name",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지 번호 (기본 값 : 1)\",\"페이지 크기 (기본 값 : 10)\",\"결과형식(XML/JSON)\",\"분야코드\",\"지역명\",\"기관명\"",
         "response_params_en": "resultCode,resultMsg,no,subjectName,fieldName,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"번호\",\"기관명\",\"분야\",\"한 페이지 결과 수\",\"페이지 번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/OrganCondition/getOrganConditionList",
     "required_params": [],
     "optional_params": []
   },
@@ -89,13 +95,15 @@
       {
         "operation_seq": "17856",
         "operation_name": "자동차 배출가스 및 소음인증 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/Kencis/getVems",
+        "endpoint_path": "/1480523/Kencis/getVems",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,gubun,certi_date",
         "request_params_ko": "\"서비스 키\",\"페이지 번호 (기본 값 : 1)\",\"페이지 크기 (기본 값 : 10)\",\"결과형식(XML/JSON)\",\"1 : 수입제작차 2: 국내제작차 기본값 : 2\",\"인증년도\"",
         "response_params_en": "resultCode,resultMsg,cartype,emisCertiDate,emisCertiNo,fueltype,gubun1,gubun2,mustard,mustard2,noiseCertiDate,noiseCertiNo,officeNm,vehNm,vehType,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"차종\",\"배출인증일\",\"배출인증번호\",\"사용연료\",\"배출\",\"소음\",\"배출허용기준\",\"소음허용기준\",\"소음인증일\",\"소음인증번호\",\"업체명\",\"차명\",\"형식\",\"한 페이지 결과 수\",\"페이지 번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/Kencis/getVems",
     "required_params": [],
     "optional_params": []
   },
@@ -114,13 +122,15 @@
       {
         "operation_seq": "17829",
         "operation_name": "토양측정망 운영결과 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SgisSo/getSgisSoList",
+        "endpoint_path": "/1480523/SgisSo/getSgisSoList",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,search_year,search_instt",
         "request_params_ko": "\"서비스 키\",\"페이지 번호 (기본 값 : 1)\",\"페이지 크기 (기본 값 : 10)\",\"결과형식(XML/JSON)\",\"검색조건 연도\",\"검색조건 기관\"",
         "response_params_en": "resultCode,resultMsg,smyr,admcode,ptno,uniquenm,addr,area1,remarks,gigwannm,jimoknm,ic00005,ic00020,ic00006,ic00008,ic00011,ic00012,ic00021,ic00022,ic00023,ic00009,ic00024,ic00007,ic00010,ic00016,ic00017,ic00018,ic00019,ic00025,ic00013,ic00014,ic00001,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"년도\",\"일련번호\",\"조사지점번호\",\"고유명칭\",\"조사지점(지번)\",\"면적(㎡) 단위( : ㎡)\",\"비고\",\"기관명\",\"지목명(토지용도)\",\"Cd (단위 : mg/kg)\",\"Cu (단위 : mg/kg)\",\"As (단위 : mg/kg)\",\"Hg (단위 : mg/kg)\",\"Pb (단위 : mg/kg)\",\"Cr+6 (단위 : mg/kg)\",\"Zn (단위 : mg/kg)\",\"Ni (단위 : mg/kg)\",\"F (단위 : mg/kg)\",\"유기인 (단위 : mg/kg)\",\"PCB (단위 : mg/kg)\",\"CN (단위 : mg/kg)\",\"페놀 (단위 : mg/kg)\",\"벤젠 (단위 : mg/kg)\",\"톨루엔 (단위 : mg/kg)\",\"에틸벤젠 (단위 : mg/kg)\",\"크실렌 (단위 : mg/kg)\",\"TPH (단위 : mg/kg)\",\"TCE (단위 : mg/kg)\",\"PCE (단위 : mg/kg)\",\"pH (단위 : mg/kg)\",\"한 페이지 결과 수\",\"페이지 번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/SgisSo/getSgisSoList",
     "required_params": [],
     "optional_params": []
   },
@@ -139,13 +149,15 @@
       {
         "operation_seq": "19301",
         "operation_name": "중금속 성분 측정 결과",
+        "operation_url": "http://apis.data.go.kr/1480523/MetalMeasuringResultService/MetalService",
+        "endpoint_path": "/1480523/MetalMeasuringResultService/MetalService",
         "request_params_en": "ServiceKey,pageNo,numOfRows,resultType,date,stationcode,itemcode,timecode",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"결과형식(XML/JSON)\",\"검색조건 날짜 (예시 : 20171208)\",\"검색조건 측정소코드\",\"검색조건 항목코드\",\"검색조건 시간구분\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,sdate,stationcode,itemcode,timecode,value",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"날짜\",\"측정소 코드\",\"측정항목 코드\",\"측정데이터 시간 구분\",\"측정수치(단위:ng/m3)\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/MetalMeasuringResultService/MetalService",
     "required_params": [],
     "optional_params": []
   },
@@ -164,6 +176,8 @@
       {
         "operation_seq": "21534",
         "operation_name": "제조업체원수 수질검사결과",
+        "operation_url": "http://apis.data.go.kr/1480523/Dwqualityservice/getDrinkWaterORGWATR",
+        "endpoint_path": "/1480523/Dwqualityservice/getDrinkWaterORGWATR",
         "request_params_en": "ServiceKey,pageNo,numOfRows,search_year,search_ht,search_mgc",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"검색 년도\",\"반기 항목 선택 01:상반기, 02:하반기\",\"관리기관 명 예:)경기도, 대전광역시 등\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,year,ht,mgc,entrpsNm,wellNm,chckAt,unchckPrvonsh,chckDe,chckInstt,wtrsmpleDe,pcbacValue,pcbacStbltAt,msbacValue,msbacStbltAt,tcoliValue,tcoliStbltAt,fcstrValue,fcstrStbltAt,psaerValue,psaerStbltAt,smnlaValue,smnlaStbltAt,shglaValue,shglaStbltAt,sfsraValue,sfsraStbltAt,pbValue,pbStbltAt,flrnValue,flrnStbltAt,asValue,asStbltAt,slnumValue,slnumStbltAt,mrcValue,mrcStbltAt,cynValue,cynStbltAt,crValue,crStbltAt,nh4nValue,nh4nStbltAt,no3nValue,no3nStbltAt,cdmmValue,cdmmStbltAt,boronValue,boronStbltAt,phnlValue,phnlStbltAt,diaznValue,diaznStbltAt,prtoValue,prtoStbltAt,fntrtoValue,fntrtoStbltAt,cbrylValue,cbrylStbltAt,trch111Value,trch111StbltAt,ttcelValue,ttcelStbltAt,tceValue,tceStbltAt,dcmValue,dcmStbltAt,c6h6Value,c6h6StbltAt,tlnValue,tlnStbltAt,chchValue,chchStbltAt,zylnValue,zylnStbltAt,dch11Value,dch11StbltAt,cbttcValue,cbttcStbltAt,db12ch3Value,db12ch3StbltAt,diox14Value,diox14StbltAt,ppconValue,ppconStbltAt,smellValue,smellStbltAt,copprValue,copprStbltAt,chmaValue,chmaStbltAt,anosurValue,anosurStbltAt,phValue,phStbltAt,zincValue,zincStbltAt,chloionValue,chloionStbltAt,turValue,turStbltAt,slftionValue,slftionStbltAt,almnmValue,almnmStbltAt",
@@ -172,13 +186,15 @@
       {
         "operation_seq": "21535",
         "operation_name": "유통제품수거 수질검사결과",
+        "operation_url": "http://apis.data.go.kr/1480523/Dwqualityservice/getDrinkWaterTKAWY",
+        "endpoint_path": "/1480523/Dwqualityservice/getDrinkWaterTKAWY",
         "request_params_en": "ServiceKey,pageNo,numOfRows,search_year,search_qu,search_mgc",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"검색 년도\",\"분기 항목 선택 (01,02,03,04)\",\"관리기관 명 예:)경기도, 대전광역시 등\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,year,qu,mgc,entrpsNm,productNm,chckAt,unchckPrvonsh,chckDe,chckInstt,tkawyDe,pcbacValue,pcbacStbltAt,msbacValue,msbacStbltAt,tcoliValue,tcoliStbltAt,fcstrValue,fcstrStbltAt,psaerValue,psaerStbltAt,smnlaValue,smnlaStbltAt,shglaValue,shglaStbltAt,sfsraValue,sfsraStbltAt,pbValue,pbStbltAt,flrnValue,flrnStbltAt,asValue,asStbltAt,slnumValue,slnumStbltAt,mrcValue,mrcStbltAt,cynValue,cynStbltAt,crValue,crStbltAt,nh4nValue,nh4nStbltAt,no3nValue,no3nStbltAt,cdmmValue,cdmmStbltAt,boronValue,boronStbltAt,brmtValue,brmtStbltAt,phnlValue,phnlStbltAt,diaznValue,diaznStbltAt,prtoValue,prtoStbltAt,fntrtoValue,fntrtoStbltAt,cbrylValue,cbrylStbltAt,trch111Value,trch111StbltAt,ttcelValue,ttcelStbltAt,tceValue,tceStbltAt,dcmValue,dcmStbltAt,c6h6Value,c6h6StbltAt,tlnValue,tlnStbltAt,chchValue,chchStbltAt,zylnValue,zylnStbltAt,dch11Value,dch11StbltAt,cbttcValue,cbttcStbltAt,db12ch3Value,db12ch3StbltAt,diox14Value,diox14StbltAt,hdnswatValue,hdnswatStbltAt,ppconValue,ppconStbltAt,smellValue,smellStbltAt,copprValue,copprStbltAt,chmaValue,chmaStbltAt,anosurValue,anosurStbltAt,phValue,phStbltAt,zincValue,zincStbltAt,chloionValue,chloionStbltAt,seasnValue,seasnStbltAt,mangValue,mangStbltAt,turValue,turStbltAt,slftionValue,slftionStbltAt,almnmValue,almnmStbltAt",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"3\",\"전체 결과 수\",\"검사결과 년도\",\"해당 분기\",\"관리기관 구분\",\"검사대상 업체명\",\"먹는샘물 유통제품수거의 경우 수거 제품명\",\"검사/미검사 구분 (Y:검사, N:미검사)\",\"미검사시 사유\",\"수질검사 검사일자\",\"수질검사 수행기관\",\"제품 수거일자\",\"일반세균(저온) 측정값 (단위: CFU/mL)\",\"일반세균(저온) 적합여부(Y:적합,N:부적합)\",\"일반세균(중온) 측정값 (단위: CFU/mL)\",\"일반세균(중온) 적합여부(Y:적합,N:부적합)\",\"총대장균군 측정값 (단위: ND/250mL)\",\"총대장균군 적합여부(Y:적합,N:부적합)\",\"분원성연쇄상구균 측정값 (단위: ND/250mL)\",\"분원성연쇄상구균 적합여부(Y:적합,N:부적합)\",\"녹농균 측정값 (단위: ND/250mL)\",\"녹농균 적합여부(Y:적합,N:부적합)\",\"살모넬라 측정값 (단위: ND/250mL)\",\"살모넬라 적합여부(Y:적합,N:부적합)\",\"쉬겔라 측정값 (단위: ND/250mL)\",\"쉬겔라 적합여부(Y:적합,N:부적합)\",\"아황산환원혐기성포자형성균 측정값 (단위: ND/250mL)\",\"아황산환원혐기성포자형성균 적합여부(Y:적합,N:부적합)\",\"납 측정값 (단위:㎎/L)\",\"납 적합여부(Y:적합,N:부적합)\",\"불소 측정값 (단위:㎎/L)\",\"불소 적합여부(Y:적합,N:부적합)\",\"비소 측정값 (단위:㎎/L)\",\"비소 적합여부(Y:적합,N:부적합)\",\"셀레늄 측정값 (단위:㎎/L)\",\"셀레늄 적합여부(Y:적합,N:부적합)\",\"수은 측정값 (단위:㎎/L)\",\"수은 적합여부(Y:적합,N:부적합)\",\"시안 측정값 (단위:㎎/L)\",\"시안 적합여부(Y:적합,N:부적합)\",\"크롬 측정값 (단위:㎎/L)\",\"크롬 적합여부(Y:적합,N:부적합)\",\"암모니아성 질소 측정값 (단위:㎎/L)\",\"암모니아성 질소 적합여부(Y:적합,N:부적합)\",\"질산성 질소 측정값 (단위:㎎/L)\",\"질산성 질소 적합여부(Y:적합,N:부적합)\",\"카드뮴 측정값 (단위:㎎/L)\",\"카드뮴 적합여부(Y:적합,N:부적합)\",\"보론 측정값 (단위:㎎/L)\",\"보론 적합여부(Y:적합,N:부적합)\",\"브론산염 측정값 (단위:㎎/L)\",\"브론산염 적합여부(Y:적합,N:부적합)\",\"페놀 측정값 (단위:㎎/L)\",\"페놀 적합여부(Y:적합,N:부적합)\",\"다이아지논 측정값 (단위:㎎/L)\",\"다이아지논 적합여부(Y:적합,N:부적합)\",\"파라티온 측정값 (단위:㎎/L)\",\"파라티온 적합여부(Y:적합,N:부적합)\",\"페니트로티온 측정값 (단위:㎎/L)\",\"페니트로티온 적합여부(Y:적합,N:부적합)\",\"카바릴 측정값 (단위:㎎/L)\",\"카바릴 적합여부(Y:적합,N:부적합)\",\"1.1.1-트리클로로에탄 측정값 (단위:㎎/L)\",\"1.1.1-트리클로로에탄 적합여부(Y:적합,N:부적합)\",\"테트라클로로에틸렌 측정값 (단위:㎎/L)\",\"테트라클로로에틸렌 적합여부(Y:적합,N:부적합)\",\"트리클로로에틸렌 측정값 (단위:㎎/L)\",\"트리클로로에틸렌 적합여부(Y:적합,N:부적합)\",\"디클로로메탄 측정값 (단위:㎎/L)\",\"디클로로메탄 적합여부(Y:적합,N:부적합)\",\"벤젠 측정값 (단위:㎎/L)\",\"벤젠 적합여부(Y:적합,N:부적합)\",\"톨루엔 측정값 (단위:㎎/L)\",\"톨루엔 적합여부(Y:적합,N:부적합)\",\"에틸벤젠 측정값 (단위:㎎/L)\",\"에틸벤젠 적합여부(Y:적합,N:부적합)\",\"크실렌 측정값 (단위:㎎/L)\",\"크실렌 적합여부(Y:적합,N:부적합)\",\"1.1디클로로에틸렌 측정값 (단위:㎎/L)\",\"1.1디클로로에틸렌 적합여부(Y:적합,N:부적합)\",\"사염화탄소 측정값 (단위:㎎/L)\",\"사염화탄소 적합여부(Y:적합,N:부적합)\",\"1,2-디브로모-3-클로로프로판 측정값 (단위:㎎/L)\",\"1,2-디브로모-3-클로로프로판 적합여부(Y:적합,N:부적합)\",\"1,4-다이옥산 측정값 (단위:㎎/L)\",\"1,4-다이옥산 적합여부(Y:적합,N:부적합)\",\"경도 측정값 (단위:㎎/L)\",\"경도 적합여부(Y:적합,N:부적합)\",\"과망간산칼륨소비량 측정값 (단위:㎎/L)\",\"과망간산칼륨소비량 적합여부(Y:적합,N:부적합)\",\"냄새 측정값 (단위:ND)\",\"냄새 적합여부(Y:적합,N:부적합)\",\"동 측정값 (단위:㎎/L)\",\"동 적합여부(Y:적합,N:부적합)\",\"색도 측정값 (단위:도)\",\"색도 적합여부(Y:적합,N:부적합)\",\"세제 측정값 (단위: ND)\",\"세제 적합여부(Y:적합,N:부적합)\",\"수소이온농도 측정값 (단위:농도)\",\"수소이온농도 적합여부(Y:적합,N:부적합)\",\"아연 측정값 (단위:㎎/L)\",\"아연 적합여부(Y:적합,N:부적합)\",\"염소이온 측정값 (단위:㎎/L)\",\"염소이온 적합여부(Y:적합,N:부적합)\",\"철 측정값 (단위:㎎/L)\",\"철 적합여부(Y:적합,N:부적합)\",\"망간 측정값 (단위:㎎/L)\",\"망간 적합여부(Y:적합,N:부적합)\",\"탁도 측정값 (단위:NTU)\",\"탁도 적합여부(Y:적합,N:부적합)\",\"황산이온 측정값 (단위:㎎/L)\",\"황산이온 적합여부(Y:적합,N:부적합)\",\"알루미늄 측정값 (단위:㎎/L)\",\"알루미늄 적합여부(Y:적합,N:부적합)\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/Dwqualityservice/getDrinkWaterORGWATR",
     "required_params": [],
     "optional_params": []
   },
@@ -197,13 +213,15 @@
       {
         "operation_seq": "16686",
         "operation_name": "양식계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AqfmService/getAqfmInfo",
+        "endpoint_path": "/1480523/AqfmService/getAqfmInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,totalBizCnt,totalFacilArea,totalFeedUseCnt,cageBizCnt,cageFacilArea,cageFeedUseCnt,rwtBizCnt,rwtFacilArea,rwtFeedUseCnt,dffBizCnt,dffFacilArea,dffFeedUseCnt,ewtBizCnt,ewtFacilArea,ewtFeedUseCnt,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"행정구역코드\",\"총계업소수\",\"총계시설면적(m2)\",\"총계사료사용량(kg/월)\",\"가두리업소수\",\"가두리시설면적(m2)\",\"가두리사료사용량(kg/월)\",\"유수식업소수\",\"유수식시설면적(m2)\",\"유수식사료사용량(kg/월)\",\"도전양식업소수\",\"도전양식시설면적(m2)\",\"도전양식사료사용량(kg/월)\",\"지수식업소수\",\"지수식시설면적(m2)\",\"지수식사료사용량(kg/월)\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/AqfmService/getAqfmInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -222,13 +240,15 @@
       {
         "operation_seq": "16658",
         "operation_name": "생활계 물사용량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/LvlhPpnWatUsageService/getLvlhPpnWatUsageInfo",
+        "endpoint_path": "/1480523/LvlhPpnWatUsageService/getLvlhPpnWatUsageInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,sewageFacilNm,sewageFacilCd,nigsolProcNm,nigsolProcCd,parspec,famyWaterSumCnt,chySewersysWater,chyConfluWater,chyDirtywNotWater,chyWattankNotWater,chyRemovNotWater,vichySewersysWater,vichyConfluWater,vichyDirtywNotWater,vichyWattankNotWater,vichyRemovNotWater,amutWaterSumCnt,chySewageAmut,chySewageNotAmut,vichySewageAmut,vichySewageNotAmut,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"행정구역코드\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"하수처리시설명\",\"하수처리시설코드\",\"분뇨처리시설명\",\"분뇨처리시설코드\",\"지정내역\",\"가정용물사용량_합계\",\"가정용물사용량_시가_하수처리지역_분류식\",\"가정용물사용량_시가_하수처리지역_합류식\",\"가정용물사용량_시가_하수미처리지역_오수\",\"가정용물사용량_시가_하수미처리지역_정화조\",\"가정용물사용량_시가_하수미처리지역_수거식\",\"가정용물사용량_비시가_하수처리지역_분류식\",\"가정용물사용량_비시가_하수처리지역_합류식\",\"가정용물사용량_비시가_하수미처리지역_오수\",\"가정용물사용량_비시가_하수미처리지역_정화조\",\"가정용물사용량_비시가_하수미처리지역_수거식\",\"영업용물사용량_합계\",\"영업용물사용량_시가_하수처리지역\",\"영업용물사용량_시가_하수미처리지역\",\"영업용물사용량_비시가_하수처리지역\",\"영업용물사용량_비시가_하수미처리지역\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/LvlhPpnWatUsageService/getLvlhPpnWatUsageInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -247,13 +267,15 @@
       {
         "operation_seq": "16664",
         "operation_name": "산업계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/IndryService/getIndryInfo",
+        "endpoint_path": "/1480523/IndryService/getIndryInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,cloproceFacilNm,totalBizCnt,totalWasteGener,totalWasteDisch,totalBodGener,totalCodGener,totalSsGener,totalTnGener,totalTpGener,totalBodEmis,totalCodEmis,totalSsEmis,totalTnEmis,totalTpEmis,cloproceBizCnt,cloproceWasteGener,cloproceWasteDisch,cloproceBodGener,cloproceCodGener,cloproceSsGener,cloproceTnGener,cloproceTpGener,cloproceBodEmis,cloproceCodEmis,cloproceSsEmis,cloproceTnEmis,cloproceTpEmis,dirDischBizCnt,dirDischWasteGener,dirDischWasteDisch,dirDischBodGener,dirDischCodGener,dirDischSsGener,dirDischTnGener,dirDischTpGener,dirDischBodEmis,dirDischCodEmis,dirDischSsEmis,dirDischTnEmis,dirDischTpEmis,pubProcBizCnt,pubProcWasteGener,pubProcWasteDisch,pubProcBodGener,pubProcCodGener,pubProcSsGener,pubProcTnGener,pubProcTpGener,pubProcBodEmis,pubProcCodEmis,pubProcSsEmis,pubProcTnEmis,pubProcTpEmis,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"행정구역코드\",\"종말처리시설명\",\"총계_업소수\",\"총계_폐수발생량\",\"총계_폐수방류량\",\"총계_BOD발생부하량(kg/일)\",\"총계_COD발생부하량(kg/일)\",\"총계_SS발생부하량(kg/일)\",\"총계_TN발생부하량(kg/일)\",\"총계_TP생부하량(kg/일)\",\"총계_BOD생부하량(kg/일)\",\"총계_COD생부하량(kg/일)\",\"총계_SS생부하량(kg/일)\",\"총계_TN배출부하량(kg/일)\",\"총계_TP배출부하량(kg/일)\",\"종말처리장연계_업소수\",\"종말처리장연계_폐수발생량(m3/일)\",\"종말처리장연계_폐수방류량(m3/일)\",\"종말처리장연계_BOD발생부하량(kg/일)\",\"종말처리장연계_COD발생부하량(kg/일)\",\"종말처리장연계_SS발생부하량(kg/일)\",\"종말처리장연계_TN발생부하량(kg/일)\",\"0.04\",\"종말처리장연계_BOD배출부하량(kg/일)\",\"종말처리장연계_COD배출부하량(kg/일)\",\"종말처리장연계_SS배출부하량(kg/일)\",\"종말처리장연계_TN배출부하량(kg/일)\",\"종말처리장연계_TP배출부하량(kg/일)\",\"직접방류_업소수\",\"직접방류_폐수발생량(m3/일)\",\"직접방류_폐수방류량(m3/일)\",\"직접방류_BOD발생부하량(kg/일)\",\"직접방류_COD발생부하량(kg/일)\",\"직접방류_SS발생부하량(kg/일)\",\"직접방류_TN발생부하량(kg/일)\",\"직접방류_TP발생부하량(kg/일)\",\"직접방류_BOD배출부하량(kg/일)\",\"직접방류_COD배출부하량(kg/일)\",\"직접방류_SS배출부하량(kg/일)\",\"직접방류_TN배출부하량(kg/일)\",\"직접방류_TP배출부하량(kg/일)\",\"위탁처리_업소수\",\"위탁처리_폐수발생량\",\"위탁처리_폐수방류량\",\"위탁처리_BOD발생부하량(m3/일)\",\"위탁처리_COD발생부하량(m3/일)\",\"위탁처리_SS발생부하량(m3/일)\",\"위탁처리_TN발생부하량(m3/일)\",\"위탁처리_TP발생부하량(kg/일)\",\"위탁처리_BOD배출부하량(kg/일)\",\"위탁처리_COD배출부하량(kg/일)\",\"위탁처리_SS배출부하량(kg/일)\",\"위탁처리_TN배출부하량(kg/일)\",\"위탁처리_TP배출부하량(kg/일)\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/IndryService/getIndryInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -272,6 +294,8 @@
       {
         "operation_seq": "16709",
         "operation_name": "하천별 생활계 인구현황 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrLvlhPpnSttusInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrLvlhPpnSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"riv_nm\"",
         "response_params_en": "resultCode,resultMsg,num,year,rivCd,rivNm,popuSumCnt,chySewersysPopu,chyConfluPopu,chyDirtywNotPopu,chyWattankNotPopu,chyRemovNotPopu,vichySewersysPopu,vichyConfluPopu,vichyDirtywNotPopu,vichyWattankNotPopu,vichyRemovNotPopu,numOfRows,pageNo,totalCount",
@@ -280,6 +304,8 @@
       {
         "operation_seq": "16710",
         "operation_name": "하천별 생활계 물사용량 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrLvlhPpnWatUsageInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrLvlhPpnWatUsageInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"하천명\"",
         "response_params_en": "resultCode,resultMsg,num,year,rivCd,rivNm,usewaterHSumCnt,chySewersysUsewaterH,chyConfluUsewaterH,chyDirtywNotUsewaterH,chyWattankNotUsewaterH,chyRemovNotUsewaterH,vichySewersysUsewaterH,vichyConfluUsewaterH,vichyDirtywNotUsewaterH,vichyWattankNotUsewaterH,vichyRemovNotUsewaterH,usewaterOSumCnt,chyUsewaterO,chyNotUsewaterO,vichyUsewaterO,vichyNotUsewaterO,numOfRows,pageNo,totalCount",
@@ -288,6 +314,8 @@
       {
         "operation_seq": "16711",
         "operation_name": "하천별 축산계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrStobrInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrStobrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"하천명\"",
         "response_params_en": "resultCode,resultMsg,num,year,rivCd,rivNm,breeCnt,farmFamyCnt,breeCnt01,breeCnt02,breeCnt03,breeCnt04,breeCnt05,breeCnt06,breeCnt07,breeCnt08,breeCnt09,breeCnt10,breeCnt11,breeCnt12,courtRuleDiv01,courtRuleDiv02,courtRuleDiv03,personProcWaste01,personProcWaste02,personProcSoomatt01,personProcSoomatt02,personPubProcTp01,personPubProcTp02,personPubProcCnt,personConsgtTreatRuse,personConsgtTreatCnt,personGenerWaste,personGenerSoomatt,numOfRows,pageNo,totalCount",
@@ -296,6 +324,8 @@
       {
         "operation_seq": "16712",
         "operation_name": "하천별 산업계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrIndryInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrIndryInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"하천명\"",
         "response_params_en": "resultCode,resultMsg,num,year,rivCd,rivNm,totalBizCnt,totalWasteGener,totalWasteDisch,totalBodGener,totalTnGener,totalTpGener,totalBodEmis,totalTnEmis,totalTpEmis,cloproceBizCnt,cloproceWasteGener,cloproceWasteDisch,cloproceBodGener,cloproceTnGener,cloproceTpGener,cloproceBodEmis,cloproceTnEmis,cloproceTpEmis,dirDischBizCnt,dirDischWasteGener,dirDischWasteDisch,dirDischBodGener,dirDischTnGener,dirDischTpGener,dirDischBodEmis,dirDischTnEmis,dirDischTpEmis,pubProcBizCnt,pubProcWasteGener,pubProcWasteDisch,pubProcBodGener,pubProcTnGener,pubProcTpGener,pubProcBodEmis,pubProcTnEmis,pubProcTpEmis,numOfRows,pageNo,totalCount",
@@ -304,6 +334,8 @@
       {
         "operation_seq": "16713",
         "operation_name": "하천별 토지계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrLandInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrLandInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"하천명\"",
         "response_params_en": "resultCode,resultMsg,num,year,rivCd,rivNm,landutilzAreaSum,landutilzAreaFields,landutilzAreaPaddies,landutilzAreaOrchard,landutilzAreaPasture,landutilzAreaForestland,landutilzAreaWell,landutilzAreaSaltpan,landutilzAreaEarth,landutilzAreaFacLot,landutilzAreaSchool,landutilzAreaParkingLot,landutilzAreaPetSta,landutilzAreaStorLot,landutilzAreaRoad,landutilzAreaRailway,landutilzAreaLevee,landutilzAreaRiver,landutilzAreaDitch,landutilzAreaOilfat,landutilzAreaFishfa,landutilzAreaWaterSup,landutilzAreaPark,landutilzAreaPtLot,landutilzAreaFunfair,landutilzAreaReligion,landutilzAreaHistoric,landutilzAreaCemetery,landutilzAreaMisArea,numOfRows,pageNo,totalCount",
@@ -312,6 +344,8 @@
       {
         "operation_seq": "16714",
         "operation_name": "하천별 양식계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrAqfmInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrAqfmInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"하천명\"",
         "response_params_en": "resultCode,resultMsg,num,year,rivCd,rivNm,totalBizCnt,totalFacilArea,totalFeedUseCnt,cageBizCnt,cageFacilArea,cageFeedUseCnt,rwtBizCnt,rwtFacilArea,rwtFeedUseCnt,dffBizCnt,dffFacilArea,dffFeedUseCnt,ewtBizCnt,ewtFacilArea,ewtFeedUseCnt,numOfRows,pageNo,totalCount",
@@ -320,6 +354,8 @@
       {
         "operation_seq": "16715",
         "operation_name": "하천별 매립계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrLanflInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrLanflInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"하천명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,rivCd,rivNm,generCnt,dischCnt,generBod,generCod,generTn,generTp,dischBod,dischCod,dischTn,dischTp,numOfRows,pageNo,totalCount",
@@ -328,13 +364,15 @@
       {
         "operation_seq": "16716",
         "operation_name": "하천별 기타수질오염원 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/RivrStatService/getRivrOtherWatqlyPollsrcInfo",
+        "endpoint_path": "/1480523/RivrStatService/getRivrOtherWatqlyPollsrcInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,riv_cd,riv_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"하천코드\",\"하천명\"",
         "response_params_en": "resultCode,resultMsg,num,year,rivCd,rivNm,totalCnt,golfCnt,goldCnt,farmCnt,photoCnt,glassCnt,carCnt,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"하천코드\",\"하천명\",\"총계(개소)\",\"골프장\",\"금은판매점의세공시설\",\"농축수산물단순가공시설\",\"사진처리또는X-Ray시설\",\"안경점\",\"운수장비정비시설(폐차장포함)\",\"한 페이지 결과 수\",\"3\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/RivrStatService/getRivrLvlhPpnSttusInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -353,13 +391,15 @@
       {
         "operation_seq": "16687",
         "operation_name": "기타수질오염원 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/OtherWatqlyPollsrcService/getOtherWatqlyPollsrcInfo",
+        "endpoint_path": "/1480523/OtherWatqlyPollsrcService/getOtherWatqlyPollsrcInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,totalBizCnt,golfBizCnt,poreBizCnt,processBizCnt,xrayBizCnt,glassBizCnt,repairFacilCnt,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"행정구역코드\",\"총계(개소)\",\"골프장\",\"금은판매점의세공시설\",\"농축수산물단순가공시설\",\"사진처리또는X-Ray시설\",\"안경점\",\"운수장비정비시설(폐차장포함)\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/OtherWatqlyPollsrcService/getOtherWatqlyPollsrcInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -378,13 +418,15 @@
       {
         "operation_seq": "16655",
         "operation_name": "축산계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/StobrService/getStobrInfo",
+        "endpoint_path": "/1480523/StobrService/getStobrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,lstockKindNm,breeCnt,farmFamyCnt,courtRuleDiv,personProcWaste,personProcSoomatt,personPubProcTp,personPubProcNm,personPubProcCnt,personConsgtTreatRuse,personConsgtTreatCnt,personGenerWaste,personGenerSoomatt,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"행정구역코드\",\"축종\",\"사육두수\",\"농가수\",\"법적규제\",\"가축분뇨 처리방법폐수처리방법\",\"가축분뇨 처리방법고형물 처리방법\",\"가축분뇨 처리방법가축분뇨공공처리시설차집유형\",\"가축분뇨 처리방법가축분뇨공공처리시설처리시설명\",\"가축분뇨 처리방법가축분뇨공공처리시설처리량\",\"가축분뇨 처리방법위탁처리량재활용\",\"가축분뇨 처리방법위탁처리량가축분뇨처리업\",\"가축분뇨발생량폐수\",\"가축분뇨발생량고형물\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/StobrService/getStobrInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -403,6 +445,8 @@
       {
         "operation_seq": "16688",
         "operation_name": "시도 생활계 인구현황 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoLvlhPpnSttusInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoLvlhPpnSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,popuSumCnt,chySewersysPopu,chyConfluPopu,chyDirtywNotPopu,chyWattankNotPopu,chyRemovNotPopu,vichySewersysPopu,vichyConfluPopu,vichyDirtywNotPopu,vichyWattankNotPopu,vichyRemovNotPopu,numOfRows,pageNo,totalCount",
@@ -411,6 +455,8 @@
       {
         "operation_seq": "16689",
         "operation_name": "시도 생활계 물사용량 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoLvlhPpnWatUsageInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoLvlhPpnWatUsageInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,usewaterHSumCnt,chySewersysUsewaterH,chyConfluUsewaterH,chyDirtywNotUsewaterH,chyWattankNotUsewaterH,chyRemovNotUsewaterH,vichySewersysUsewaterH,vichyConfluUsewaterH,vichyDirtywNotUsewaterH,vichyWattankNotUsewaterH,vichyRemovNotUsewaterH,usewaterOSumCnt,chyUsewaterO,chyNotUsewaterO,vichyUsewaterO,vichyNotUsewaterO,numOfRows,pageNo,totalCount",
@@ -419,6 +465,8 @@
       {
         "operation_seq": "16690",
         "operation_name": "시도 축산계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoStobrInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoStobrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,adiviCd,breeCnt,farmFamyCnt,breeCnt01,breeCnt02,breeCnt03,breeCnt04,breeCnt05,breeCnt06,breeCnt07,breeCnt08,breeCnt09,breeCnt10,breeCnt11,breeCnt12,courtRuleDiv01,courtRuleDiv02,courtRuleDiv03,personProcWaste01,personProcWaste02,personProcSoomatt01,personProcSoomatt02,personPubProcTp01,personPubProcTp02,personPubProcCnt,personConsgtTreatRuse,personConsgtTreatCnt,personGenerWaste,personGenerSoomatt,numOfRows,pageNo,totalCount",
@@ -427,6 +475,8 @@
       {
         "operation_seq": "16691",
         "operation_name": "시도 산업계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoIndryInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoIndryInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,adiviCd,totalBizCnt,totalWasteGener,totalWasteDisch,totalBodGener,totalTnGener,totalTpGener,totalBodEmis,totalTnEmis,totalTpEmis,cloproceBizCnt,cloproceWasteGener,cloproceWasteDisch,cloproceBodGener,cloproceTnGener,cloproceTpGener,cloproceBodEmis,cloproceTnEmis,cloproceTpEmis,dirDischBizCnt,dirDischWasteGener,dirDischWasteDisch,dirDischBodGener,dirDischTnGener,dirDischTpGener,dirDischBodEmis,dirDischTnEmis,dirDischTpEmis,pubProcBizCnt,pubProcWasteGener,pubProcWasteDisch,pubProcBodGener,pubProcTnGener,pubProcTpGener,pubProcBodEmis,pubProcTnEmis,pubProcTpEmis,numOfRows,pageNo,totalCount",
@@ -435,6 +485,8 @@
       {
         "operation_seq": "16692",
         "operation_name": "시도 토지계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoLandInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoLandInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,landutilzAreaSum,landutilzAreaFields,landutilzAreaPaddies,landutilzAreaOrchard,landutilzAreaPasture,landutilzAreaForestland,landutilzAreaWell,landutilzAreaSaltpan,landutilzAreaEarth,landutilzAreaFacLot,landutilzAreaSchool,landutilzAreaParkingLot,landutilzAreaPetSta,landutilzAreaStorLot,landutilzAreaRoad,landutilzAreaRailway,landutilzAreaLevee,landutilzAreaRiver,landutilzAreaDitch,landutilzAreaOilfat,landutilzAreaFishfa,landutilzAreaWaterSup,landutilzAreaPark,landutilzAreaPtLot,landutilzAreaFunfair,landutilzAreaReligion,landutilzAreaHistoric,landutilzAreaCemetery,landutilzAreaMisArea,numOfRows,pageNo,totalCount",
@@ -443,6 +495,8 @@
       {
         "operation_seq": "16693",
         "operation_name": "시도 양식계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoAqfmInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoAqfmInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,adiviCd,totalBizCnt,totalFacilArea,totalFeedUseCnt,cageBizCnt,cageFacilArea,cageFeedUseCnt,rwtBizCnt,rwtFacilArea,rwtFeedUseCnt,dffBizCnt,dffFacilArea,dffFeedUseCnt,ewtBizCnt,ewtFacilArea,ewtFeedUseCnt,numOfRows,pageNo,totalCount",
@@ -451,6 +505,8 @@
       {
         "operation_seq": "16694",
         "operation_name": "통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoLanflInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoLanflInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,cityNm,adiviCd,generCnt,dischCnt,generBod,generCod,generTn,generTp,dischBod,dischCod,dischTn,dischTp,numOfRows,pageNo,totalCount",
@@ -459,6 +515,8 @@
       {
         "operation_seq": "16695",
         "operation_name": "시도 기타수질오염원 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoOtherWatqlyPollsrcInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoOtherWatqlyPollsrcInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,adiviCd,totalCnt,golfCnt,goldCnt,farmCnt,photoCnt,glassCnt,carCnt,numOfRows,pageNo,totalCount",
@@ -467,6 +525,8 @@
       {
         "operation_seq": "16696",
         "operation_name": "시도 환경기초시설 기본현황 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoFcltyBassSttusInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoFcltyBassSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,facil_nm,facil_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,adiviCd,fcapPhy,fcapBio,facilHigh,facilSum,operRate,operDays,reuseCnt,reuseLcap,reuseWash,reuseProc,reuseEtc,numOfRows,pageNo,totalCount",
@@ -475,6 +535,8 @@
       {
         "operation_seq": "16697",
         "operation_name": "시도 환경기초시설 총유입량 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoFcltyTotInflwInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoFcltyTotInflwInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,facil_nm,facil_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,adiviCd,operDt,pipeNum,amt,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
@@ -483,6 +545,8 @@
       {
         "operation_seq": "16698",
         "operation_name": "시도 환경기초시설 관거이송량 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoFcltyPipTranfrInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoFcltyPipTranfrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,facil_nm,facil_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,adiviCd,operDt,pipeNum,pipeType,linkProcNm,linkProcCd,amt,bod,cod,ss,tn,tp,bacil,nonProcAmt,numOfRows,pageNo,totalCount",
@@ -491,6 +555,8 @@
       {
         "operation_seq": "16699",
         "operation_name": "시도 환경기초시설 직접이송량 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoFcltyDirtTranfrInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoFcltyDirtTranfrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,facil_nm,facil_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,adiviCd,operDt,influxType,amt,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
@@ -499,13 +565,15 @@
       {
         "operation_seq": "16700",
         "operation_name": "시도 환경기초시설 방류량 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SidoStatService/getSidoFcltyDiscgQyInfo",
+        "endpoint_path": "/1480523/SidoStatService/getSidoFcltyDiscgQyInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,facil_nm,facil_cd,city_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,adiviCd,operDt,pipeNum,amtPhy,amtBio,amtHigh,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"처리시설명\",\"처리시설코드\",\"시도\",\"행정구역코드\",\"운영일자(월)\",\"방류구분번호\",\"유량 물리적(㎥/일)\",\"유량 생물학적(㎥/일)\",\"유량 고도(㎥/일)\",\"평균_BOD(mg/ℓ)\",\"평균_COD(mg/ℓ)\",\"평균_SS(mg/ℓ)\",\"평균_TN(mg/ℓ)\",\"평균_TP(mg/ℓ)\",\"평균_대장균군수\",\"한 페이지 결과 수\",\"3\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/SidoStatService/getSidoLvlhPpnSttusInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -524,6 +592,8 @@
       {
         "operation_seq": "16678",
         "operation_name": "권역별 생활계 인구현황 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctLvlhPpnSttusInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctLvlhPpnSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,s_area_cd,s_area_nm,m_area_cd,m_area_nm,b_area_cd,b_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,sAreaCd,sAreaNm,mAreaCd,mAreaNm,bAreaCd,bAreaNm,popuSumCnt,chySewersysPopu,chyConfluPopu,chyDirtywNotPopu,chyWattankNotPopu,chyRemovNotPopu,vichySewersysPopu,vichyConfluPopu,vichyDirtywNotPopu,vichyWattankNotPopu,vichyRemovNotPopu,numOfRows,pageNo,totalCount",
@@ -532,6 +602,8 @@
       {
         "operation_seq": "16679",
         "operation_name": "권역별 생활계 물사용량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctLvlhPpnWatUsageInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctLvlhPpnWatUsageInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,s_area_cd,s_area_nm,m_area_cd,m_area_nm,b_area_cd,b_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,sAreaCd,sAreaNm,mAreaCd,mAreaNm,bAreaCd,bAreaNm,usewaterHSumCnt,chySewersysUsewaterH,chyConfluUsewaterH,chyDirtywNotUsewaterH,chyWattankNotUsewaterH,chyRemovNotUsewaterH,vichySewersysUsewaterH,vichyConfluUsewaterH,vichyDirtywNotUsewaterH,vichyWattankNotUsewaterH,vichyRemovNotUsewaterH,usewaterOSumCnt,chyUsewaterO,chyNotUsewaterO,vichyUsewaterO,vichyNotUsewaterO,numOfRows,pageNo,totalCount",
@@ -540,6 +612,8 @@
       {
         "operation_seq": "16680",
         "operation_name": "권역별 축산계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctStobrInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctStobrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,s_area_cd,s_area_nm,m_area_cd,m_area_nm,b_area_cd,b_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,sAreaCd,sAreaNm,mAreaCd,mAreaNm,bAreaCd,bAreaNm,breeCnt,farmFamyCnt,breeCnt01,breeCnt02,breeCnt03,breeCnt04,breeCnt05,breeCnt06,breeCnt07,breeCnt08,breeCnt09,breeCnt10,breeCnt11,breeCnt12,courtRuleDiv01,courtRuleDiv02,courtRuleDiv03,personProcWaste01,personProcWaste02,personProcSoomatt01,personProcSoomatt02,personPubProcTp01,personPubProcTp02,personPubProcCnt,personConsgtTreatRuse,personConsgtTreatCnt,personGenerWaste,personGenerSoomatt,numOfRows,pageNo,totalCount",
@@ -548,6 +622,8 @@
       {
         "operation_seq": "16681",
         "operation_name": "권역별 산업계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctIndryInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctIndryInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,s_area_cd,s_area_nm,m_area_cd,m_area_nm,b_area_cd,b_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,sAreaCd,sAreaNm,mAreaCd,mAreaNm,bAreaCd,bAreaNm,totalBizCnt,totalWasteGener,totalWasteDisch,totalBodGener,totalTnGener,totalTpGener,totalBodEmis,totalTnEmis,totalTpEmis,cloproceBizCnt,cloproceWasteGener,cloproceWasteDisch,cloproceBodGener,cloproceTnGener,cloproceTpGener,cloproceBodEmis,cloproceTnEmis,cloproceTpEmis,dirDischBizCnt,dirDischWasteGener,dirDischWasteDisch,dirDischBodGener,dirDischTnGener,dirDischTpGener,dirDischBodEmis,dirDischTnEmis,dirDischTpEmis,pubProcBizCnt,pubProcWasteGener,pubProcWasteDisch,pubProcBodGener,pubProcTnGener,pubProcTpGener,pubProcBodEmis,pubProcTnEmis,pubProcTpEmis,numOfRows,pageNo,totalCount",
@@ -556,6 +632,8 @@
       {
         "operation_seq": "16682",
         "operation_name": "권역별 토지계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctLandInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctLandInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startyear,endyear,sareacd,sareanm,mareacd,mareanm,bareacd,bareanm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,sareacd,mareacd,mareanm,bareacd,bareanm,landutilzareasum,landutilzareafields,landutilzareapaddies,landutilzareaprchard,landutilzareapaddies,landutilzareaforestland,landutilzareawell,landutilzareasaltpan,landutilzareaearth,landutilzareafacLot,landutilzareaschool,landutilzareaparkingLot,landutilzareapetSta,landutilzareastorLot,landutilzarearoad,landutilzarearailway,landutilzarealevee,landutilzareariver,landutilzareaditch,landutilzareaoilfat,landutilzareafishfa,landutilzareawaterSup,landutilzareapark,landutilzareaptlot,landutilzareafunfair,landutilzareareligion,landutilzareahistoric,landutilzareacemetery,landutilzareamisarea,numOfRows,pageNo,totalCount,sareanm",
@@ -564,6 +642,8 @@
       {
         "operation_seq": "16683",
         "operation_name": "권역별 양식계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctAqfmInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctAqfmInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,s_area_cd,s_area_nm,m_area_cd,m_area_nm,b_area_cd,b_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,sAreaCd,sAreaNm,mAreaCd,mAreaNm,bAreaCd,bAreaNm,totalBizCnt,totalFacilArea,totalFeedUseCnt,cageBizCnt,cageFacilArea,cageFeedUseCnt,rwtBizCnt,rwtFacilArea,rwtFeedUseCnt,dffBizCnt,dffFacilArea,dffFeedUseCnt,ewtBizCnt,ewtFacilArea,ewtFeedUseCnt,numOfRows,pageNo,totalCount",
@@ -572,6 +652,8 @@
       {
         "operation_seq": "16684",
         "operation_name": "권역별 매립계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctLanflInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctLanflInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,s_area_cd,s_area_nm,m_area_cd,m_area_nm,b_area_cd,b_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,sAreaCd,sAreaNm,mAreaCd,mAreaNm,bAreaCd,bAreaNm,generCnt,dischCnt,generBod,generCod,generTn,generTp,dischBod,dischCod,dischTn,dischTp,numOfRows,pageNo,totalCount",
@@ -580,13 +662,15 @@
       {
         "operation_seq": "16685",
         "operation_name": "권역별 기타수질오염원 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/DstrctStatService/getDstrctOtherWatqlyPollsrcInfo",
+        "endpoint_path": "/1480523/DstrctStatService/getDstrctOtherWatqlyPollsrcInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,s_area_cd,s_area_nm,m_area_cd,m_area_nm,b_area_cd,b_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,sAreaCd,sAreaNm,mAreaCd,mAreaNm,bAreaCd,bAreaNm,totalCnt,golfCnt,goldCnt,farmCnt,photoCnt,glassCnt,carCnt,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"소권역코드\",\"소권역명\",\"중권역코드\",\"중권역명\",\"대권역코드\",\"대권역명\",\"총계(개소)\",\"골프장\",\"금은판매점의세공시설\",\"농축수산물단순가공시설\",\"사진처리또는X-Ray시설\",\"안경점\",\"운수장비정비시설(폐차장포함)\",\"한 페이지 결과 수\",\"3\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/DstrctStatService/getDstrctLvlhPpnSttusInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -605,13 +689,15 @@
       {
         "operation_seq": "16245",
         "operation_name": "생활계 인구현황 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/LvlhPpnSttusService/getLvlhPpnSttusInfo",
+        "endpoint_path": "/1480523/LvlhPpnSttusService/getLvlhPpnSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,sewageFacilNm,sewageFacilCd,nigsolProcNm,nigsolProcCd,parspec,popuSumCnt,chySewersysPopu,chyConfluPopu,chyDirtywNotPopu,chyWattankNotPopu,chyRemovNotPopu,vichySewersysPopu,vichyConfluPopu,vichyDirtywNotPopu,vichyWattankNotPopu,vichyRemovNotPopu,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"행정구역코드\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"하수처리시설명\",\"하수처리_시설코드\",\"분뇨처리시설명\",\"분뇨처리_시설코드\",\"지정내역\",\"인구총계(명)\",\"시가인구_하수처리지역_분류식\",\"시가인구_하수처리지역_합류식\",\"시가인구_하수미처리지역_오수\",\"시가인구_하수미처리지역_정화조\",\"시가인구_하수미처리지역_수거식\",\"비시가인구_하수처리지역_분류식\",\"비시가인구_하수처리지역_합류식\",\"비시가인구_하수미처리지역_오수\",\"비시가인구_하수미처리지역_정화조\",\"비시가인구_하수미처리지역_수거식\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/LvlhPpnSttusService/getLvlhPpnSttusInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -630,13 +716,15 @@
       {
         "operation_seq": "16657",
         "operation_name": "매립계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/LanflService/getLanflInfo",
+        "endpoint_path": "/1480523/LanflService/getLanflInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,msDt,generCnt,dischCnt,generBod,generCod,generTn,generTp,dischBod,dischCod,dischTn,dischTp,linkProcNm,transMethod,procTpNm,emisPermiRegn,operFlg,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"처리시설명\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"행정구역코드\",\"측정일자\",\"발생유량(m3/일)\",\"방류유량(m3/일)\",\"발생수질농도_BOD(mg/L)\",\"발생수질농도_COD(mg/L)\",\"발생수질농도_TN(mg/L)\",\"발생수질농도_TP(mg/L)\",\"방류수질농도_BOD(mg/L)\",\"방류수질농도_COD(mg/L)\",\"방류수질농도_TN(mg/L)\",\"방류수질농도_TP(mg/L)\",\"연계처리시설명\",\"이송방법\",\"처리유형\",\"배출허용기준적용지역\",\"가동여부\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/LanflService/getLanflInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -655,6 +743,8 @@
       {
         "operation_seq": "16659",
         "operation_name": "환경기초시설 기본현황 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvmntBaseFcltyService/getFcltyBassSttusInfo",
+        "endpoint_path": "/1480523/EnvmntBaseFcltyService/getFcltyBassSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivicd,facilcd,faciltype,citynm,citicoungunm,adividoungnm,adivi_ni_nm,facilnm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설코드\",\"구분\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\",\"처리시설명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilnm,facilcd,facilType,citynm,citicoungunm,adiviDoungnm,adiviNiNm,adiviNoNm,adiviCd,fcapPhy,fcapBio,facilHigh,facilSum,treatPre,treat1,treat2,treat3,orgNm,operdt,operrate,operdays,dischWaterapplyType,reuseCnt,reuseLcap,reuseWash,reuseProc,reuseEtc,numOfRows,pageNo,totalCount",
@@ -663,6 +753,8 @@
       {
         "operation_seq": "16660",
         "operation_name": "환경기초시설 총유입량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvmntBaseFcltyService/getFcltyTotInflwQyInfo",
+        "endpoint_path": "/1480523/EnvmntBaseFcltyService/getFcltyTotInflwQyInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,facil_nm,facil_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,operDt,pipeNum,amt,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
@@ -671,6 +763,8 @@
       {
         "operation_seq": "16661",
         "operation_name": "환경기초시설 관거이송량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvmntBaseFcltyService/getFcltyPipTranfrQyInfo",
+        "endpoint_path": "/1480523/EnvmntBaseFcltyService/getFcltyPipTranfrQyInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,facil_nm,facil_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,operDt,pipeNum,pipeType,linkProcNm,linkProcCd,amt,bod,cod,ss,tn,tp,bacil,nonProcAmt,numOfRows,pageNo,totalCount",
@@ -679,6 +773,8 @@
       {
         "operation_seq": "16662",
         "operation_name": "환경기초시설 직접이송량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvmntBaseFcltyService/getFcltyDirtTranfrQyInfo",
+        "endpoint_path": "/1480523/EnvmntBaseFcltyService/getFcltyDirtTranfrQyInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,facilnm,facilcd,citynm,citicoungunm,adividoungnm,adivininm,adivicd",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"처리시설명\",\"처리시설코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\",\"행정구역코드\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilnm,facilcd,cityNm,citicoungunm,adividoungdm,adivininm,adivicd,operdt,influxtype,amt,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
@@ -687,13 +783,15 @@
       {
         "operation_seq": "16663",
         "operation_name": "환경기초시설 방류량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvmntBaseFcltyService/getFcltyDiscgQyInfo",
+        "endpoint_path": "/1480523/EnvmntBaseFcltyService/getFcltyDiscgQyInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startyear,endyear,adivicd,facilnm,facilcd,citynm,citicoungunm,adividoungnm,adivininm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호( 기본 값 : 1 )\",\"결과형식( XML/JSON, 기본 값 : xml )\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"처리시설명\",\"처리시설코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilnm,facilcd,citynm,citicoungunm,adividoungnm,adivininm,adivicd,operdt,dischnum,amtphy,amtbio,amthigh,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount,dischwatciticoungunm,linkprocfacilcd,cleantype,dischwatcitynm,dischrivercd,dischwatadivicd,dischwatadivininm,linkprocfacilnm,dischrivernm,dischwatadividoungnm",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"처리시설명\",\"처리시설코드\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"행정구역코드\",\"운영일자\",\"방류구번호\",\"유량_물리(m^3/일)\",\"유량_생물(m^3/일)\",\"유량_고도(m^3/일)\",\"BOD(mg/l)\",\"COD(mg/l)\",\"SS(mg/l)\",\"TN(mg/l)\",\"TP(mg/l)\",\"대장균군수(총대장균군수)\",\"한 페이지 결과 수\",\"3\",\"전체 결과 수\",\"방류수역_시군구\",\"연계처리시설코드\",\"방류구소독방법\",\"방류수역_시도\",\"방류수역하천코드\",\"방류수역행정코드\",\"방류수역_동리\",\"연계처리시설명\",\"방류수역하천명\",\"방류수역_읍면동\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/EnvmntBaseFcltyService/getFcltyBassSttusInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -712,6 +810,8 @@
       {
         "operation_seq": "16665",
         "operation_name": "시군구 생활계 인구현황 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguLvlhPpnSttusInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguLvlhPpnSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,adiviCd,operDt,influxType,amt,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount,popusumcnt,vichysewersyspopu,vichywattanknotpopu,chywattanknotpopu,vichyconflupopu,chysewersyspopu,vichydirtywnotpopu,vichyremovnotpopu,chydirtywnotpopu,chyconflupopu,chyremovnotpopu",
@@ -720,6 +820,8 @@
       {
         "operation_seq": "16666",
         "operation_name": "시군구 생활계 물사용량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguLvlhPpnWatUsageInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguLvlhPpnWatUsageInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,citicounguNm,usewaterHSumCnt,chySewersysUsewaterH,chyConfluUsewaterH,chyDirtywNotUsewaterH,chyWattankNotUsewaterH,chyRemovNotUsewaterH,vichySewersysUsewaterH,vichyConfluUsewaterH,vichyDirtywNotUsewaterH,vichyWattankNotUsewaterH,vichyRemovNotUsewaterH,usewaterOSumCnt,chyUsewaterO,chyNotUsewaterO,vichyUsewaterO,vichyNotUsewaterO,numOfRows,pageNo,totalCount",
@@ -728,6 +830,8 @@
       {
         "operation_seq": "16667",
         "operation_name": "시군구 축산계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguStobrInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguStobrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviCd,breeCnt,farmFamyCnt,breeCnt01,breeCnt02,breeCnt03,breeCnt04,breeCnt05,breeCnt06,breeCnt07,breeCnt08,breeCnt09,breeCnt10,breeCnt11,breeCnt12,courtRuleDiv01,courtRuleDiv02,courtRuleDiv03,personProcWaste01,personProcWaste02,personProcSoomatt01,personProcSoomatt02,personPubProcTp01,personPubProcTp02,personPubProcCnt,personConsgtTreatRuse,personConsgtTreatCnt,personGenerWaste,personGenerSoomatt,numOfRows,pageNo,totalCount",
@@ -736,6 +840,8 @@
       {
         "operation_seq": "16668",
         "operation_name": "시군구 산업계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguIndryInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguIndryInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviCd,totalBizCnt,totalWasteGener,totalWasteDisch,totalBodGener,totalTnGener,totalTpGener,totalBodEmis,totalTnEmis,totalTpEmis,cloproceBizCnt,cloproceWasteGener,cloproceWasteDisch,cloproceBodGener,cloproceTnGener,cloproceTpGener,cloproceBodEmis,cloproceTnEmis,cloproceTpEmis,dirDischBizCnt,dirDischWasteGener,dirDischWasteDisch,dirDischBodGener,dirDischTnGener,dirDischTpGener,dirDischBodEmis,dirDischTnEmis,dirDischTpEmis,pubProcBizCnt,pubProcWasteGener,pubProcWasteDisch,pubProcBodGener,pubProcTnGener,pubProcTpGener,pubProcBodEmis,pubProcTnEmis,pubProcTpEmis,numOfRows,pageNo,totalCount",
@@ -744,6 +850,8 @@
       {
         "operation_seq": "16669",
         "operation_name": "시군구 토지계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguLandInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguLandInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,citicounguNm,landutilzAreaSum,landutilzAreaFields,landutilzAreaPaddies,landutilzAreaOrchard,landutilzAreaPasture,landutilzAreaForestland,landutilzAreaWell,landutilzAreaSaltpan,landutilzAreaEarth,landutilzAreaFacLot,landutilzAreaSchool,landutilzAreaParkingLot,landutilzAreaPetSta,landutilzAreaStorLot,landutilzAreaRoad,landutilzAreaRailway,landutilzAreaLevee,landutilzAreaRiver,landutilzAreaDitch,landutilzAreaOilfat,landutilzAreaFishfa,landutilzAreaWaterSup,landutilzAreaPark,landutilzAreaPtLot,landutilzAreaFunfair,landutilzAreaReligion,landutilzAreaHistoric,landutilzAreaCemetery,landutilzAreaMisArea,numOfRows,pageNo,totalCount",
@@ -752,6 +860,8 @@
       {
         "operation_seq": "16670",
         "operation_name": "시군구 양식계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguAqfmInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguAqfmInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviCd,totalBizCnt,totalFacilArea,totalFeedUseCnt,cageBizCnt,cageFacilArea,cageFeedUseCnt,rwtBizCnt,rwtFacilArea,rwtFeedUseCnt,dffBizCnt,dffFacilArea,dffFeedUseCnt,ewtBizCnt,ewtFacilArea,ewtFeedUseCnt,numOfRows,pageNo,totalCount",
@@ -760,6 +870,8 @@
       {
         "operation_seq": "16671",
         "operation_name": "시군구 매립계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguLanflInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguLanflInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,cityNm,citicounguNm,adiviCd,generCnt,dischCnt,generBod,generCod,generTn,generTp,dischBod,dischCod,dischTn,dischTp,numOfRows,pageNo,totalCount",
@@ -768,6 +880,8 @@
       {
         "operation_seq": "16672",
         "operation_name": "시군구 기타수질오염원 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguOtherWatqlyPollsrcInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguOtherWatqlyPollsrcInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,cityNm,citicounguNm,adiviCd,totalCnt,golfCnt,goldCnt,farmCnt,photoCnt,glassCnt,carCnt,numOfRows,pageNo,totalCount",
@@ -776,6 +890,8 @@
       {
         "operation_seq": "16673",
         "operation_name": "시군구 환경기초시설 기본현황 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguFcltyBassSttusInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguFcltyBassSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,facil_nm,facil_cd",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"처리시설명\",\"처리시설코드\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviCd,fcapPhy,fcapBio,facilHigh,facilSum,operRate,operDays,reuseCnt,reuseLcap,reuseWash,reuseProc,reuseEtc,numOfRows,pageNo,totalCount",
@@ -784,6 +900,8 @@
       {
         "operation_seq": "16674",
         "operation_name": "시군구 환경기초시설 총유입량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguFcltyTotInflwInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguFcltyTotInflwInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,facil_nm,facil_cd",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"처리시설명\",\"처리시설코드\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviCd,operDt,pipeNum,amt,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
@@ -792,6 +910,8 @@
       {
         "operation_seq": "16675",
         "operation_name": "시군구 환경기초시설 관거이송량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguFcltyPipTranfrInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguFcltyPipTranfrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,facil_nm,facil_cd",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"처리시설명\",\"처리시설코드\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviCd,operDt,pipeNum,pipeType,linkProcNm,linkProcCd,amt,bod,cod,ss,tn,tp,bacil,nonProcAmt,numOfRows,pageNo,totalCount",
@@ -800,6 +920,8 @@
       {
         "operation_seq": "16676",
         "operation_name": "시군구 환경기초시설 직접이송량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguFcltyDirtTranfrInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguFcltyDirtTranfrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,facil_nm,facil_cd",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"처리시설명\",\"처리시설코드\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviCd,operDt,influxType,amt,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
@@ -808,13 +930,15 @@
       {
         "operation_seq": "16677",
         "operation_name": "시군구 환경기초시설 방류량 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SigunguStatService/getSigunguFcltyDiscgQyInfo",
+        "endpoint_path": "/1480523/SigunguStatService/getSigunguFcltyDiscgQyInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,facil_nm,facil_cd",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"처리시설명\",\"처리시설코드\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilNm,facilCd,cityNm,citicounguNm,adiviCd,operDt,pipeNum,amtPhy,amtBio,amtHigh,bod,cod,ss,tn,tp,bacil,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"처리시설명\",\"처리시설코드\",\"시도\",\"시군구\",\"행정구역코드\",\"운영일자(월)\",\"방류구분번호\",\"물리적(㎥/일)\",\"유량 생물학적(㎥/일)\",\"유량 고도(㎥/일)\",\"평균_BOD(mg/ℓ)\",\"평균_COD(mg/ℓ)\",\"평균_SS(mg/ℓ)\",\"평균_TN(mg/ℓ)\",\"평균_TP(mg/ℓ)\",\"평균_대장균군수\",\"한 페이지 결과 수\",\"3\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/SigunguStatService/getSigunguLvlhPpnSttusInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -833,6 +957,8 @@
       {
         "operation_seq": "16701",
         "operation_name": "유역별 생활계 인구현황 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnLvlhPpnSttusInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnLvlhPpnSttusInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,unit_area_cd,unit_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,unitareacd,unitareanm,popusumcnt,chybewersyspopu,chyconflupopu,chydirtywnotpopu,chywattanknotpopu,chyremovnotpopu,vichysewersyspopu,vichyconflupopu,vichydirtywnotpopu,vichywattanknotpopu,vichyremovnotpopu,numOfRows,pageNo,totalCount",
@@ -841,6 +967,8 @@
       {
         "operation_seq": "16702",
         "operation_name": "유역별 생활계 물사용량 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnLvlhPpnWatUsageInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnLvlhPpnWatUsageInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,unit_area_cd,unit_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,unitareacd,unitareanm,usewaterhsumcnt,chybewersysusewaterh,chyconfluusewaterh,chydirtywnotusewaterh,chywattanknotusewaterh,chyremovnotusewaterh,vichysewersysusewaterh,vichyconfluusewaterh,vichydirtywnotusewaterh,vichywattanknotusewaterh,vichyremovnotusewaterh,usewaterosumcnt,chyusewatero,chynotusewatero,vichyusewatero,vichynotusewatero,numOfRows,pageNo,totalCount",
@@ -849,6 +977,8 @@
       {
         "operation_seq": "16703",
         "operation_name": "유역별 축산계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnStobrInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnStobrInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,unit_area_cd,unit_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,unitareacd,unitareanm,breecnt,farmfamycnt,breecnt01,breecnt02,breecnt03,breecnt04,breecnt05,breecnt06,breecnt07,breecnt08,breecnt09,breecnt10,breecnt11,breecnt12,courtrulediv01,courtrulediv02,courtrulediv03,personprocwaste01,personprocwaste02,personprocsoomatt01,personprocsoomatt02,personpubproctp01,personpubproctp02,personpubproccnt,personconsgttreatruse,personcocnsgttreatcnt,persongenerwaste,persongenersoomatt,numOfRows,pageNo,totalCount",
@@ -857,6 +987,8 @@
       {
         "operation_seq": "16704",
         "operation_name": "유역별 산업계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnIndryInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnIndryInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,unit_area_cd,unit_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,unitareacd,unitareanm,totalbizcnt,totalwastegener,totalwastedisch,totalbodgener,totaltngener,totaltpgener,totalbodemis,totaltnemis,totaltpemis,cloprocebizcnt,cloprocewastegener,cloprocewastedisch,cloprocebodgener,cloprocetngener,cloprocetpgener,cloprocebodemis,cloprocetnemis,cloprocetpemis,dirdischbizcnt,dirdischwastegener,dirdischwastedisch,dirdischbodgener,dirdischtngener,dirdischtpgener,dirdischbodemis,dirdischtnemis,dirdischtpemis,pubprocbizcnt,pubprocwastegener,pubprocwastedisch,pubprocbodgener,pubproctngener,pubproctpgener,pubprocbodemis,pubproctnemis,pubproctpemis,numOfRows,pageNo,totalCount",
@@ -865,6 +997,8 @@
       {
         "operation_seq": "16705",
         "operation_name": "유역별 토지계 수질오염원 통계정보를 제공한다.",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnLandInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnLandInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startyear,endyear,unitareacd,unitareanm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,unitareacd,unitareanm,landutilzareasum,landutilzareafields,landulandutilzareapaddiestilzareapaddies,landutilzareaolandutilzareaorchardrchard,landutilzareapasture,landutilzareaforestland,landutilzareawell,landutilzareasaltpan,landutilzareaearth,landutilzareafaclot,landutilzareaschool,landutilzareaparkinglot,landutilzareapetsta,landutilzareastorlot,landutilzarearoad,landutilzarearailway,landutilzarealevee,landutilzareariver,landutilzareaditch,landutilzareaoilfat,landutilzareafishfa,landutilzareawatersup,landutilzareapark,landutilzareaptlot,landutilzareafunfair,landutilzareareligion,landutilzareahistoric,landutilzareacemetery,landutilzareamisarea,numOfRows,pageNo,totalCount",
@@ -873,6 +1007,8 @@
       {
         "operation_seq": "16706",
         "operation_name": "유역별 양식계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnAqfmInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnAqfmInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,unit_area_cd,unit_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,unitareacd,unitareanm,totalbizcnt,totalfacilarea,totalfeedusecnt,cagebizcnt,cagefacilarea,cagefeedusecnt,rwtbizcnt,rwtfacilarea,rwtfeedusecnt,dffbizcnt,dfffacilarea,dfffeedusecnt,ewtbizcnt,ewtfacilarea,ewtfeedusecnt,numOfRows,pageNo,totalCount",
@@ -881,6 +1017,8 @@
       {
         "operation_seq": "16707",
         "operation_name": "유역별 매립계 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnLanflInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnLanflInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,unit_area_cd,unit_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,facilnm,unitareacd,unitareanm,genercnt,dischcnt,generbod,genercod,genertn,genertp,dischbod,dischcod,dischtn,dischtp,numOfRows,pageNo,totalCount",
@@ -889,13 +1027,15 @@
       {
         "operation_seq": "16708",
         "operation_name": "유역별 기타수질오염원 통계정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BasnStatService/getBasnOtherWatqlyPollsrcInfo",
+        "endpoint_path": "/1480523/BasnStatService/getBasnOtherWatqlyPollsrcInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,unit_area_cd,unit_area_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"단위유역코드\",\"단위유역명\"",
         "response_params_en": "resultCode,resultMsg,num,year,unitareacd,unitareanm,totacnt,golfcnt,goldcnt,farmcnt,photocnt,glasscnt,carcnt,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"단위유역코드\",\"단위유역명\",\"총계(개소)\",\"골프장\",\"금은판매점의세공시설\",\"농축수산물단순가공시설\",\"사진처리또는X-Ray시설\",\"안경점\",\"운수장비정비시설(폐차장포함)\",\"한 페이지 결과 수\",\"3\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/BasnStatService/getBasnLvlhPpnSttusInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -914,13 +1054,15 @@
       {
         "operation_seq": "16656",
         "operation_name": "토지계 정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/LandService/getLandInfo",
+        "endpoint_path": "/1480523/LandService/getLandInfo",
         "request_params_en": "numOfRows,pageNo,resultType,startYear,endYear,adivi_cd,city_nm,citicoungu_nm,adivi_doung_nm,adivi_ni_nm",
         "request_params_ko": "\"한 페이지 결과 수\",\"페이지번호\",\"결과형식\",\"검색시작년도\",\"검색종료년도\",\"행정구역코드\",\"시도 명\",\"시군구 명\",\"읍면동 명\",\"리 명\"",
         "response_params_en": "resultCode,resultMsg,num,year,adiviCd,cityNm,citicounguNm,adiviDoungNm,adiviNiNm,landutilzAreaSum,landutilzAreaFields,landutilzAreaPaddies,landutilzAreaOrchard,landutilzAreaPasture,landutilzAreaForestland,landutilzAreaWell,landutilzAreaSaltpan,landutilzAreaEarth,landutilzAreaFacLot,landutilzAreaSchool,landutilzAreaParkingLot,landutilzAreaPetSta,landutilzAreaStorLot,landutilzAreaRoad,landutilzAreaRailway,landutilzAreaLevee,landutilzAreaRiver,landutilzAreaDitch,landutilzAreaOilfat,landutilzAreaFishfa,landutilzAreaWaterSup,landutilzAreaPark,landutilzAreaPtLot,landutilzAreaFunfair,landutilzAreaReligion,landutilzAreaHistoric,landutilzAreaCemetery,landutilzAreaMisArea,numOfRows,pageNo,totalCount",
         "response_params_ko": "\"결과코드\",\"결과코드\",\"순번\",\"년도\",\"행정구역코드\",\"시도\",\"시군구\",\"읍면동\",\"리\",\"토지이용면적합계(m2)\",\"토지이용면적전\",\"토지이용면적답\",\"토지이용면적과수원\",\"토지이용면적목장용지\",\"토지이용면적임야\",\"토지이용면적광천지\",\"토지이용면적염전\",\"토지이용면적대지\",\"토지이용면적공장용지\",\"토지이용면적학교용지\",\"토지이용면적주차장\",\"토지이용면적주유소용지\",\"토지이용면적창고용지\",\"토지이용면적도로\",\"토지이용면적철도용지\",\"토지이용면적제방\",\"토지이용면적하천\",\"토지이용면적구거\",\"토지이용면적유지\",\"토지이용면적양어장\",\"토지이용면적수도용지\",\"토지이용면적공원\",\"토지이용면적체육용지\",\"토지이용면적유원지\",\"토지이용면적종교용지\",\"토지이용면적사적지\",\"토지이용면적묘지\",\"토지이용면적잡종지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/LandService/getLandInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -939,6 +1081,8 @@
       {
         "operation_seq": "31757",
         "operation_name": "방사성물질측정망 운영결과 DB",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterQualityService/getRadioActiveMaterList",
+        "endpoint_path": "/1480523/WaterQualityService/getRadioActiveMaterList",
         "request_params_en": "ServiceKey,pageNo,numOfRows,resultType,ptNoList,from_wmyr,to_wmyr,from_wmwk,to_wmwk,wmyrList,wmwkList",
         "request_params_ko": "\"서비스 키\",\"페이지 번호 (기본 값 : 1)\",\"한 페이지 결과 수 (기본 값 : 10)\",\"결과형식(XML/JSON)\",\"측정소 다건 검색시 콤마(,) 로 구분 (예시 : ptNoList=1003A05,1003A74 ) 물환경_코드_코드명 엑셀 파일 참조\",\"검색조건 시작연도\",\"검색조건 종료연도\",\"검색조건 시작회차\",\"검색조건 종료회차\",\"측정년도 다건 검색시 콤마(,)로 구분 (예시 : wmyrList=2014,2015)\",\"측정회차 다건 검색시 콤마(,)로 구분 (예시 : wmwkList=1,2)\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,rn,ptNo,ptNm,wmcymd,act1,act2,act3",
@@ -947,6 +1091,8 @@
       {
         "operation_seq": "31758",
         "operation_name": "토양지하수 먹는물 공동시설 운영결과 DB",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterQualityService/getSgisDrinkWaterList",
+        "endpoint_path": "/1480523/WaterQualityService/getSgisDrinkWaterList",
         "request_params_en": "ServiceKey,pageNo,numOfRows,resultType,yyyy,sido,period,sgg,legacyCodeNo,spotNm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"결과형식(XML/JSON)\",\"복수년도 검색시 콤마(,)로 구분 (예시 : yyyy=2012,2013)\",\"시도 명칭\",\"1/4 , 2/4 , 3/4 , 4/4\",\"시군구 명칭\",\"복수지점코드 검색시 콤마(,)로 구분(예시 : legacyCodeNo=PUB_2969,PUB_2970) 먹는물_코드-코드명 엑셀 파일 참조\",\"지점명\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,rowno,legacyCodeNo,spotNm,spotStdCode,infoCreatInsttNm,clMiddleNm,clSmallNm,doNm,ctyNm,adres,admcode,crdntX,crdntY,ablAt,ablDe,dayAvg,charge,insDate,delYn,office,officeTel,buildingNo,locJibun,commt,yyyy,period,inspCheck,unInspDesc,acceptYn,suit,unsuit,itemGenbaclow,itemGenbacmid,itemTotbac,itemBac,itemFestr,itemBranfungus,itemGrgungus,itemSalmol,itemSegel,itemSulfungus,itemYersinia,itemPb,itemF,itemGas,itemSe,itemHg,itemCn,itemCr6,itemNo3am,itemNo3n,itemCd,itemBoron,itemBro3,itemPhenol,itemDiazn,itemParat,itemPenitro,itemCarbaryl,itemTcet,itemTece,itemTce,itemDcm,itemBenzene,itemToluene,itemEtilben,itemXylene,itemDce,itemCcl4,itemDbcp,itemC4h8o2,itemGradient,itemKmn,itemSmell,itemColor,itemCu,itemAbs,itemPh,itemZn,itemCl,itemFe,itemMn,itemMuddy,itemSo42,itemAl,inspRst,failDesc,sampDate",
@@ -955,6 +1101,8 @@
       {
         "operation_seq": "31759",
         "operation_name": "물환경 수질측정망 운영결과 DB",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterQualityService/getWaterMeasuringList",
+        "endpoint_path": "/1480523/WaterQualityService/getWaterMeasuringList",
         "request_params_en": "ServiceKey,pageNo,numOfRows,resultType,ptNoList,wmyrList,wmodList",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지 번호 (기본 값 : 1)\",\"페이지 크기 (기본 값 : 10)\",\"결과형식(XML/JSON)\",\"측정소 다건 검색시 콤마(,) 로 구분 (예시 : ptNoList=3008A40,2012F50 ) 물환경_코드_코드명 엑셀 파일 참조\",\"측정년도 다건 검색시 콤마(,)로 구분 (예시 : wmyrList=2012,2013)\",\"측정월 다건 검색시 콤마(,)로 구분 (예시 : wmodList=01,02,03) (1~9월까지는 ‘01’~’09’로 표시).\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,rowno,ptNo,ptNm,addr,orgNm,wmyr,wmod,wmwk,lonDgr,lonMin,lonSec,latDgr,latMin,latSec,wmcymd,itemLvl,itemAmnt,itemTemp,itemPh,itemDoc,itemBod,itemCod,itemSs,itemTcoli,itemTn,itemTp,itemCd,itemCn,itemPb,itemCr6,itemAs,itemHg,itemCu,itemAbs,itemPcb,itemOp,itemMn,itemTrans,itemCloa,itemCl,itemZn,itemCr,itemFe,itemPhenol,itemNhex,itemEc,itemTce,itemPce,itemNo3n,itemNh3n,itemEcoli,itemPop,itemDtn,itemDtp,itemFl,itemCol,itemAlgol,itemCcl4,itemDceth,itemDcm,itemBenzene,itemChcl3,itemToc,itemDehp,itemAntimon,itemDiox,itemHcho,itemHcb,itemNi,itemBa,itemSe,wmdep",
@@ -963,6 +1111,8 @@
       {
         "operation_seq": "31760",
         "operation_name": "수질자동측정망 운영결과 DB",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterQualityService/getRealTimeWaterQualityList",
+        "endpoint_path": "/1480523/WaterQualityService/getRealTimeWaterQualityList",
         "request_params_en": "ServiceKey,pageNo,numOfRows,resultType,siteId,startDate,endDate",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호 (기본 값 : 1)\",\"한 페이지 결과 수 (기본 값 : 10)\",\"결과형식 ( XML/JSON )\",\"측정소 다건 조회 가능. 측정소 코드는 실시간수질_코드-코드명 엑셀파일 참조\",\"yyyyMMddHHmmss 형식으로 14자리가 들어가며 시는 24시형태로 표시 (startDate와 endDate는 같이 쓰여야 함)\",\"yyyyMMddHHmmss 형식으로 14자리가 들어가며 시는 24시형태로 표시 (startDate와 endDate는 같이 쓰여야 함)\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,rowno,siteId,siteName,msrDate,m01,m02,m03,m04,m05,m06,m07,m08,m09,m10,m11,m12,m13,m14,m15,m16,m17,m18,m19,m20,m21,m22,m23,m24,m25,m26,m27,m28,m29,m30,m31,m32,m33,m34,m35,m36,m37,m38,m39,m40,m41,m42,m43,m44,m45,m46,m47,m48,m49,m50,m51,m52,m53,m54,m55,m56,m57,m58,m59,m60,m61,m62,m63,m64,m65,m66,m67,m68,m69,m70,m71,m72,m73,m74,m75,m76,m77,m78,m79,m80,m81,m82,m83,m84,m85,m86,m87,m88,m89,m90,m91,m92,m93,m94,m95,m96,m97,m98,m99,m100",
@@ -971,38 +1121,15 @@
       {
         "operation_seq": "31761",
         "operation_name": "물환경 수질측정망 운영결과 월평균 DB",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterQualityService/getWaterMeasuringListMavg",
+        "endpoint_path": "/1480523/WaterQualityService/getWaterMeasuringListMavg",
         "request_params_en": "ServiceKey,pageNo,numOfRows,resultType,ptNoList,wmyrList,wmodList",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지 번호 (기본 값 : 1)\",\"페이지 크기 (기본 값 : 10)\",\"결과형식(XML/JSON)\",\"측정소 다건 검색시 콤마(,) 로 구분 (예시 : ptNoList=3008A40,2012F50 ) 물환경_코드_코드명 엑셀 파일 참조\",\"측정년도 다건 검색시 콤마(,)로 구분 (예시 : wmyrList=2012,2013)\",\"측정월 다건 검색시 콤마(,)로 구분 (예시 : wmodList=01,02,03) (1~9월까지는 ‘01’~’09’로 표시).\"",
         "response_params_en": "resultCode,resultMsg,numOfRows,pageNo,totalCount,rowno,ptNo,ptNm,wmyr,wmod,itemAmnt,itemTemp,itemPh,itemDoc,itemBod,itemCod,itemSs,itemTcoli,itemTn,itemTp,itemCd,itemCn,itemPb,itemCr6,itemAs,itemHg,itemCu,itemAbs,itemPcb,itemOp,itemMn,itemTrans,itemCloa,itemCl,itemZn,itemCr,itemFe,itemPhenol,itemNhex,itemEc,itemTce,itemNo3n,itemNh3n,itemEcoli,itemPop,itemDtn,itemDtp,itemFl,itemCol,itemCcl4,itemDceth,itemDcm,itemBenzene,itemChcl3,itemToc,itemDehp,itemAntimon,itemAntimon,itemHcho,itemHcb,itemNi,itemBa,itemSe",
         "response_params_ko": "\"결과코드\",\"결과메시지\",\"한 페이지 결과 수\",\"페이지번호\",\"전체 결과 수\",\"행번호\",\"조사지점코드\",\"조사지점명\",\"측정년도\",\"측정월\",\"(단위 : ㎥/sec)\",\"(단위 : ℃)\",\"(단위 : -)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : 총대장균군수/100㎖)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : 분원성대장균군수/100㎖)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : 도)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\",\"(단위 : ㎎/L)\""
       }
     ],
-    "endpoint_path": "",
-    "required_params": [],
-    "optional_params": []
-  },
-  {
-    "id": "15116497",
-    "title": "기후에너지환경부 국립환경과학원_환경위성자료 조회서비스",
-    "description": "환경위성 Open-API는 환경위성(GEMS) Data, Image 자료를 이용하여 공공 및 민간 등에서 자료를 편리하게 활용할 수 있도록 공개한 인터페이스입니다. 사용자는 이를 활용하여 웹 구축, 모바일 어플리케이션 개발 등에 활용할 수 있습니다.",
-    "category": "환경기상",
-    "keywords": "환경위성,위성자료,api",
-    "organization": "기후에너지환경부 국립환경과학원",
-    "org_cd": "1482021",
-    "apply_url": "https://www.data.go.kr/data/15116497/openapi.do",
-    "meta_url": "https://www.data.go.kr/catalog/15116497/openapi.json",
-    "data_format": "JSON+XML",
-    "operations": [
-      {
-        "operation_seq": "None",
-        "operation_name": null,
-        "request_params_en": null,
-        "request_params_ko": null,
-        "response_params_en": null,
-        "response_params_ko": null
-      }
-    ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/WaterQualityService/getRadioActiveMaterList",
     "required_params": [],
     "optional_params": []
   },
@@ -1021,13 +1148,15 @@
       {
         "operation_seq": "54890",
         "operation_name": "전기차 1회충전주행거리 인증정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/KencisEV/getEVCert",
+        "endpoint_path": "/1480523/KencisEV/getEVCert",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,gubun,certiDate",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호 (기본 값 : 1)\",\"한 페이지 결과 수 (기본 값 : 10)\",\"결과형식 (XML)\",\"제조사구분 (1 : 수입제작차, 2 : 국내제작차, 기본 값 : 2)\",\"인증년도\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/KencisEV/getEVCert",
     "required_params": [],
     "optional_params": []
   },
@@ -1046,13 +1175,15 @@
       {
         "operation_seq": "56964",
         "operation_name": "조류경보제 측정결과조회",
+        "operation_url": "http://apis.data.go.kr/1480523/nieragainstalgae/algaePreMeasure",
+        "endpoint_path": "/1480523/nieragainstalgae/algaePreMeasure",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,ptNoList,wmyrList,wmodList",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"결과형식\",\"검색조건 기관\",\"검색조건 연도( 다중 검색시 2022,2023로 사용)\",\"검색조건 월( 다중 검색시 01,02,03로 사용)\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/nieragainstalgae/algaePreMeasure",
     "required_params": [],
     "optional_params": []
   },
@@ -1071,13 +1202,15 @@
       {
         "operation_seq": "60088",
         "operation_name": "자동차 환경인증 신청 현황(월별건수) 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/KencisCertAplySts/getCertAplySts",
+        "endpoint_path": "/1480523/KencisCertAplySts/getCertAplySts",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,certAplyYear",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"결과형식\",\"인증신청년도\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/KencisCertAplySts/getCertAplySts",
     "required_params": [],
     "optional_params": []
   },
@@ -1096,13 +1229,15 @@
       {
         "operation_seq": "60089",
         "operation_name": "무공해차 환경인증 신청 현황(연도별건수) 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/KencisFcevCertSts/getFcevCertSts",
+        "endpoint_path": "/1480523/KencisFcevCertSts/getFcevCertSts",
         "request_params_en": "serviceKey,pageNo,numOfRows,resultType,certAplyYear",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"결과형식\",\"인증신청년도\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/KencisFcevCertSts/getFcevCertSts",
     "required_params": [],
     "optional_params": []
   },
@@ -1121,6 +1256,8 @@
       {
         "operation_seq": "61882",
         "operation_name": "연돌위치WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AirqualityService/getStackStdrWFS",
+        "endpoint_path": "/1480523/AirqualityService/getStackStdrWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"반환되어야 할 피처의 기하에 사용되어야 할 WFS가 지원하는 SRS\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름.\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,STACK_NM,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT,IVSTG_GB,IVSTG_SPOT",
@@ -1129,6 +1266,8 @@
       {
         "operation_seq": "61883",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AirqualityService/getIvstg",
+        "endpoint_path": "/1480523/AirqualityService/getIvstg",
         "request_params_en": "ServiceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1137,6 +1276,8 @@
       {
         "operation_seq": "61884",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AirqualityService/getIvstgWFS",
+        "endpoint_path": "/1480523/AirqualityService/getIvstgWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"\t반환되어야 할 피처의 기하에 사용되어야 할 WFS가 지원하는 SRS\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름. 응답 변수\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1145,6 +1286,8 @@
       {
         "operation_seq": "61885",
         "operation_name": "연돌위치WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AirqualityService/getStackStdrWMS",
+        "endpoint_path": "/1480523/AirqualityService/getStackStdrWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
@@ -1153,6 +1296,8 @@
       {
         "operation_seq": "61886",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AirqualityService/getIvstgWMS",
+        "endpoint_path": "/1480523/AirqualityService/getIvstgWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
@@ -1161,6 +1306,8 @@
       {
         "operation_seq": "61887",
         "operation_name": "연돌기준속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AirqualityService/getStackStdr",
+        "endpoint_path": "/1480523/AirqualityService/getStackStdr",
         "request_params_en": "ServiceKey,mgtNo,stackNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"사업코드내의 연돌명\",\"응답받을 타입\"",
         "response_params_en": "header,body",
@@ -1169,13 +1316,15 @@
       {
         "operation_seq": "61888",
         "operation_name": "예측속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/AirqualityService/getPredict",
+        "endpoint_path": "/1480523/AirqualityService/getPredict",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/AirqualityService/getStackStdrWFS",
     "required_params": [],
     "optional_params": []
   },
@@ -1194,13 +1343,15 @@
       {
         "operation_seq": "61634",
         "operation_name": "온실가스정보조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GreenhouseGasService/getInfo",
+        "endpoint_path": "/1480523/GreenhouseGasService/getInfo",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/GreenhouseGasService/getInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -1219,6 +1370,8 @@
       {
         "operation_seq": "61746",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FoulsmellService/getIvstg",
+        "endpoint_path": "/1480523/FoulsmellService/getIvstg",
         "request_params_en": "ServiceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1227,6 +1380,8 @@
       {
         "operation_seq": "61747",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FoulsmellService/getIvstgWFS",
+        "endpoint_path": "/1480523/FoulsmellService/getIvstgWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"반환되어야 할 피처의 기하에 사용되어야 할 WFS가 지원하는 SRS\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름.\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1235,6 +1390,8 @@
       {
         "operation_seq": "61748",
         "operation_name": "예측속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FoulsmellService/getPredict",
+        "endpoint_path": "/1480523/FoulsmellService/getPredict",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1243,13 +1400,15 @@
       {
         "operation_seq": "61749",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FoulsmellService/getIvstgWMS",
+        "endpoint_path": "/1480523/FoulsmellService/getIvstgWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
         "response_params_ko": null
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/FoulsmellService/getIvstg",
     "required_params": [],
     "optional_params": []
   },
@@ -1268,13 +1427,15 @@
       {
         "operation_seq": "61808",
         "operation_name": "위생공중보건속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SntPblhService/getInfo",
+        "endpoint_path": "/1480523/SntPblhService/getInfo",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/SntPblhService/getInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -1293,6 +1454,8 @@
       {
         "operation_seq": "61833",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityServices/getIvstgWFS",
+        "endpoint_path": "/1480523/WaterqualityServices/getIvstgWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"반환되어야 할 피처의 기하에 사용되어야 할 WFS가 지원하는 SRS\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름.\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1301,6 +1464,8 @@
       {
         "operation_seq": "61834",
         "operation_name": "개요속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityServices/getInfo",
+        "endpoint_path": "/1480523/WaterqualityServices/getInfo",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1309,6 +1474,8 @@
       {
         "operation_seq": "61835",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityServices/getIvstg",
+        "endpoint_path": "/1480523/WaterqualityServices/getIvstg",
         "request_params_en": "ServiceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1317,6 +1484,8 @@
       {
         "operation_seq": "61836",
         "operation_name": "용수량속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityServices/getWsp",
+        "endpoint_path": "/1480523/WaterqualityServices/getWsp",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1325,13 +1494,15 @@
       {
         "operation_seq": "61837",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityServices/getIvstgWMS",
+        "endpoint_path": "/1480523/WaterqualityServices/getIvstgWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"\t반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
         "response_params_ko": null
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/WaterqualityServices/getIvstgWFS",
     "required_params": [],
     "optional_params": []
   },
@@ -1350,6 +1521,8 @@
       {
         "operation_seq": "61794",
         "operation_name": "농약조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityAgchmService/getWAIvstgWFS",
+        "endpoint_path": "/1480523/WaterqualityAgchmService/getWAIvstgWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표체계\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1358,6 +1531,8 @@
       {
         "operation_seq": "61795",
         "operation_name": "농약조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityAgchmService/getWAIvstg",
+        "endpoint_path": "/1480523/WaterqualityAgchmService/getWAIvstg",
         "request_params_en": "ServiceKey,type,mgtNo",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"응답받을 xml/json 타입\",\"환경영향평가 사업코드\"",
         "response_params_en": "header,body",
@@ -1366,13 +1541,15 @@
       {
         "operation_seq": "61796",
         "operation_name": "농약조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/WaterqualityAgchmService/getWAIvstgWMS",
+        "endpoint_path": "/1480523/WaterqualityAgchmService/getWAIvstgWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. \",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
         "response_params_ko": null
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/WaterqualityAgchmService/getWAIvstgWFS",
     "required_params": [],
     "optional_params": []
   },
@@ -1391,6 +1568,8 @@
       {
         "operation_seq": "61806",
         "operation_name": "하천사업속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/HydraulicsService/getRiver",
+        "endpoint_path": "/1480523/HydraulicsService/getRiver",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1399,13 +1578,15 @@
       {
         "operation_seq": "61807",
         "operation_name": "면적사업속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/HydraulicsService/getArea",
+        "endpoint_path": "/1480523/HydraulicsService/getArea",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/HydraulicsService/getRiver",
     "required_params": [],
     "optional_params": []
   },
@@ -1424,6 +1605,8 @@
       {
         "operation_seq": "61907",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/MaritimeService/getIvstg",
+        "endpoint_path": "/1480523/MaritimeService/getIvstg",
         "request_params_en": "serviceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1432,6 +1615,8 @@
       {
         "operation_seq": "61908",
         "operation_name": "동식물속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/MaritimeService/getAmplt",
+        "endpoint_path": "/1480523/MaritimeService/getAmplt",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1440,6 +1625,8 @@
       {
         "operation_seq": "61909",
         "operation_name": "적용모델속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/MaritimeService/getModel",
+        "endpoint_path": "/1480523/MaritimeService/getModel",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답타입\"",
         "response_params_en": "header,body",
@@ -1448,6 +1635,8 @@
       {
         "operation_seq": "61910",
         "operation_name": "동식물명속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/MaritimeService/getAmpltNm",
+        "endpoint_path": "/1480523/MaritimeService/getAmpltNm",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1456,6 +1645,8 @@
       {
         "operation_seq": "61911",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/MaritimeService/getIvstgWFS",
+        "endpoint_path": "/1480523/MaritimeService/getIvstgWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표체계\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1464,13 +1655,15 @@
       {
         "operation_seq": "61912",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/MaritimeService/getIvstgWMS",
+        "endpoint_path": "/1480523/MaritimeService/getIvstgWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
         "response_params_ko": null
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/MaritimeService/getIvstg",
     "required_params": [],
     "optional_params": []
   },
@@ -1489,6 +1682,8 @@
       {
         "operation_seq": "61791",
         "operation_name": "용도지역속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/LandUseService/getSpfc",
+        "endpoint_path": "/1480523/LandUseService/getSpfc",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1497,6 +1692,8 @@
       {
         "operation_seq": "61792",
         "operation_name": "지목속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/LandUseService/getCategory",
+        "endpoint_path": "/1480523/LandUseService/getCategory",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1505,13 +1702,15 @@
       {
         "operation_seq": "61793",
         "operation_name": "개요속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/LandUseService/getInfo",
+        "endpoint_path": "/1480523/LandUseService/getInfo",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/LandUseService/getSpfc",
     "required_params": [],
     "optional_params": []
   },
@@ -1530,6 +1729,8 @@
       {
         "operation_seq": "61778",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SoilService/getInfoWMS",
+        "endpoint_path": "/1480523/SoilService/getInfoWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. \",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
@@ -1538,6 +1739,8 @@
       {
         "operation_seq": "61779",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SoilService/getInfoWFS",
+        "endpoint_path": "/1480523/SoilService/getInfoWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표체계\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1546,13 +1749,15 @@
       {
         "operation_seq": "61780",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/SoilService/getInfo",
+        "endpoint_path": "/1480523/SoilService/getInfo",
         "request_params_en": "ServiceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/SoilService/getInfoWMS",
     "required_params": [],
     "optional_params": []
   },
@@ -1571,6 +1776,8 @@
       {
         "operation_seq": "61766",
         "operation_name": "능선축속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getRidge",
+        "endpoint_path": "/1480523/GeologicalService/getRidge",
         "request_params_en": "serviceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1579,6 +1786,8 @@
       {
         "operation_seq": "61767",
         "operation_name": "지층속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getSlr",
+        "endpoint_path": "/1480523/GeologicalService/getSlr",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1587,6 +1796,8 @@
       {
         "operation_seq": "61768",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getIvstgWFS",
+        "endpoint_path": "/1480523/GeologicalService/getIvstgWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표체계\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1595,6 +1806,8 @@
       {
         "operation_seq": "61769",
         "operation_name": "광산위치WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getMineWFS",
+        "endpoint_path": "/1480523/GeologicalService/getMineWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표체계\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,MINE_NM,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT,IVSTG_SPOT",
@@ -1603,6 +1816,8 @@
       {
         "operation_seq": "61770",
         "operation_name": "개요속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getInfo",
+        "endpoint_path": "/1480523/GeologicalService/getInfo",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1611,6 +1826,8 @@
       {
         "operation_seq": "61771",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getIvstg",
+        "endpoint_path": "/1480523/GeologicalService/getIvstg",
         "request_params_en": "ServiceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1619,6 +1836,8 @@
       {
         "operation_seq": "61772",
         "operation_name": "광산속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getMine",
+        "endpoint_path": "/1480523/GeologicalService/getMine",
         "request_params_en": "ServiceKey,mgtNo,mineNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"사업코드내의 광산명\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1627,6 +1846,8 @@
       {
         "operation_seq": "61773",
         "operation_name": "지질도속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getNtrfs",
+        "endpoint_path": "/1480523/GeologicalService/getNtrfs",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1635,6 +1856,8 @@
       {
         "operation_seq": "61774",
         "operation_name": "표고속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getAl",
+        "endpoint_path": "/1480523/GeologicalService/getAl",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1643,6 +1866,8 @@
       {
         "operation_seq": "61775",
         "operation_name": "경사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getSlt",
+        "endpoint_path": "/1480523/GeologicalService/getSlt",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1651,6 +1876,8 @@
       {
         "operation_seq": "61776",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getIvstgWMS",
+        "endpoint_path": "/1480523/GeologicalService/getIvstgWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
@@ -1659,13 +1886,15 @@
       {
         "operation_seq": "61777",
         "operation_name": "광산위치WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/GeologicalService/getMineWMS",
+        "endpoint_path": "/1480523/GeologicalService/getMineWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
         "response_params_ko": null
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/GeologicalService/getRidge",
     "required_params": [],
     "optional_params": []
   },
@@ -1684,6 +1913,8 @@
       {
         "operation_seq": "61761",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FlorafaunaService/getIvstgWFS",
+        "endpoint_path": "/1480523/FlorafaunaService/getIvstgWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표체계\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1692,6 +1923,8 @@
       {
         "operation_seq": "61762",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FlorafaunaService/getIvstg",
+        "endpoint_path": "/1480523/FlorafaunaService/getIvstg",
         "request_params_en": "ServiceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1700,6 +1933,8 @@
       {
         "operation_seq": "61763",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FlorafaunaService/getIvstgWMS",
+        "endpoint_path": "/1480523/FlorafaunaService/getIvstgWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
@@ -1708,6 +1943,8 @@
       {
         "operation_seq": "61764",
         "operation_name": "조사범위속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FlorafaunaService/getScope",
+        "endpoint_path": "/1480523/FlorafaunaService/getScope",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1716,13 +1953,15 @@
       {
         "operation_seq": "61765",
         "operation_name": "녹지자연도속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/FlorafaunaService/getGreen",
+        "endpoint_path": "/1480523/FlorafaunaService/getGreen",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/FlorafaunaService/getIvstgWFS",
     "required_params": [],
     "optional_params": []
   },
@@ -1741,13 +1980,15 @@
       {
         "operation_seq": "61628",
         "operation_name": "친환경적자원순환속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EcocycleService/getInfo",
+        "endpoint_path": "/1480523/EcocycleService/getInfo",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/EcocycleService/getInfo",
     "required_params": [],
     "optional_params": []
   },
@@ -1766,6 +2007,8 @@
       {
         "operation_seq": "61629",
         "operation_name": "예측속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/PopulationService/getPredict",
+        "endpoint_path": "/1480523/PopulationService/getPredict",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1774,13 +2017,15 @@
       {
         "operation_seq": "61630",
         "operation_name": "조사속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/PopulationService/getIvstg",
+        "endpoint_path": "/1480523/PopulationService/getIvstg",
         "request_params_en": "ServiceKey,mgtNo,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/PopulationService/getPredict",
     "required_params": [],
     "optional_params": []
   },
@@ -1799,6 +2044,8 @@
       {
         "operation_seq": "61936",
         "operation_name": "조사지점WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/NoiseVibrationService/getInfoWFS",
+        "endpoint_path": "/1480523/NoiseVibrationService/getInfoWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표체계\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,IVSTG_GB,IVSTG_SPOT,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT,IVSTG_DT",
@@ -1807,6 +2054,8 @@
       {
         "operation_seq": "61937",
         "operation_name": "소음진동속성조회",
+        "operation_url": "http://apis.data.go.kr/1480523/NoiseVibrationService/getInfo",
+        "endpoint_path": "/1480523/NoiseVibrationService/getInfo",
         "request_params_en": "ServiceKey,mgtNo,ivstgSpotNm,type",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 사업코드\",\"조사지점의 이름\",\"응답받을 xml/json 타입\"",
         "response_params_en": "header,body",
@@ -1815,13 +2064,15 @@
       {
         "operation_seq": "61938",
         "operation_name": "조사지점WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/NoiseVibrationService/getInfoWMS",
+        "endpoint_path": "/1480523/NoiseVibrationService/getInfoWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
         "response_params_ko": null
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/NoiseVibrationService/getInfoWFS",
     "required_params": [],
     "optional_params": []
   },
@@ -1840,6 +2091,8 @@
       {
         "operation_seq": "61735",
         "operation_name": "사업구역WFS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BsnsAreaService/getInfoWFS",
+        "endpoint_path": "/1480523/BsnsAreaService/getInfoWFS",
         "request_params_en": "ServiceKey,srsName,maxFeatures,resultType,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"반환되어야 할 피처의 기하에 사용되어야 할 WFS가 지원하는 SRS\",\"요청에 대한 응답으로 WFS가 반환해야하는 피처의 최대 값\",\"요청에 대하여 WFS가 어떻게 응답할 것인지 정의. results 값은 요청된 모든 피처를 포함하는 완전한 응답이 생성되어야 함을 나타내며, hits 값은 피처의 개수만이 반환되어야 함을 의미\",\"좌표로 이루어진 사각형 안에 담겨 있는 (또는 부분적으로 걸쳐 있는) 피처를 검색. 좌표 순서는 사용되는 좌표 시스템을 따름.\"",
         "response_params_en": "the_geom,OBJECTID,MGTNO,BSNS_OD,BSNS_NM,OPERT_MTH,USE_YN,SHAPE_Leng,SHAPE_Area,RGD_DT,MODI_DT",
@@ -1848,13 +2101,15 @@
       {
         "operation_seq": "61736",
         "operation_name": "사업구역WMS조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BsnsAreaService/getInfoWMS",
+        "endpoint_path": "/1480523/BsnsAreaService/getInfoWMS",
         "request_params_en": "ServiceKey,srs,format,transparent,width,height,bbox",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"좌표 체계를 나타냅니다. 현재 EPSG:5179 좌표계를 지원합니다.\",\"반환 이미지 형식. png나 jpeg(jpg), gif 이미지 포맷을 지원\",\"반환 이미지 배경의 투명 여부\",\"반환 이미지의 너비(픽셀)\",\"반환 이미지의 높이(픽셀)\",\"크기(extent)를 정의하는 범위(bounding box). 값은 srs 좌표체계 형식에 맞춰 minx,miny,maxx,maxy 를 입력\"",
         "response_params_en": null,
         "response_params_ko": null
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/BsnsAreaService/getInfoWFS",
     "required_params": [],
     "optional_params": []
   },
@@ -1873,6 +2128,8 @@
       {
         "operation_seq": "61913",
         "operation_name": "협의현황 상세 진행 현황 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssSttusDscssIngDetailInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssSttusDscssIngDetailInfoInqire",
         "request_params_en": "serviceKey,pageNo,numOfRows,eiaCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"환경영향평가 코드\"",
         "response_params_en": "header,body",
@@ -1881,6 +2138,8 @@
       {
         "operation_seq": "61914",
         "operation_name": "협의현황 상세 정보를 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssSttusDscssOpinionDetailInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssSttusDscssOpinionDetailInfoInqire",
         "request_params_en": "serviceKey,eiaCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 코드\"",
         "response_params_en": "header,body",
@@ -1889,6 +2148,8 @@
       {
         "operation_seq": "61915",
         "operation_name": "협의현황 사업 목록 정보를 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssBsnsListInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssBsnsListInfoInqire",
         "request_params_en": "serviceKey,pageNo,numOfRows,searchStep1,searchStep2,searchOrgan,searchText",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"A0:초안 B0:본안 C:보완 D0:협의내용통보 H:변경협의본안 J:변경협의보안 L:변경협의\",\"10 : 보안요청 20 : 접수 30 : 검토의뢰 40 : 검토결과접수 50 : 반려 60 : 취하 99 : 검토의견회신\",\"ME:환경부 HG:한강유역환경청 ND:낙동강유역환경청 GG:금강유역환경청 YS:영산강유역환경청 WJ:원주지방환경청 DG:대구지방환경청 JJ:새만금지방환경청\",\"사업명 검색어\"",
         "response_params_en": "header,body",
@@ -1897,13 +2158,15 @@
       {
         "operation_seq": "61916",
         "operation_name": "협의현황 상세 변경협의 진행현황 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssSttusDscssChngIngDetailInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssSttusDscssChngIngDetailInfoInqire",
         "request_params_en": "serviceKey,eiaCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 코드\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/EnvrnAffcEvlDscssSttusInfoInqireService/getDscssSttusDscssIngDetailInfoInqire",
     "required_params": [],
     "optional_params": []
   },
@@ -1922,6 +2185,8 @@
       {
         "operation_seq": "61893",
         "operation_name": "사업/전략/소규모 협의사업 상세 협의 진행",
+        "operation_url": "http://apis.data.go.kr/1480523/BeffatStrtgySmallScaleDscssSttusInfoInqireService/getBsnsStrtgySmallScaleDscssBsnsDetailIngInfoInqire",
+        "endpoint_path": "/1480523/BeffatStrtgySmallScaleDscssSttusInfoInqireService/getBsnsStrtgySmallScaleDscssBsnsDetailIngInfoInqire",
         "request_params_en": "serviceKey,perCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"사전환경성검토코드\"",
         "response_params_en": "header,body",
@@ -1930,6 +2195,8 @@
       {
         "operation_seq": "61894",
         "operation_name": "사업/전략/소규모 협의목록 정보를 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BeffatStrtgySmallScaleDscssSttusInfoInqireService/getBsnsStrtgySmallScaleDscssListInfoInqire",
+        "endpoint_path": "/1480523/BeffatStrtgySmallScaleDscssSttusInfoInqireService/getBsnsStrtgySmallScaleDscssListInfoInqire",
         "request_params_en": "serviceKey,pageNo,numOfRows,pressGubn,searchStep1,searchStep2,searchOrgan,searchText",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"S : 전략 M : 소규모 Null : 사전\",\"A0 : 검토서초안 A1 : 검토서 본안 B : 보완 D0 : 협의의견 통보\",\"1 : 접수 2: 검토의뢰 3: 검토결과접수 4: 검토의견회신\",\"협의기관\",\"사업명검색\"",
         "response_params_en": "header,body",
@@ -1938,13 +2205,15 @@
       {
         "operation_seq": "61895",
         "operation_name": "사업/전략/소규모 협의사업 상세 정보를 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/BeffatStrtgySmallScaleDscssSttusInfoInqireService/getBsnsStrtgySmallScaleDscssBsnsDetailInfoInqire",
+        "endpoint_path": "/1480523/BeffatStrtgySmallScaleDscssSttusInfoInqireService/getBsnsStrtgySmallScaleDscssBsnsDetailInfoInqire",
         "request_params_en": "serviceKey,perCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"사전환경성검토코드\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/BeffatStrtgySmallScaleDscssSttusInfoInqireService/getBsnsStrtgySmallScaleDscssBsnsDetailIngInfoInqire",
     "required_params": [],
     "optional_params": []
   },
@@ -1963,6 +2232,8 @@
       {
         "operation_seq": "61896",
         "operation_name": "초안공람 전략환경영향평가 목록 정보를 조",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getStrategyDraftPblancDsplayListInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getStrategyDraftPblancDsplayListInfoInqire",
         "request_params_en": "serviceKey,pageNo,numOfRows,searchOrgan,searchSd,searchValue,searchText",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"ME:환경부 HG:한강유역환경청 ND: 낙동강유역환경청 GG: 금강유역환경청 YS: 영산강유역환경청 WJ: 원주지방환경청 DG: 대구지방환경청 JJ: 전북지방환경청\",\"11 서울특별시 26 부산광역시 27 대구광역시 28 인천광역시 29 광주광역시 30 대전광역시 31 울산광역시 41 경기도 42 강원도 43 충청북도 44 충청남도 45 전라북도 46 전라남도 47 경상북도 48 경상남도 49 제주도\",\"1: 사업명 2: 사업시행자 3: 승인기관\",\"검색어\"",
         "response_params_en": "header,body",
@@ -1971,6 +2242,8 @@
       {
         "operation_seq": "61897",
         "operation_name": "초안공람 전략환경영향평가 상세 정보",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getStrategyDraftPblancDsplaybtntOpinionDetailInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getStrategyDraftPblancDsplaybtntOpinionDetailInfoInqire",
         "request_params_en": "serviceKey,perCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"사전환경성검토 코드\"",
         "response_params_en": "header,body",
@@ -1979,6 +2252,8 @@
       {
         "operation_seq": "61898",
         "operation_name": "초안공람 환경영향평가 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getDraftPblancDsplayListInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getDraftPblancDsplayListInfoInqire",
         "request_params_en": "serviceKey,pageNo,numOfRows,bizGubn,searchOrgan,searchValue,searchText,searchSdNm",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"A:도시의 개발 B:산업입지및산업단지의 조성 C:에너지개발 D:항만건설 E:도로의 건설 F:수자원의 개발 G:철도(도시철도 포함)의 건설 H:공항의 건설 I:하천의 이용 및 개발 J:개간 및 공유수면의 매립 K:관광단지의 개발 L:산지의 개발 M:특정지역의 개발 N:체육시설의 설치 O:폐기물처리시설 및 분뇨처리시설의 설치 P:국방군사시설의 설치 Q:토석모래자갈광물 등의 채취 Z:기타\",\"ME:환경부 HG:한강유역환경청 ND:낙동강유역환경청 GG:금강유역환경청 YS:영산강유역환경청 WJ:원주지방환경청 DG:대구지방환경청 JJ:새만금지방환경청\",\"1:사업명 2:사업시행자 3:승인기관\",\"검색어\",\"시도명\"",
         "response_params_en": "header,body",
@@ -1987,13 +2262,15 @@
       {
         "operation_seq": "61899",
         "operation_name": "초안공람 환경영향평가 상세 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getDraftPblancDsplaybtntOpinionDetailInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getDraftPblancDsplaybtntOpinionDetailInfoInqire",
         "request_params_en": "serviceKey,eiaCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 코드\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/EnvrnAffcEvlDraftDsplayInfoInqireService/getStrategyDraftPblancDsplayListInfoInqire",
     "required_params": [],
     "optional_params": []
   },
@@ -2012,13 +2289,15 @@
       {
         "operation_seq": "61900",
         "operation_name": "환경영향평가서 (사업지, 면)정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlBsnsInfoInqireService/getBsnsPlaceLnMyeonInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlBsnsInfoInqireService/getBsnsPlaceLnMyeonInfoInqire",
         "request_params_en": "serviceKey,gubun,centerX,centerY,distance,numOfRows,pageNo",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"1 : 영향평가 사업지_선 2: 영향평가 사업지_면 3 : 멸종위기동물상_점 4: 멸종위기동물상_선 5: 멸종위기동물상_면 6: 멸종위기식물상_점 7: 멸종위기식물상_면 8: 대기질_점 9: 해양저질 10 : 해양수질 11 : 지표수질 12: 지하수질 13:토양질 4: 멸종위기동물상_선 15: 진동\",\"X 좌표\",\"Y 좌표\",\"거리 반경\",\"한 페이지 결과 수\",\"페이지 번호\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/EnvrnAffcEvlBsnsInfoInqireService/getBsnsPlaceLnMyeonInfoInqire",
     "required_params": [],
     "optional_params": []
   },
@@ -2037,6 +2316,8 @@
       {
         "operation_seq": "61917",
         "operation_name": "결정내용 상세 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getDecsnCnIngbtntOpinionDetailInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getDecsnCnIngbtntOpinionDetailInfoInqire",
         "request_params_en": "serviceKey,resultCd",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"환경영향평가 코드\"",
         "response_params_en": "header,body",
@@ -2045,6 +2326,8 @@
       {
         "operation_seq": "61918",
         "operation_name": "결정내용목록 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getDecsnCnListInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getDecsnCnListInfoInqire",
         "request_params_en": "serviceKey,pageNo,numOfRows,searchOrgan,searchValue,searchText",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"페이지번호\",\"한 페이지 결과 수\",\"협의기관\",\"검색조건\",\"검색어\"",
         "response_params_en": "header,body",
@@ -2053,6 +2336,8 @@
       {
         "operation_seq": "61919",
         "operation_name": "공통코드 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getComCodeInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getComCodeInfoInqire",
         "request_params_en": "serviceKey,jongCd,gubunFl",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"코드종류\",\"코드구분\"",
         "response_params_en": "header,body",
@@ -2061,13 +2346,15 @@
       {
         "operation_seq": "61920",
         "operation_name": "파일 정보 조회",
+        "operation_url": "http://apis.data.go.kr/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getFileInfoInqire",
+        "endpoint_path": "/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getFileInfoInqire",
         "request_params_en": "serviceKey,type,resultCd,perCd,tbSeq",
         "request_params_ko": "\"공공데이터포털에서 받은 인증키\",\"1: 결정내용 파일정보 2: 초안공람 전략환경영향평가 초안파일 3: 초안공람 환경영향평가 초안파일\",\"결정내용코드\",\"초안전략환경파일일련번호\",\"초안환경파일일련번호\"",
         "response_params_en": "header,body",
         "response_params_ko": "\"header\",\"body\""
       }
     ],
-    "endpoint_path": "",
+    "endpoint_path": "/1480523/EnvrnAffcEvlDecsnCnInfoInqireService/getDecsnCnIngbtntOpinionDetailInfoInqire",
     "required_params": [],
     "optional_params": []
   }

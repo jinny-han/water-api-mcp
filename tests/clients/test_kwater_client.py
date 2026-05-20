@@ -29,14 +29,14 @@ def index_path(tmp_path: Path) -> Path:
 
 
 def test_kwater_class_attributes_set() -> None:
-    assert KwaterClient.BASE_URL == "https://opendata.kwater.or.kr"
+    assert KwaterClient.BASE_URL == "https://apis.data.go.kr"
     assert KwaterClient.KEY_PARAM_NAME == "serviceKey"
 
 
 @respx.mock
 def test_kwater_get_dataset_uses_serviceKey_param(index_path: Path) -> None:
     route = respx.get(
-        "https://opendata.kwater.or.kr/openapi-data/service/pubd/dam/list"
+        "https://apis.data.go.kr/openapi-data/service/pubd/dam/list"
     ).mock(return_value=httpx.Response(200, json={"items": []}))
 
     client = KwaterClient(auth_key="my-data-go-kr-key", index_path=index_path)
@@ -55,7 +55,7 @@ def test_kwater_search_by_query(index_path: Path) -> None:
 @respx.mock
 def test_kwater_get_dataset_raises_on_401(index_path: Path) -> None:
     respx.get(
-        "https://opendata.kwater.or.kr/openapi-data/service/pubd/dam/list"
+        "https://apis.data.go.kr/openapi-data/service/pubd/dam/list"
     ).mock(return_value=httpx.Response(401))
     client = KwaterClient(auth_key="bad-key", index_path=index_path)
     with pytest.raises(httpx.HTTPStatusError):
