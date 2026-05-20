@@ -175,6 +175,92 @@ def test_load_index_raises_runtime_error_on_malformed_json(tmp_path: Path) -> No
         client.search_datasets(query="anything")
 
 
+# === 검색 범위 확장 회귀 (보강 후): title+description 외에도 keywords +
+# operations[].operation_name + operations[].response_params_ko 까지 검색 ===
+
+ENRICHED_INDEX = [
+    {
+        # 실제 사례: 15089952 한국수자원공사_상수도시설정보 — title/description엔
+        # "수원시설"/"제원"이 없지만 operation_name·response_params_ko엔 있다.
+        # 사용자 자연어 검색이 이 데이터셋을 찾도록 해야 한다.
+        "id": "15089952",
+        "title": "한국수자원공사_상수도시설정보",
+        "description": "지방·광역수도사업자의 시설정보 조회.",
+        "category": "환경기상",
+        "keywords": "상수도,수도시설,취수정수",
+        "operations": [
+            {
+                "operation_name": "지방/광역 수도사업자가 운영하는 취수시설정보 조회",
+                "response_params_ko": (
+                    '"결과코드","수도사업자","취수장명","취수장주소",'
+                    '"대표수계","취수원형태","시설용량"'
+                ),
+            },
+        ],
+        "endpoint_path": "/B500001/fcltySvc/getItkFclty",
+    },
+    {
+        # 노이즈 데이터셋 — title/desc/keywords/operations 어디에도 "취수" 없음.
+        # 토큰 AND 조건이 False positive 안 만드는지 확인.
+        "id": "NOISE",
+        "title": "전혀 다른 데이터셋",
+        "description": "관계 없는 설명",
+        "category": "기타",
+        "keywords": "noise",
+        "operations": [
+            {"operation_name": "그냥 조회", "response_params_ko": '"필드"'}
+        ],
+        "endpoint_path": "/noise",
+    },
+]
+
+
+@pytest.fixture
+def enriched_index_path(tmp_path: Path) -> Path:
+    p = tmp_path / "enriched_index.json"
+    p.write_text(json.dumps(ENRICHED_INDEX, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+def test_search_matches_token_in_operation_name(enriched_index_path: Path) -> None:
+    """'취수시설' — title/desc에 없지만 operation_name에 있다."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="취수시설")
+    assert [r["id"] for r in results] == ["15089952"]
+
+
+def test_search_matches_token_in_response_params_ko(
+    enriched_index_path: Path,
+) -> None:
+    """'시설용량' — response_params_ko에만 등장. 사용자가 응답 필드 이름으로 검색."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="시설용량")
+    assert [r["id"] for r in results] == ["15089952"]
+
+
+def test_search_matches_token_in_keywords(enriched_index_path: Path) -> None:
+    """'취수정수' — keywords에만 등장."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="취수정수")
+    assert [r["id"] for r in results] == ["15089952"]
+
+
+def test_search_multi_token_and_across_fields(enriched_index_path: Path) -> None:
+    """'상수도' (title/keywords) + '취수장명' (response_params_ko) AND."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="상수도 취수장명")
+    assert [r["id"] for r in results] == ["15089952"]
+
+
+def test_search_no_false_positive_on_unrelated_tokens(
+    enriched_index_path: Path,
+) -> None:
+    """매치되는 entry 없는 검색어는 빈 결과."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="존재하지않는단어")
+    assert results == []
+
+
 @pytest.mark.parametrize("client_cls,expected_filename", [
     ("water_api_mcp.clients.gims.GIMSClient", "gims_index.json"),
     ("water_api_mcp.clients.kwater.KwaterClient", "kwater_index.json"),

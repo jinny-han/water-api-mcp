@@ -89,15 +89,34 @@ class DatasetBasedClient:
             if category and item.get("category") != category:
                 continue
             if tokens:
-                haystack = (
-                    item.get("title", "") + " " + item.get("description", "")
-                ).lower()
+                haystack = self._build_search_haystack(item)
                 if not all(t in haystack for t in tokens):
                     continue
             results.append(item)
             if len(results) >= limit:
                 break
         return results
+
+    @staticmethod
+    def _build_search_haystack(item: dict[str, Any]) -> str:
+        """검색 매칭용 텍스트 — title + description 외에도 keywords와 각
+        operation의 operation_name·response_params_ko를 합쳐 한 문자열로.
+
+        data.go.kr 메타데이터 특성상 사용자 자연어("취수시설", "시설용량")가
+        title/description엔 안 들어있고 operation_name이나 응답 필드(한글)에만
+        있는 경우가 흔하다. 예: 15089952 한국수자원공사_상수도시설정보 →
+        title="상수도시설정보"이지만 operation_name="취수시설정보 조회",
+        response_params_ko="...취수장명,취수장주소,시설용량...".
+        """
+        parts: list[str] = [
+            str(item.get("title", "") or ""),
+            str(item.get("description", "") or ""),
+            str(item.get("keywords", "") or ""),
+        ]
+        for op in item.get("operations", []) or []:
+            parts.append(str(op.get("operation_name", "") or ""))
+            parts.append(str(op.get("response_params_ko", "") or ""))
+        return " ".join(parts).lower()
 
     def get_dataset(
         self, dataset_id: str, params: dict[str, Any] | None = None

@@ -89,3 +89,19 @@ async def test_kwater_tools_have_non_empty_descriptions(
     for tool in tools:
         assert tool.description
         assert "K-water" in tool.description
+
+
+async def test_search_tool_description_guides_synonym_retry(
+    mcp: FastMCP, client: KwaterClient
+) -> None:
+    """검색 0건 시 동의어 재시도를 LLM에 안내하는 가이드가 description에 포함.
+
+    동의어 사전을 코드에 가두는 대신 LLM 유연성을 활용하는 접근. 도구 설명에
+    공식 용어 재시도 방향 + few-shot 예시를 제공한다.
+    """
+    register_tools(mcp, client)
+    tools = await mcp.list_tools()
+    search_tool = next(t for t in tools if t.name == "kwater_search_datasets")
+    desc = search_tool.description
+    assert "재시도" in desc
+    assert "취수시설" in desc  # 동의어 few-shot 예시 포함
