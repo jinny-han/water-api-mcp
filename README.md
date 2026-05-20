@@ -134,19 +134,35 @@ water-api-mcp --site waterworks # 국가상수도정보시스템 (2 도구)
 
 ## 🧭 LLM 활용 흐름 (Phase 2 사이트)
 
-Phase 2 사이트의 데이터는 항상 **검색 → 조회 2단계**입니다:
+Phase 2 사이트는 **(전체 훑기 →) 검색 → 조회** 흐름으로 데이터를 찾습니다.
+
+**① 전체 훑기 — `query=""`** (어떤 데이터가 있는지 모르거나 키워드 검색이 0건일 때)
+
+```
+LLM: kwater_search_datasets(query="")
+↓
+사이트 전체를 슬림 목록으로 — 각 데이터셋의 제목·요약과 함께
+어떤 조회 기능(operations)이 있고 무슨 필드를 반환하는지(returns)가 보임
+[{id, title, summary, operations: [{name, returns}], apply_url}, ...]
+```
+
+검색어가 인덱스 표현과 달라 못 찾는 일을 막고, 데이터셋이 "무엇을 주는지"까지 한눈에 파악할 수 있습니다.
+
+**② 검색 → 조회** (원하는 데이터를 알 때)
 
 ```
 사용자: "다목적댐 발전량 자료 보여줘"
 ↓
-LLM: kwater_search_datasets(query="다목적댐 발전")
+LLM: kwater_search_datasets(query="다목적댐 발전")   # 키워드 검색 = 상세
 ↓
-{source: "kwater", data: [{id: "...", title: "...", endpoint_path: "...", required_params: [...]}]}
+{source: "kwater", data: [{id, title, endpoint_path, operations: [...], ...}]}
 ↓
 LLM: kwater_get_dataset(dataset_id="...", params={...})
 ↓
 실제 데이터 반환
 ```
+
+> 한 데이터셋에 조회 기능(operation)이 여럿이면(예: 상수도시설정보 = 취수/정수/가압) `kwater_get_dataset(id, operation="정수시설")`처럼 기능을 골라 호출합니다.
 
 ## 📦 데이터셋 인덱스 (Phase 2 사이트)
 

@@ -68,7 +68,19 @@ async def main() -> int:
             for pref, n in sorted(by_prefix.items()):
                 print(f"    {pref}: {n}개")
 
-            print("\n=== 3. tools/call — kwater_search_datasets('취수시설') ===")
+            print("\n=== 3a. browse mode — kwater_search_datasets('') 전체 훑기 ===")
+            rb = await session.call_tool(
+                "kwater_search_datasets", {"query": ""}
+            )
+            browse = _payload(rb)
+            print(f"  source: {browse['source']}, 슬림 목록: {len(browse['data'])}건")
+            if browse["data"]:
+                sample = browse["data"][0]
+                ops = sample.get("operations", [])
+                print(f"    예: {sample['id']}  {sample['title']}")
+                print(f"        operations: {[op['name'] for op in ops]}")
+
+            print("\n=== 3b. tools/call — kwater_search_datasets('취수시설') ===")
             r = await session.call_tool(
                 "kwater_search_datasets", {"query": "취수시설"}
             )
