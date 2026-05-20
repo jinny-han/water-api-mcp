@@ -115,11 +115,22 @@ class DatasetBasedClient:
         self,
         query: str,
         category: str | None = None,
-        limit: int = 20,
+        limit: int | None = None,
     ) -> list[dict[str, Any]]:
+        """데이터셋 카탈로그를 검색/탐색한다.
+
+        - query 비었으면(공백 포함): 전체 훑기 모드 — 사이트 전체를 슬림 뷰로
+          반환(기본 limit 없음).
+        - query에 키워드가 있으면: 토큰 AND 검색 — 매칭 데이터셋을 상세(원본)
+          형태로 반환(기본 limit 20).
+        - limit을 명시하면 두 모드 모두 그 값으로 자른다.
+        """
         items = self._load_index()
-        results: list[dict[str, Any]] = []
         tokens = query.strip().lower().split()
+        browse_mode = not tokens
+        effective_limit = limit if limit is not None else (None if browse_mode else 20)
+
+        results: list[dict[str, Any]] = []
         for item in items:
             if category and item.get("category") != category:
                 continue
@@ -127,8 +138,8 @@ class DatasetBasedClient:
                 haystack = self._build_search_haystack(item)
                 if not all(t in haystack for t in tokens):
                     continue
-            results.append(item)
-            if len(results) >= limit:
+            results.append(self._to_slim_entry(item) if browse_mode else item)
+            if effective_limit is not None and len(results) >= effective_limit:
                 break
         return results
 

@@ -390,6 +390,54 @@ def test_to_slim_entry_shape() -> None:
     assert "response_params_ko" not in str(slim)
 
 
+def test_browse_mode_returns_slim_entries(enriched_index_path: Path) -> None:
+    """빈 검색은 슬림 형태(operations에 name+returns, 원본 필드 없음)를 반환."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="")
+    assert results, "browse mode should return entries"
+    for r in results:
+        for op in r["operations"]:
+            assert set(op.keys()) == {"name", "returns"}
+        assert "summary" in r
+
+
+def test_browse_mode_returns_all_entries_no_limit(enriched_index_path: Path) -> None:
+    """빈 검색은 limit 없이 전체를 반환 (ENRICHED_INDEX 2건)."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="")
+    assert len(results) == 2
+
+
+def test_browse_mode_respects_explicit_limit(enriched_index_path: Path) -> None:
+    """빈 검색이라도 limit을 명시하면 존중한다."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="", limit=1)
+    assert len(results) == 1
+
+
+def test_browse_mode_applies_category_filter(enriched_index_path: Path) -> None:
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="", category="기타")
+    assert [r["id"] for r in results] == ["NOISE"]
+
+
+def test_keyword_mode_returns_detail_entries(enriched_index_path: Path) -> None:
+    """키워드 검색은 기존 상세 형태(원본 operations 필드 유지)를 반환."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="취수시설")
+    assert [r["id"] for r in results] == ["15089952"]
+    # 상세 모드는 원본 operation dict (response_params_ko 보존)
+    assert "response_params_ko" in results[0]["operations"][0]
+
+
+def test_browse_mode_summary_is_description_prefix(enriched_index_path: Path) -> None:
+    """슬림 summary가 description 앞부분과 일치 (Task1 코드리뷰 보강)."""
+    client = _SampleClient(auth_key="k", index_path=enriched_index_path)
+    results = client.search_datasets(query="")
+    entry = next(r for r in results if r["id"] == "15089952")
+    assert entry["summary"] == "지방·광역수도사업자의 시설정보 조회."
+
+
 @pytest.mark.parametrize("client_cls,expected_filename", [
     ("water_api_mcp.clients.gims.GIMSClient", "gims_index.json"),
     ("water_api_mcp.clients.kwater.KwaterClient", "kwater_index.json"),
