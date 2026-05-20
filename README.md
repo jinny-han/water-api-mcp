@@ -4,7 +4,7 @@
 
 **현재 사용 가능 (Phase 1 + Phase 2 완료)**: 한강홍수통제소(HRFCO) · 국가지하수정보센터(GIMS) · K-water 공공데이터 개방포털 · 물환경정보시스템(NIER) · 국가가뭄정보포털 · 하수도정보시스템 · 국가상수도정보시스템.
 
-**총 도구 18개** (HRFCO 6 + 나머지 6사이트 × 2). 키가 발급된 사이트만 자동 활성화됩니다.
+**사이트 도구 18개** (HRFCO 6 + 나머지 6사이트 × 2) **+ 상태 안내 도구 `water_api_status` 1개**. 키가 발급된 사이트만 자동 활성화되며, 키가 없는 사이트는 `water_api_status`를 호출해 어떤 키를 어디서 발급받는지 안내받을 수 있습니다.
 
 > ℹ️ data.go.kr 경유 6개 사이트(GIMS·K-water·NIER·가뭄·하수도·상수도)의 데이터셋 인덱스 **259건이 호출 endpoint까지 자동으로 채워져 있습니다.** 사용자는 data.go.kr에서 원하는 데이터셋을 **활용신청**하고 키만 설정하면 즉시 호출할 수 있습니다. 자세한 흐름은 아래 "데이터셋 인덱스" 섹션 참고.
 
@@ -173,6 +173,16 @@ python -m uv run python scripts/refresh_indexes.py
 
 이 스크립트는 `DATA_GO_KR_API_KEY`로 `공공데이터활용지원센터_목록조회서비스`(data.go.kr ID `15077093`)를 호출합니다. 위 API의 활용신청이 별도로 필요합니다 (자동 승인, 1회).
 
+### 설치 후 동작 확인 (선택)
+
+발급한 키로 실제 호출까지 잘 되는지 한 번에 점검하려면:
+
+```bash
+python -m uv run python scripts/e2e_smoke.py
+```
+
+서버를 실제로 띄워 MCP 프로토콜로 initialize → 도구 목록 → search/get 실호출 → 키 누락 안내까지 검증합니다 (실제 키·네트워크 필요).
+
 ### 데이터셋 호출 흐름
 
 인덱스의 모든 항목은 **호출 endpoint(`endpoint_path`)가 이미 채워져 있어**, 활용신청과 키 설정만 끝나면 바로 호출됩니다. 각 항목 형식:
@@ -206,7 +216,8 @@ python -m uv run python scripts/refresh_indexes.py
 
 ## 🚨 트러블슈팅
 
-- **도구가 보이지 않음**: 환경변수가 제대로 전달되었는지 확인. Claude Desktop은 `claude_desktop_config.json`의 `env` 필드만 인식하며 OS 환경변수는 사용하지 않습니다.
+- **특정 사이트 도구가 안 보임**: 해당 사이트의 API 키가 없어 비활성화된 상태입니다. `water_api_status` 도구를 호출하면 어떤 키가 없고 어디서 발급받는지 알려줍니다. (키가 하나도 없어도 `water_api_status`는 항상 떠 있습니다.)
+- **도구가 전혀 보이지 않음**: 환경변수가 제대로 전달되었는지 확인. Claude Desktop은 `claude_desktop_config.json`의 `env` 필드만 인식하며 OS 환경변수는 사용하지 않습니다.
 - **`KEY_NAME missing → ... tools disabled` 메시지**: 해당 키가 비어 있거나 환경변수가 전달되지 않았습니다.
 - **401 Unauthorized**: 키가 만료되었거나 잘못되었습니다. 발급 사이트에서 갱신.
 - **403 Forbidden**: 해당 데이터셋을 아직 활용신청하지 않았습니다. 검색 결과의 `apply_url`에서 신청하세요 (대부분 즉시 자동승인).

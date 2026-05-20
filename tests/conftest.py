@@ -19,6 +19,15 @@ def tool_names(mcp: FastMCP) -> set[str]:
     return {t.name for t in mcp._tool_manager.list_tools()}  # type: ignore[attr-defined]
 
 
+def site_tool_names(mcp: FastMCP) -> set[str]:
+    """사이트 데이터 도구 이름만 반환한다 (메타 도구 `water_api_status` 제외).
+
+    `water_api_status`는 site·키 유무와 무관하게 항상 등록되므로, 사이트별
+    도구 등록 로직을 검증할 때는 이 헬퍼로 메타 도구를 제외한다.
+    """
+    return tool_names(mcp) - {"water_api_status"}
+
+
 @pytest.fixture
 def no_dotenv(monkeypatch: pytest.MonkeyPatch) -> None:
     """`Config.from_env()`가 호출하는 `load_dotenv`를 no-op으로 대체한다.

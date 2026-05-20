@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
@@ -47,6 +48,38 @@ _DATA_GO_KR_SITES: tuple[tuple[str, type, object], ...] = (
 )
 
 
+def _split_key_status(config: Config) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Config.key_status()를 활성/비활성 두 리스트로 나눈다."""
+    active: list[dict[str, Any]] = []
+    inactive: list[dict[str, Any]] = []
+    for ks in config.key_status():
+        entry = {
+            "env_var": ks["env_var"],
+            "sites": list(ks["sites"].values()),  # type: ignore[union-attr]
+            "apply_url": ks["apply_url"],
+        }
+        (active if ks["configured"] else inactive).append(entry)
+    return active, inactive
+
+
+def _build_instructions(config: Config) -> str:
+    """서버 instructions. 비활성 사이트가 있으면 status 도구 안내를 덧붙인다."""
+    base = (
+        "한국 물 관련 정부 OpenAPI를 묶은 MCP입니다. HRFCO(한강홍수통제소)는 "
+        "관측소→시계열 흐름, 나머지 6개 사이트는 search_datasets→get_dataset "
+        "흐름으로 데이터를 조회합니다."
+    )
+    _, inactive = _split_key_status(config)
+    if inactive:
+        base += (
+            "\n\n⚠️ 일부 사이트가 API 키 미설정으로 비활성 상태입니다. "
+            "사용자가 어떤 데이터를 요청했는데 해당 사이트 도구가 보이지 않으면, "
+            "`water_api_status` 도구를 호출해 어떤 키를 어디서 발급받아야 하는지 "
+            "확인하고 사용자에게 발급 링크와 함께 안내하세요."
+        )
+    return base
+
+
 def build_mcp(config: Config, site: str = "all") -> FastMCP:
     """주어진 Config와 site 옵션으로 MCP 인스턴스를 구성한다.
 
@@ -67,7 +100,29 @@ def build_mcp(config: Config, site: str = "all") -> FastMCP:
             f"unknown site: {site!r} (expected one of {sorted(_VALID_SITES)})"
         )
 
-    mcp = FastMCP("water-api-mcp")
+    mcp = FastMCP("water-api-mcp", instructions=_build_instructions(config))
+
+    # site·키 유무와 무관하게 항상 등록되는 메타 도구. 키가 하나도 없어
+    # 데이터 도구가 0개여도, 사용자는 이 도구로 키 발급 방법을 안내받을 수 있다.
+    @mcp.tool()
+    def water_api_status() -> dict[str, Any]:
+        """활성/비활성 사이트와 비활성 사이트의 API 키 발급 방법을 반환한다.
+
+        사용자가 요청한 데이터의 사이트 도구가 목록에 보이지 않을 때 이 도구를
+        호출해, 어떤 API 키가 필요하고 어디서(apply_url) 발급받는지 확인한 뒤
+        사용자에게 안내하라.
+        """
+        active, inactive = _split_key_status(config)
+        return {
+            "active_sites": active,
+            "inactive_sites": inactive,
+            "hint": (
+                "비활성 사이트를 쓰려면 해당 apply_url에서 키를 발급받아 "
+                "환경변수 또는 .env에 설정한 뒤 서버를 재시작하세요."
+                if inactive
+                else "모든 사이트가 활성 상태입니다."
+            ),
+        }
 
     def _enabled(target: str) -> bool:
         return site in ("all", target)

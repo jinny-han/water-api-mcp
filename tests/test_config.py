@@ -94,6 +94,32 @@ def test_from_env_empty_string_treated_as_missing(
     assert config.hrfco_api_key is None
 
 
+# ---- key_status (water_api_status 도구용) ------------------------------------
+
+
+def test_key_status_reports_configured_flag_and_apply_url() -> None:
+    """key_status는 키별 설정 여부 + 발급 URL + 사이트 한글명을 반환한다."""
+    config = Config(hrfco_api_key="h", gims_api_key=None, data_go_kr_api_key=None)
+    status = {s["env_var"]: s for s in config.key_status()}
+
+    assert status["HRFCO_API_KEY"]["configured"] is True
+    assert status["GIMS_API_KEY"]["configured"] is False
+    assert status["DATA_GO_KR_API_KEY"]["configured"] is False
+
+    # 발급 URL 존재
+    assert status["DATA_GO_KR_API_KEY"]["apply_url"].startswith("https://")
+    # data.go.kr 키는 5개 사이트를 활성화 (한글명 매핑)
+    assert len(status["DATA_GO_KR_API_KEY"]["sites"]) == 5
+    assert "kwater" in status["DATA_GO_KR_API_KEY"]["sites"]
+
+
+def test_key_status_covers_all_three_keys() -> None:
+    config = Config(hrfco_api_key="h", gims_api_key="g", data_go_kr_api_key="d")
+    env_vars = {s["env_var"] for s in config.key_status()}
+    assert env_vars == {"HRFCO_API_KEY", "GIMS_API_KEY", "DATA_GO_KR_API_KEY"}
+    assert all(s["configured"] for s in config.key_status())
+
+
 # ---- .env 동작 검증 ----------------------------------------------------------
 
 

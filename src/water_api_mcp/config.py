@@ -17,13 +17,36 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# 한 키가 활성화하는 사이트들의 매핑.
+# 키별 메타데이터: 환경변수명·발급 URL·활성화 사이트(코드→한글명).
+# water_api_status 도구와 서버 instructions가 이 표를 읽어 비활성 사이트의
+# 키 발급 방법을 사용자에게 안내한다.
+_KEY_INFO: dict[str, dict[str, object]] = {
+    "hrfco_api_key": {
+        "env_var": "HRFCO_API_KEY",
+        "apply_url": "https://www.hrfco.go.kr/web/openapiPage/intro.do",
+        "sites": {"hrfco": "한강홍수통제소(HRFCO)"},
+    },
+    "gims_api_key": {
+        "env_var": "GIMS_API_KEY",
+        "apply_url": "https://www.gims.go.kr/apiIntro.do",
+        "sites": {"gims": "국가지하수정보센터(GIMS)"},
+    },
+    "data_go_kr_api_key": {
+        "env_var": "DATA_GO_KR_API_KEY",
+        "apply_url": "https://www.data.go.kr",
+        "sites": {
+            "kwater": "K-water 공공데이터 개방포털",
+            "nier": "물환경정보시스템(NIER)",
+            "drought": "국가가뭄정보포털",
+            "sewage": "하수도정보시스템",
+            "waterworks": "국가상수도정보시스템",
+        },
+    },
+}
+
+# 한 키가 활성화하는 사이트들의 매핑 (_KEY_INFO에서 파생).
 _KEY_TO_SITES: dict[str, frozenset[str]] = {
-    "hrfco_api_key": frozenset({"hrfco"}),
-    "gims_api_key": frozenset({"gims"}),
-    "data_go_kr_api_key": frozenset(
-        {"kwater", "nier", "drought", "sewage", "waterworks"}
-    ),
+    k: frozenset(v["sites"]) for k, v in _KEY_INFO.items()  # type: ignore[arg-type]
 }
 
 
@@ -56,6 +79,24 @@ class Config:
             if getattr(self, field_name) is not None:
                 sites.update(site_set)
         return sites
+
+    def key_status(self) -> list[dict[str, object]]:
+        """각 API 키의 설정 여부 + 활성화 사이트 + 발급 URL을 반환한다.
+
+        `water_api_status` 도구와 서버 instructions가 이 결과로 사용자에게
+        "어떤 키가 없고 어디서 발급받는지"를 안내한다.
+        """
+        result: list[dict[str, object]] = []
+        for field_name, info in _KEY_INFO.items():
+            result.append(
+                {
+                    "env_var": info["env_var"],
+                    "configured": getattr(self, field_name) is not None,
+                    "sites": dict(info["sites"]),  # type: ignore[arg-type]
+                    "apply_url": info["apply_url"],
+                }
+            )
+        return result
 
 
 # `_KEY_TO_SITES`의 키와 Config 필드명이 어긋나면 `available_sites()`가 런타임에
