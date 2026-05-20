@@ -38,12 +38,12 @@ data.go.kr 키 하나가 5개 사이트를 동시에 활성화합니다. 한 번
 
 ```bash
 # 즉시 실행 (uv 필요: https://docs.astral.sh/uv/)
-uvx --from git+https://github.com/<USERNAME>/water-api-mcp water-api-mcp --help
+uvx --from git+https://github.com/heeseokuyang/water-api-mcp water-api-mcp --help
 ```
 
 또는 영구 설치:
 ```bash
-uv tool install git+https://github.com/<USERNAME>/water-api-mcp
+uv tool install git+https://github.com/heeseokuyang/water-api-mcp
 ```
 
 ### 2.5단계: 키 보관 — `.env` 파일 (선택)
@@ -68,7 +68,7 @@ cp .env.example .env
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/<USERNAME>/water-api-mcp",
+        "git+https://github.com/heeseokuyang/water-api-mcp",
         "water-api-mcp"
       ],
       "env": {
@@ -269,7 +269,7 @@ kwater_get_dataset("15089952", operation="가압시설")  # 가압시설
 
 ```bash
 # 저장소 클론 + 개발 환경
-git clone https://github.com/<USERNAME>/water-api-mcp
+git clone https://github.com/heeseokuyang/water-api-mcp
 cd water-api-mcp
 uv sync --extra dev
 
