@@ -59,5 +59,5 @@ def test_drought_get_dataset_raises_on_401(index_path: Path) -> None:
         return_value=httpx.Response(401)
     )
     client = DroughtClient(auth_key="bad", index_path=index_path)
-    with pytest.raises(httpx.HTTPStatusError):
+    with pytest.raises(PermissionError):
         client.get_dataset("spi_index")

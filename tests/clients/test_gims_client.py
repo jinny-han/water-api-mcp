@@ -64,10 +64,10 @@ def test_gims_search_by_query(index_path: Path) -> None:
 
 @respx.mock
 def test_gims_get_dataset_raises_on_401(index_path: Path) -> None:
-    """GIMS의 KEY 파라미터 경로에서도 표준 raise_for_status가 작동한다."""
+    """GIMS의 KEY 파라미터 경로에서도 401은 활용신청 안내로 변환된다."""
     respx.get("https://www.gims.go.kr/api/groundwater/level").mock(
         return_value=httpx.Response(401)
     )
     client = GIMSClient(auth_key="bad-key", index_path=index_path)
-    with pytest.raises(httpx.HTTPStatusError):
+    with pytest.raises(PermissionError):
         client.get_dataset("groundwater_level")

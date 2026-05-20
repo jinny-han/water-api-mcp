@@ -350,6 +350,70 @@ def test_get_dataset_operation_without_endpoint_raises(
         client.get_dataset("NOEP", operation="엔드포인트 미등록")
 
 
+# === 403/401(미신청) 시 활용신청 링크 안내 ===
+
+APPLY_INDEX = [
+    {
+        "id": "AUTH",
+        "title": "활용신청 필요 데이터셋",
+        "description": "d",
+        "category": "c",
+        "endpoint_path": "/api/auth/list",
+        "apply_url": "https://www.data.go.kr/data/15133574/openapi.do",
+    },
+    {
+        # apply_url 없는 데이터셋 — 링크 없이 안내 메시지만 떠야 한다.
+        "id": "NOURL",
+        "title": "apply_url 없는 데이터셋",
+        "description": "d",
+        "category": "c",
+        "endpoint_path": "/api/nourl/list",
+    },
+]
+
+
+@pytest.fixture
+def apply_index_path(tmp_path: Path) -> Path:
+    p = tmp_path / "apply_index.json"
+    p.write_text(json.dumps(APPLY_INDEX, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+@respx.mock
+def test_get_dataset_403_raises_with_apply_url(apply_index_path: Path) -> None:
+    """403이면 활용신청 안내 + apply_url을 담은 PermissionError를 던진다."""
+    respx.get("https://example.go.kr/api/auth/list").mock(
+        return_value=httpx.Response(403)
+    )
+    client = _SampleClient(auth_key="k", index_path=apply_index_path)
+    with pytest.raises(PermissionError, match="활용신청") as exc:
+        client.get_dataset("AUTH")
+    assert "data.go.kr/data/15133574" in str(exc.value)
+
+
+@respx.mock
+def test_get_dataset_401_raises_with_apply_url(apply_index_path: Path) -> None:
+    """401도 동일하게 활용신청 안내로 변환한다."""
+    respx.get("https://example.go.kr/api/auth/list").mock(
+        return_value=httpx.Response(401)
+    )
+    client = _SampleClient(auth_key="k", index_path=apply_index_path)
+    with pytest.raises(PermissionError, match="활용신청"):
+        client.get_dataset("AUTH")
+
+
+@respx.mock
+def test_get_dataset_403_without_apply_url(apply_index_path: Path) -> None:
+    """apply_url이 없으면 링크 없이 안내 메시지만 (URL 미포함)."""
+    respx.get("https://example.go.kr/api/nourl/list").mock(
+        return_value=httpx.Response(403)
+    )
+    client = _SampleClient(auth_key="k", index_path=apply_index_path)
+    with pytest.raises(PermissionError, match="활용신청") as exc:
+        client.get_dataset("NOURL")
+    assert "http" not in str(exc.value)
+
+
 def test_extract_return_fields_strips_meta_and_quotes() -> None:
     raw = '"결과코드","결과메시지","한 페이지 결과 수","페이지번호","전체 결과 수","처리시설코드","처리시설"'
     fields = DatasetBasedClient._extract_return_fields(raw)

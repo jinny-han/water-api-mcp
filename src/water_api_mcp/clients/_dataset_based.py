@@ -194,6 +194,18 @@ class DatasetBasedClient:
         endpoint_path = self._resolve_endpoint(entry, operation)
         url = f"{self.BASE_URL}{endpoint_path}"
         response = self._client.get(url, params=merged)
+        # 401/403은 대개 "이 데이터셋을 활용신청하지 않음"이다. raw 에러 대신
+        # 활용신청 링크를 담아 사용자가 바로 신청할 수 있게 안내한다.
+        if response.status_code in (401, 403):
+            apply_url = entry.get("apply_url", "")
+            hint = (
+                f" {apply_url} 에서 '활용신청'을 클릭하세요 "
+                "(로그인 후, 대부분 자동승인)."
+            ) if apply_url else ""
+            raise PermissionError(
+                f"데이터셋 {dataset_id!r} 호출 권한이 없습니다. "
+                f"활용신청이 필요합니다.{hint}"
+            )
         response.raise_for_status()
         return response.json()
 

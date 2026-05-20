@@ -58,5 +58,5 @@ def test_kwater_get_dataset_raises_on_401(index_path: Path) -> None:
         "https://apis.data.go.kr/openapi-data/service/pubd/dam/list"
     ).mock(return_value=httpx.Response(401))
     client = KwaterClient(auth_key="bad-key", index_path=index_path)
-    with pytest.raises(httpx.HTTPStatusError):
+    with pytest.raises(PermissionError):
         client.get_dataset("multipurpose_dam_power")
