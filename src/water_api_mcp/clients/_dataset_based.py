@@ -205,6 +205,8 @@ class DatasetBasedClient:
             raise PermissionError(
                 f"데이터셋 {dataset_id!r} 호출 권한이 없습니다. "
                 f"활용신청이 필요합니다.{hint}"
+                " 이미 신청·승인했다면 권한 전파에 몇 분 걸릴 수 있으니 "
+                "잠시 후 다시 호출하세요."
             )
         response.raise_for_status()
         return response.json()

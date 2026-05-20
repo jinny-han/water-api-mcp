@@ -414,6 +414,17 @@ def test_get_dataset_403_without_apply_url(apply_index_path: Path) -> None:
     assert "http" not in str(exc.value)
 
 
+@respx.mock
+def test_get_dataset_403_hints_propagation_delay(apply_index_path: Path) -> None:
+    """403 메시지에 '승인 직후 전파 지연 → 잠시 후 재시도' 힌트가 포함된다."""
+    respx.get("https://example.go.kr/api/auth/list").mock(
+        return_value=httpx.Response(403)
+    )
+    client = _SampleClient(auth_key="k", index_path=apply_index_path)
+    with pytest.raises(PermissionError, match="잠시 후"):
+        client.get_dataset("AUTH")
+
+
 def test_extract_return_fields_strips_meta_and_quotes() -> None:
     raw = '"결과코드","결과메시지","한 페이지 결과 수","페이지번호","전체 결과 수","처리시설코드","처리시설"'
     fields = DatasetBasedClient._extract_return_fields(raw)
