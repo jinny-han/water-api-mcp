@@ -6,7 +6,7 @@
 
 **총 도구 18개** (HRFCO 6 + 나머지 6사이트 × 2). 키가 발급된 사이트만 자동 활성화됩니다.
 
-> ⚠️ 일부 사이트(GIMS·K-water·NIER·가뭄·하수도·상수도)의 데이터셋 인덱스는 **씨앗만 들어 있습니다.** 사용자가 활용신청 후 받은 endpoint 정보를 `src/water_api_mcp/_data/<site>_index.json`에 직접 채워야 실제 데이터를 받을 수 있습니다. 자세한 절차는 아래 "데이터셋 인덱스 채우기" 섹션 참고.
+> ℹ️ data.go.kr 경유 6개 사이트(GIMS·K-water·NIER·가뭄·하수도·상수도)의 데이터셋 인덱스 **259건이 호출 endpoint까지 자동으로 채워져 있습니다.** 사용자는 data.go.kr에서 원하는 데이터셋을 **활용신청**하고 키만 설정하면 즉시 호출할 수 있습니다. 자세한 흐름은 아래 "데이터셋 인덱스" 섹션 참고.
 
 ## ✨ 무엇을 할 수 있나
 
@@ -150,18 +150,18 @@ LLM: kwater_get_dataset(dataset_id="...", params={...})
 
 ## 📦 데이터셋 인덱스 (Phase 2 사이트)
 
-Phase 2 사이트는 `src/water_api_mcp/_data/<site>_index.json` 파일에 미리 정의된 데이터셋 카탈로그를 기반으로 작동합니다. **이 저장소에는 6개 사이트의 데이터셋 약 584건이 이미 채워져 있습니다** (data.go.kr 메타데이터 API로 자동 수집):
+Phase 2 사이트는 `src/water_api_mcp/_data/<site>_index.json` 파일에 미리 정의된 데이터셋 카탈로그를 기반으로 작동합니다. **이 저장소에는 6개 사이트의 호출 가능한 데이터셋 259건이 이미 채워져 있습니다** (data.go.kr 메타데이터 API로 자동 수집, 호출 endpoint까지 자동 입력):
 
 | 사이트 | 데이터셋 수 |
 |---|---|
-| K-water (한국수자원공사) | 153 |
-| NIER (국립환경과학원) | 157 |
-| 하수도 (한국환경공단) | 152 |
-| 가뭄 (다부처) | 43 |
-| 상수도 (K-water 부분집합) | 50 |
-| GIMS (K-water 부분집합) | 29 |
+| K-water (한국수자원공사) | 77 |
+| 하수도 (한국환경공단) | 76 |
+| NIER (국립환경과학원) | 47 |
+| 가뭄 (다부처) | 35 |
+| 상수도 (K-water 부분집합) | 13 |
+| GIMS (K-water 부분집합) | 11 |
 
-각 항목엔 제목·설명·운영기관·키워드·요청파라미터(영문/한국어)·응답필드·활용신청 URL이 포함됩니다.
+각 항목엔 제목·설명·운영기관·키워드·요청파라미터(영문/한국어)·응답필드·**호출 endpoint(`endpoint_path`)**·활용신청 URL이 포함됩니다. 데이터셋 수는 `list_id` 단위로 dedupe되었고, 호출 endpoint가 없는 항목(파일 다운로드형·지자체 인벤토리 등록물 등)은 제외되어 **인덱스의 모든 항목은 활용신청 후 즉시 호출 가능**합니다.
 
 ### 자동 갱신 (선택)
 
@@ -173,32 +173,30 @@ python -m uv run python scripts/refresh_indexes.py
 
 이 스크립트는 `DATA_GO_KR_API_KEY`로 `공공데이터활용지원센터_목록조회서비스`(data.go.kr ID `15077093`)를 호출합니다. 위 API의 활용신청이 별도로 필요합니다 (자동 승인, 1회).
 
-### 데이터셋 호출하려면 — `endpoint_path` 채우기
+### 데이터셋 호출 흐름
 
-인덱스에는 메타정보만 있고 **실제 호출 URL(`endpoint_path`)은 빈 상태**입니다. 이건 데이터셋마다 활용신청 후 호출 가이드에서 확인해야 합니다.
+인덱스의 모든 항목은 **호출 endpoint(`endpoint_path`)가 이미 채워져 있어**, 활용신청과 키 설정만 끝나면 바로 호출됩니다. 각 항목 형식:
 
-각 항목의 형식:
 ```json
 {
-  "id": "spi_index",
-  "title": "SPI 가뭄지수",
-  "description": "표준강수지수 기반 가뭄 분석 정보",
-  "category": "가뭄지수",
-  "endpoint_path": "/openapi/drought/spi/list",
-  "required_params": [],
-  "optional_params": ["region", "year"],
-  "apply_url": "https://www.data.go.kr/data/15012345/openapi.do"
+  "id": "15099026",
+  "title": "한국수자원공사_다목적댐 발전량",
+  "description": "다목적댐의 월별 발전실적 정보",
+  "category": "산업고용",
+  "keywords": "발전 실적,전력거래량,...",
+  "endpoint_path": "/B500001/electric/elcpPerformance/elcpPerformancelist",
+  "operations": [{ "operation_name": "...", "request_params_en": "...", "response_params_ko": "..." }],
+  "apply_url": "https://www.data.go.kr/data/15099026/openapi.do"
 }
 ```
 
-채우는 절차:
-1. data.go.kr (또는 GIMS는 자체 사이트)에서 사용할 데이터셋 활용신청
-2. 승인 후 발급된 endpoint URL의 path 부분을 `endpoint_path`에 적기
-3. 호출 가이드의 요청 파라미터를 `required_params` / `optional_params`에 적기
-4. 해당 데이터셋의 활용신청 페이지 URL을 `apply_url`에 적기 (선택, 다른 사용자 편의용)
-5. 같은 사이트의 여러 데이터셋을 한 인덱스 파일에 배열로 누적
+사용자가 할 일은 4단계뿐입니다:
+1. 검색 결과(`<site>_search_datasets`)에서 원하는 데이터셋의 `apply_url`로 이동
+2. data.go.kr(GIMS는 자체 사이트)에서 **활용신청** 클릭 — 대부분 즉시 자동승인
+3. `DATA_GO_KR_API_KEY`(또는 `GIMS_API_KEY`)를 `.env`/환경변수에 설정
+4. `<site>_get_dataset(dataset_id, params)` 호출 → 실제 데이터 수신
 
-검색(`<site>_search_datasets`)이 빈 배열을 반환하면 인덱스가 비어 있다는 신호입니다.
+> 인덱스에 없는 신규 데이터셋을 추가하려면 위 "자동 갱신"의 `refresh_indexes.py`를 다시 실행하면 됩니다. 스크립트가 메타데이터 API의 `operation_url`(없으면 활용신청 페이지 HTML)에서 endpoint를 자동 추출해 채웁니다.
 
 ### 왜 `apply_url`이 중요한가
 
@@ -211,15 +209,16 @@ python -m uv run python scripts/refresh_indexes.py
 - **도구가 보이지 않음**: 환경변수가 제대로 전달되었는지 확인. Claude Desktop은 `claude_desktop_config.json`의 `env` 필드만 인식하며 OS 환경변수는 사용하지 않습니다.
 - **`KEY_NAME missing → ... tools disabled` 메시지**: 해당 키가 비어 있거나 환경변수가 전달되지 않았습니다.
 - **401 Unauthorized**: 키가 만료되었거나 잘못되었습니다. 발급 사이트에서 갱신.
-- **404 Not Found**: 인덱스의 `endpoint_path`가 실제 API와 다릅니다. 사이트 호출 가이드 재확인.
+- **403 Forbidden**: 해당 데이터셋을 아직 활용신청하지 않았습니다. 검색 결과의 `apply_url`에서 신청하세요 (대부분 즉시 자동승인).
+- **404 Not Found**: 인덱스의 `endpoint_path`가 실제 API와 다릅니다. `refresh_indexes.py`로 인덱스를 갱신하거나 사이트 호출 가이드를 재확인하세요.
 - **`unknown dataset_id`**: 해당 id가 사이트 인덱스에 없습니다. 먼저 `<site>_search_datasets`로 검색하세요.
-- **`<site>_search_datasets`가 빈 배열 반환**: 해당 사이트의 `_data/<site>_index.json`이 아직 비어 있습니다.
+- **`<site>_search_datasets`가 빈 배열 반환**: 검색어가 공식 용어와 다를 수 있습니다. 동의어로 재시도하거나 토큰을 줄여보세요 (예: 수원시설 → 취수시설).
 
 ## 🗺️ 로드맵
 
 **완료**:
 - Phase 1: HRFCO (도구 6개, 실호출 검증 완료)
-- Phase 2: GIMS · K-water · NIER · 가뭄 · 하수도 · 상수도 (도구 12개, 골격 완료, 인덱스 점진 채우기)
+- Phase 2: GIMS · K-water · NIER · 가뭄 · 하수도 · 상수도 (도구 12개, 호출 가능 데이터셋 259건 완비, 실호출 검증 완료)
 
 **향후 가능한 확장**:
 - RIMGIS 하천관리지리정보 (현재 제외 — REST API 거의 없음, PDF/SHP 다운로드 위주)
